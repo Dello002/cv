@@ -755,6 +755,32 @@ footer a:hover{color:var(--ink)}
 .pbar{position:relative;top:auto}
 .pbar::before{display:none}
 }
+/* ---------- update 12/2026 ---------- */
+/* step captions: always two lines */
+.pcap{flex-direction:column;flex-wrap:nowrap;align-items:center;gap:2px;min-height:2.9em}
+.pcap b,.pcap code{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* OSI: plain list without walkthrough */
+.olr{grid-template-columns:52px minmax(0,1fr)}
+.olr .pdu{display:none}
+/* bits band prefix (mobile only) */
+.rbx{display:none}
+.rbcap .rbd{white-space:pre}
+/* terminal: project list */
+.tpj{display:flex;align-items:center;gap:10px;animation:lnin .35s ease both}
+.tpj span{color:var(--ink)}
+.tpj a{display:inline-grid;place-items:center;width:22px;height:18px;border-radius:5px;color:var(--ac);transition:background .2s,color .2s}
+.tpj a:hover,.tpj a:focus-visible{background:var(--ac);color:#fff}
+.tpj svg{width:15px;height:15px}
+@media(max-width:720px){
+.pad .el{display:inline;font-size:11px}
+.rbit .row{grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:end}
+.rbit .row>.rbo:nth-child(-n+3){display:none}
+.rbx{display:flex;flex-direction:column;gap:8px}
+.rbx>b{font:600 15px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;visibility:hidden}
+.rbx>span{display:flex;align-items:center;height:var(--rbh,34px);font:600 17px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:-.02em}
+.rbcap{display:flex;flex-direction:column;gap:1px;min-height:4.8em}
+.rbcap .rbd{display:none}
+}
 </style>
 </head>
 <body>
@@ -837,7 +863,7 @@ footer a:hover{color:var(--ink)}
 </div></section>
 
 <section id="sprachen" style="padding-top:0"><div class="wrap">
-  <div class="sh fx"><h2>Sprachen</h2><p class="hint">Darüberfahren oder antippen</p></div>
+  <div class="sh fx"><h2>Sprachen</h2></div>
   <div class="lg fx">
     <button class="lc" type="button"><span class="fl"><span>Deutsch</span><span>Hallo</span></span><small>C2</small></button>
     <button class="lc" type="button"><span class="fl"><span>Englisch</span><span>Hello</span></span><small>B2</small></button>
@@ -1030,7 +1056,7 @@ footer a:hover{color:var(--ink)}
 <section class="shots" id="ht-shots" aria-label="Screenshots"><div class="wrap">
   <div class="sct fx" id="hts" data-s="0">
     <div class="bw">
-      <div class="bwb" aria-hidden="true"><i></i><i></i><i></i><span>localhost:8080/home</span></div>
+      <div class="bwb" aria-hidden="true"><i></i><i></i><i></i><span>Hotelbuchungssoftware</span></div>
       <div class="bwv htv">
         <img class="on" src="img/ht-buchung.webp" alt="Buchungsmaske mit Buchungsliste, Statusaktionen und Buchungsformular" width="1915" height="890">
         <img src="img/ht-kunden.webp" alt="Kundenmaske mit Kundenliste, Kundenformular und Buchungen des Kunden" width="1914" height="894" loading="lazy">
@@ -1050,21 +1076,16 @@ footer a:hover{color:var(--ink)}
   <div class="bpm fx" id="bpm">
     <div class="bpl" id="bpl">
       <i class="ev" data-i="0"></i>
-      <div class="tk" data-i="1"><b>Kunde</b><small>Kundenmaske</small></div>
-      <div class="tk" data-i="2"><b>Zimmer</b><small>Zimmermaske</small></div>
-      <div class="tk" data-i="3"><b>Buchung</b><small>Buchungsmaske</small></div>
-      <div class="tk" data-i="4"><b>Check-in</b><small>Buchungsmaske</small></div>
-      <div class="tk" data-i="5"><b>Gäste und Leistungen</b><small>Gäste und Zusatzleistungen</small></div>
-      <div class="tk" data-i="6"><b>Check-out</b><small>Buchungsmaske</small></div>
+      <div class="tk" data-i="1"><b>Buchung anlegen</b><small>Buchungsmaske</small></div>
+      <div class="tk" data-i="2"><b>Kunde zuordnen</b><small>Kundenmaske</small></div>
+      <div class="tk" data-i="3"><b>Zimmer auswählen</b><small>Zimmermaske</small></div>
+      <div class="tk" data-i="4"><b>Gäste einchecken</b><small>Gästemaske</small></div>
+      <div class="tk" data-i="5"><b>Zusatzleistungen hinzufügen</b><small>Zusatzleistungen</small></div>
+      <div class="tk" data-i="6"><b>Buchung auschecken</b><small>Buchungsmaske</small></div>
       <i class="ev en" data-i="7"></i>
       <span class="tok" id="tok"></span>
     </div>
     <p class="bst">Buchungsstatus <span id="bst" class="none">Noch keine Buchung</span></p>
-  </div>
-  <div class="rules fx">
-    <div class="rl2"><small>Regel</small><b>Mindestpreis</b><p>Kein Zimmerpreis unter dem Mindestpreis der Kategorie.</p></div>
-    <div class="rl2"><small>Regel</small><b>14 Nächte</b><p>Höchstdauer einer Buchung ohne Freigabe.</p></div>
-    <div class="rl2 sv"><small>Freigabe</small><b>Supervisor-Modus</b><p>Aufhebung beider Grenzen nach Bestätigung.</p></div>
   </div>
 </div></section>
 
@@ -1091,7 +1112,6 @@ footer a:hover{color:var(--ink)}
     <div class="cn" data-k="asv"><small>Zusatzleistungen</small><b>AdditionalService&shy;View</b><p>Leistungen pro Buchung</p></div>
   </div>
   <div class="legend fx"><span><i class="ld"></i>Übergabe von Daten</span><span><i class="ld a"></i>Ereignis an die MainView</span></div>
-  <p class="note fx" style="margin-top:14px">Datum und Supervisor-Modus erreichen alle Masken über das Interface MainContextListener.</p>
 </div></section>
 
 <section><div class="wrap csend"><a class="back" href="#projekte">← Zurück zu allen Projekten</a><a class="ghb" href="https://github.com/Dello002/projects_uni/tree/88eb9914aeac0e8d51d85326bd5b7096ec210815/Hotelbuchungssoftware/src/main" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Code auf GitHub <span aria-hidden="true">↗</span></a><a class="back" href="#kontakt">Kontakt aufnehmen →</a></div></section>
@@ -1162,11 +1182,6 @@ footer a:hover{color:var(--ink)}
   <h1 class="cst rnt" aria-label="Rechnernetz-Labor"><span aria-hidden="true"><span class="scl" style="--i:0">R</span><span class="scl" style="--i:1">e</span><span class="scl" style="--i:2">c</span><span class="scl" style="--i:3">h</span><span class="scl" style="--i:4">n</span><span class="scl" style="--i:5">e</span><span class="scl" style="--i:6">r</span><span class="scl" style="--i:7">n</span><span class="scl" style="--i:8">e</span><span class="scl" style="--i:9">t</span><span class="scl" style="--i:10">z</span><span class="scl" style="--i:11">-</span><span class="scl" style="--i:12">L</span><span class="scl" style="--i:13">a</span><span class="scl" style="--i:14">b</span><span class="scl" style="--i:15">o</span><span class="scl" style="--i:16">r</span></span></h1>
   <div class="rbit" id="rbit" aria-hidden="true"><div class="row" id="rbrow"><i class="pm" id="rbpm"><span>/26</span></i></div><p class="rbcap" id="rbcap"></p></div>
   <p class="lead">Planung und Test von Netzwerken mit Cisco Packet Tracer.</p>
-  <div class="facts fx">
-    <div><b data-n="4">4</b><span>Subnetze im Beispiel</span></div>
-    <div><b data-n="3">3</b><span>Netzwerkbefehle</span></div>
-    <div><b data-n="7">7</b><span>OSI-Schichten</span></div>
-  </div>
   <div class="tsk fx" id="rntsk">
     <h2 class="tsh">Themen und Werkzeuge</h2>
     <div class="tsv" role="group" aria-roledescription="Karussell" aria-label="Themen und Werkzeuge"></div>
@@ -1309,23 +1324,26 @@ tick();setInterval(tick,30000);
 /* terminal */
 const SCR=[
  ['cat profil.txt',{kv:[['Name','Dalshad Ahmad'],['Abschluss','B.Sc. Wirtschaftsinformatik'],['Hochschule','FH Wedel'],['Ort','Hamburg'],['Status','<b class="dot">●</b> auf Jobsuche']]}],
+ ['ls projekte/',{pj:[['Smart Cities Dashboard','smart-cities'],['Hotelbuchungssystem','hotelbuchung'],['Prozessautomatisierung','prozessautomatisierung'],['Piraten Kapern','piraten-kapern'],['Rechnernetz-Labor','rechnernetz-labor'],['SAP-Praktikum',''],['Videoportal','']]}],
  ['ls interessen/',{ls:['Softwareentwicklung','Software-Testing','IT-Consulting','IT-Security','SAP','Prozessautomatisierung']}],
  ['cat techstack.txt',{kv:[['Frontend','Vue.js · TypeScript · HTML/CSS · Tailwind'],['Backend','Java · Spring Boot · Node.js · Python'],['Datenbanken','PostgreSQL · MariaDB · JPA'],['SAP','ABAP Objects · Fiori/UI5'],['Tools','Git · Docker · Maven · Linux']]}]
 ];
 const tbody=$('tbody'),term=$('term'),homeEl=$('home');let tOn=true;
-const tWait=ms=>new Promise(r=>{const go=()=>{if(tOn&&!homeEl.hidden)setTimeout(r,ms);else setTimeout(go,400)};go()});
+let tHov=false;const tWait=ms=>new Promise(r=>{const go=()=>{if(tOn&&!tHov&&!homeEl.hidden)setTimeout(r,ms);else setTimeout(go,400)};go()});
 const tAdd=(html,cls)=>{const d=document.createElement('div');d.className=cls;d.innerHTML=html;tbody.appendChild(d);return d};
 const tPrompt=()=>tAdd('<span class="pr">dalshad ~ %</span> <span class="cm"></span><span class="tcur"></span>','tl');
 const tOutput=async(o,anim)=>{const box=tAdd('','to');
   if(o.kv)for(const[k,v]of o.kv){const r=document.createElement('div');r.className='kv';r.innerHTML=`<span>${k}</span><span>${v}</span>`;box.appendChild(r);if(anim)await tWait(170)}
+  if(o.pj)for(const[n,h]of o.pj){const r=document.createElement('div');r.className='tpj';r.innerHTML=`<span>${n}</span>`+(h?`<a href="#${h}" aria-label="${n} ansehen" title="Projekt ansehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></a>`:'');box.appendChild(r);if(anim)await tWait(150)}
   if(o.ls){const g=document.createElement('div');g.className='ls';box.appendChild(g);for(const it of o.ls){const sp=document.createElement('span');sp.textContent=it;g.appendChild(sp);if(anim)await tWait(150)}}};
 const tType=async(ln,txt)=>{const cm=ln.querySelector('.cm');for(const ch of txt){cm.textContent+=ch;await tWait(45+Math.random()*60)}await tWait(320);ln.querySelector('.tcur').remove()};
 if(reduce){const ln=tAdd(`<span class="pr">dalshad ~ %</span> ${SCR[0][0]}`,'tl');tOutput(SCR[0][1],false)}
 else(async()=>{await tWait(1200);let i=0;
   for(;;){const[cmd,out]=SCR[i%SCR.length];i++;
     let ln=tPrompt();await tWait(450);await tType(ln,cmd);await tOutput(out,true);
-    ln=tPrompt();await tWait(3200);await tType(ln,'clear');await tWait(150);tbody.innerHTML=''}})();
+    ln=tPrompt();await tWait(out.pj?6500:3200);await tType(ln,'clear');await tWait(150);tbody.innerHTML=''}})();
 new IntersectionObserver(es=>{tOn=es[0].isIntersecting},{threshold:.1}).observe(term);
+if(fine){term.addEventListener('pointerenter',()=>{tHov=true});term.addEventListener('pointerleave',()=>{tHov=false})}
 
 /* marquee */
 const mt=$('mt');
@@ -1365,7 +1383,12 @@ trk.innerHTML=P.map(p=>{const m=[p[5],p[6]].filter(Boolean);return `<article cla
 const setPin=()=>{},hzScroll=()=>{},showP=()=>{};
 
 /* languages tap */
-document.querySelectorAll('.lc').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('on')));
+{const lcs=[...document.querySelectorAll('.lc')],lg=document.querySelector('.lg');let lgVis=false,lgOn=false,lgT=0;
+lcs.forEach(b=>b.addEventListener('click',()=>b.classList.toggle('on')));
+const lgFlip=v=>lcs.forEach((b,i)=>setTimeout(()=>b.classList.toggle('on',v),i*260));
+const lgRun=()=>{clearTimeout(lgT);lgT=setTimeout(()=>{if(lgVis&&!homeEl.hidden&&!document.hidden){lgOn=!lgOn;lgFlip(lgOn)}lgRun()},lgOn?3400:2200)};
+new IntersectionObserver(es=>{lgVis=es[0].isIntersecting},{threshold:.4}).observe(lg);
+if(reduce)lgFlip(true);else lgRun();}
 
 /* scroll-driven bits */
 const bar=$('bar');let mxo=0,lastY=scrollY,vel=0;
@@ -1741,7 +1764,7 @@ const ST=[null,null,null,'Reserviert','Eingecheckt','Eingecheckt','Ausgecheckt',
 let s=0,vis=false,tm=0;
 const place=()=>{const b=bpl.getBoundingClientRect(),r=nodes[s].getBoundingClientRect();if(!b.width)return;
   const top=nodes[s].classList.contains('tk')&&!mob();tok.style.transform=`translate(${f1(r.left-b.left+(top||!mob()?r.width/2:-14))}px,${f1(r.top-b.top+(top?0:r.height/2))}px)`};
-const status=()=>{const v=ST[s];const t=v||'Noch keine Buchung';if(bst.textContent!==t){bst.textContent=t;bst.classList.toggle('none',!v);if(v&&!reduce){bst.classList.remove('bpo');void bst.offsetWidth;bst.classList.add('bpo')}}};
+const status=()=>{const v=ST[s];const t=v||(s?'Wird angelegt':'Noch keine Buchung');if(bst.textContent!==t){bst.textContent=t;bst.classList.toggle('none',!v);if(v&&!reduce){bst.classList.remove('bpo');void bst.offsetWidth;bst.classList.add('bpo')}}};
 const go=n=>{s=n;nodes.forEach((el,k)=>{el.classList.toggle('on',k===s);el.classList.toggle('done',k<s)});place();status()};
 const tick=()=>{clearTimeout(tm);tm=setTimeout(()=>{if(vis&&!cht.hidden&&!document.hidden){go(s===nodes.length-1?0:s+1)}tick()},s===nodes.length-1?2600:1500)};
 new ResizeObserver(place).observe(bpl);
@@ -1960,13 +1983,14 @@ const crn=$('case-rn');
 const row=$('rbrow'),pm=$('rbpm'),bc=$('rbcap');
 const ADR=[[10,'A','192.168.10.0/26'],[70,'B','192.168.10.64/26'],[130,'C','192.168.10.128/26'],[194,'D','192.168.10.192/26']];
 row.insertAdjacentHTML('afterbegin',[0,1,2,3].map(o=>`<div class="rbo"><b></b><div>${'<span class="rbc"></span>'.repeat(8)}</div></div>`).join(''));
+row.children[3].insertAdjacentHTML('beforebegin','<div class="rbx"><b>0</b><span>192.168.10.</span></div>');
 const cells=[...row.querySelectorAll('.rbc')],octs=[...row.querySelectorAll('.rbo>b')];
 cells.forEach((c,i)=>{c.classList.toggle('n',i<26);c.classList.toggle('sb',i===24||i===25)});
 let k=2,vis=false,tm=0,first=true;
 const show=()=>{const[hst,net,cidr]=ADR[k],O=[192,168,10,hst];
   O.forEach((v,o)=>{octs[o].textContent=v;for(let b=0;b<8;b++){const c=cells[o*8+b],bit=String((v>>(7-b))&1);
     if(c.textContent!==bit){c.textContent=bit;if(!first&&!reduce){c.classList.remove('rfl');void c.offsetWidth;c.classList.add('rfl')}}}});
-  first=false;bc.classList.add('fade');setTimeout(()=>{bc.innerHTML=`<b>192.168.10.${hst}</b> liegt in Netz ${net} · <code>${cidr}</code>`;bc.classList.remove('fade')},reduce?0:220)};
+  first=false;bc.classList.add('fade');setTimeout(()=>{bc.innerHTML=`<b>192.168.10.${hst}</b> <span>liegt in Netz ${net}</span><span class="rbd"> · </span><code>${cidr}</code>`;bc.classList.remove('fade')},reduce?0:220)};
 const place=()=>{const r=row.getBoundingClientRect();if(!r.width)return;const a=cells[25].getBoundingClientRect(),b=cells[26].getBoundingClientRect();const o=cells[25].parentNode.parentNode.getBoundingClientRect();pm.style.left=f1((a.right+b.left)/2-r.left)+'px';pm.style.top=f1(o.top-r.top-6)+'px';pm.style.height=f1(o.height+12)+'px'};
 const tick=()=>{clearTimeout(tm);tm=setTimeout(()=>{if(vis&&!crn.hidden&&!document.hidden){k=(k+1)%ADR.length;show()}tick()},3200)};
 new ResizeObserver(place).observe(row);
@@ -2066,17 +2090,12 @@ play(0);
 }
 /* OSI layers */
 {
-const osi=$('osi'),rows=[...osi.children];let i=-1,vis=false,hv=false,tm=0;
+const osi=$('osi'),rows=[...osi.children];
 const on=k=>rows.forEach((r,j)=>r.classList.toggle('on',j===k));
-const tick=()=>{clearTimeout(tm);tm=setTimeout(()=>{if(vis&&!hv&&!crn.hidden&&!document.hidden){i=i+1>rows.length?-1:i+1;on(i<rows.length?i:-1)}tick()},i===rows.length-1?2600:1500)};
-rows.forEach((r,j)=>{r.addEventListener('pointerenter',()=>{hv=true;on(j)});r.addEventListener('pointerleave',()=>{hv=false})});
-new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.3}).observe(osi);
-if(reduce)on(3);else tick();
+if(fine)rows.forEach((r,j)=>{r.addEventListener('pointerenter',()=>on(j));r.addEventListener('pointerleave',()=>on(-1))});
 }
 mkCar($('rntsk'),[['Cisco Packet Tracer','Simulation der Netzwerke'],['IPv4','Adressierung und Subnetting'],['Ping','Test der Erreichbarkeit'],['SSH','Verschlüsselter Fernzugriff'],
   ['Telnet','Fernzugriff im Klartext'],['OSI-Modell','Einordnung aller Protokolle'],['Windows Server','Server im Labornetz']],crn);
-{const rf=document.querySelector('#case-rn .facts'),rCount=mkCount(rf);
- const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){rCount();o.disconnect()}},{threshold:.25});o.observe(rf)}
 
 /* router */
 const route=()=>{const h=location.hash,isPk=h==='#piraten-kapern',isSc=h==='#smart-cities',isHt=h==='#hotelbuchung',isPa=h==='#prozessautomatisierung',isRn=h==='#rechnernetz-labor',isIm=h==='#impressum',isDs=h==='#datenschutz',isCase=isPk||isSc||isHt||isPa||isRn||isIm||isDs;
