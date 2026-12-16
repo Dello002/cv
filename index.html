@@ -781,14 +781,67 @@ footer a:hover{color:var(--ink)}
 .rbcap{display:flex;flex-direction:column;gap:1px;min-height:4.8em}
 .rbcap .rbd{display:none}
 }
+/* ---------- header, hero, theme (12/2026) ---------- */
+:root{--glass:light-dark(#ffffff,#2a2a30);--gl1:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.16));--gl2:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.06))}
+.nav{background:linear-gradient(180deg,color-mix(in srgb,var(--glass) 80%,transparent),color-mix(in srgb,var(--glass) 55%,transparent));-webkit-backdrop-filter:saturate(2) blur(28px) brightness(1.08);backdrop-filter:saturate(2) blur(28px) brightness(1.08);border-bottom:1px solid color-mix(in srgb,var(--ink) 8%,transparent);box-shadow:inset 0 1px 0 var(--gl1),0 12px 32px -24px rgba(0,0,0,.45)}
+.nav::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(102deg,transparent 14%,var(--gl2) 30%,transparent 42%,transparent 64%,var(--gl2) 72%,transparent 80%)}
+.nav .wrap{position:relative}
+.nav .nl{display:flex;align-items:center;gap:30px}
+.nav .nb{position:relative;display:inline-grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);background:color-mix(in srgb,var(--glass) 55%,transparent);color:var(--ink);cursor:pointer;transition:border-color .25s,background .25s}
+.nav .nb:hover{border-color:color-mix(in srgb,var(--ink) 32%,transparent)}
+.nav .nb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.thm .su,.thm.dk .mo{display:none}
+.thm.dk .su{display:block}
+.nav .mnb{display:none}
+.mnb span{position:absolute;left:50%;top:50%;width:16px;height:1.6px;margin:-.8px 0 0 -8px;border-radius:1px;background:currentColor;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.mnb span:nth-child(1){transform:translateY(-5px)}
+.mnb span:nth-child(3){transform:translateY(5px)}
+.nav.nvo .mnb span:nth-child(1){transform:rotate(45deg)}
+.nav.nvo .mnb span:nth-child(2){opacity:0}
+.nav.nvo .mnb span:nth-child(3){transform:rotate(-45deg)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+/* hero */
+.stm{font-size:clamp(28px,3.25vw,48px)}
+.stm .k2{animation-delay:1.65s}
+.goal{max-width:36em}
+.hcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(22px,2.6vw,32px);opacity:0;transform:translateY(10px);animation:gin .8s ease 1.6s forwards}
+.hb{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);background:var(--bg);color:var(--ink);font-size:15.5px;font-weight:500;white-space:nowrap;transition:border-color .25s,background .25s,opacity .25s,transform .25s}
+.hb:hover{border-color:var(--ink);transform:translateY(-2px)}
+.hb svg{width:17px;height:17px;flex:none;fill:currentColor}
+.hb span{transition:transform .3s}
+.hb:hover span{transform:translateX(4px)}
+.hb.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.hb.pri:hover{opacity:.88}
+.hb.ac{color:var(--ac);border-color:color-mix(in srgb,var(--ac) 45%,transparent)}
+.hb.ac:hover{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 9%,var(--bg))}
+@media(prefers-reduced-motion:reduce){.hcta{opacity:1;transform:none;animation:none}}
+/* marquee: one style, smaller */
+.mq{padding:16px 0 18px}
+.mt{font-size:clamp(24px,3vw,40px);gap:28px;letter-spacing:-.035em}
+.mt i{width:.24em;height:.24em}
+@media(max-width:720px){
+.nav .wrap{flex-wrap:wrap;align-content:flex-start;column-gap:8px;row-gap:0}
+.nav .me{min-height:64px;justify-content:center}
+.nav .mnb{display:inline-grid}
+.nav .nl{order:9;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;max-height:0;overflow:hidden;visibility:hidden;transition:max-height .4s cubic-bezier(.2,.8,.2,1),visibility 0s .4s}
+.nav.nvo .nl{max-height:260px;visibility:visible;transition:max-height .45s cubic-bezier(.2,.8,.2,1)}
+.nav .nl a.l{display:block;padding:15px 2px;font-size:19px;font-weight:500;border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.nav .nl a.l:last-child{margin-bottom:8px}
+.nav .nl a.l::after{display:none}
+.hb{min-height:44px;padding:0 16px;font-size:14.5px}
+.mt{font-size:24px;gap:22px}
+}
+.nw{white-space:nowrap}
 </style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
 <div class="bar" id="bar"></div>
-<nav class="nav"><div class="wrap">
+<nav class="nav" aria-label="Hauptnavigation"><div class="wrap">
   <a class="me" href="#start"><b>Dalshad Ahmad</b><span class="sep" aria-hidden="true">|</span><span class="role">Wirtschaftsinformatiker (B.Sc.)</span></a>
-  <a class="l" href="#werdegang">Werdegang</a><a class="l" href="#projekte">Projekte</a><a class="l" href="#stack">Stack</a><a class="l k" href="#kontakt">Kontakt</a>
+  <div class="nl" id="nl"><a class="l" href="#projekte">Projekte</a><a class="l" href="#werdegang">Werdegang</a><a class="l" href="#kontakt">Kontakt</a></div>
+  <button class="nb thm" id="thm" type="button" aria-label="Dunkles Design einschalten"><svg class="su" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="mo" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg></button>
+  <button class="nb mnb" id="mnb" type="button" aria-expanded="false" aria-controls="nl" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
 </div></nav>
 
 <main id="home">
@@ -797,8 +850,9 @@ footer a:hover{color:var(--ink)}
   <div class="hmid">
     <div class="lede">
     <h1 class="vh">Dalshad Ahmad</h1>
-    <p class="stm" id="stm"><span class="k">Technisches Verständnis</span> <span class="t">trifft</span> <span class="k">betriebswirtschaftliches Denken.</span></p>
-    <p class="goal"><b>Mein Ziel:</b>praxistaugliche Lösungen und bessere digitale Prozesse.</p>
+    <p class="stm" id="stm"><span class="k">Geschäftsprozesse</span> <span class="t">verstehen.</span> <br><span class="k k2">Digitale Lösungen</span> <span class="t">entwickeln.</span></p>
+    <p class="goal"><b>Hi, ich bin Dalshad.</b>Als Wirtschaftsinformatiker verbinde ich technisches Know-how mit betriebswirtschaftlichem Denken. Besonders begeistern mich Softwareentwicklung, Prozessautomatisierung und <span class="nw">IT-Sicherheit</span>.</p>
+    <div class="hcta"><a class="hb pri" href="#projekte">Alle Projekte <span aria-hidden="true">→</span></a><a class="hb" href="https://github.com/Dello002" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a><a class="hb" href="https://www.linkedin.com/in/dalshad-ahmad-a50308182" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a><a class="hb ac" href="#kontakt">Get in Touch <span aria-hidden="true">→</span></a></div>
     </div>
     <div class="term" id="term" aria-hidden="true"><div class="tb"><i></i><i></i><i></i><span>dalshad — zsh</span></div><div class="tbody" id="tbody"></div></div>
   </div>
@@ -807,7 +861,7 @@ footer a:hover{color:var(--ink)}
   </div>
 </header>
 
-<div class="mq"><p class="mql"><span>Ich suche den Einstieg in</span></p><ul class="vh"><li>Softwareentwicklung</li><li>Software Testing</li><li>IT-Consulting</li><li>IT-Security</li><li>SAP</li><li>IT-Infrastruktur</li></ul><div class="mt" id="mt" aria-hidden="true"></div></div>
+<div class="mq"><p class="mql"><span>Ich suche den Einstieg in</span></p><ul class="vh"><li>Softwareentwicklung</li><li>Software-Testing</li><li>IT-Consulting</li><li>IT-Security</li><li>SAP</li><li>IT-Infrastruktur</li></ul><div class="mt" id="mt" aria-hidden="true"></div></div>
 
 <section id="werdegang"><div class="wrap">
   <div class="sh fx"><h2>Werdegang</h2></div>
@@ -1238,7 +1292,7 @@ footer a:hover{color:var(--ink)}
   </section>
   <section>
     <h2>Externe Links</h2>
-    <p>Diese Webseite verlinkt auf Inhalte anderer Anbieter wie GitHub. Für deren Inhalte ist der jeweilige Anbieter verantwortlich. Bei Hinweisen auf rechtswidrige Inhalte entferne ich den Link umgehend.</p>
+    <p>Diese Webseite verlinkt auf Inhalte anderer Anbieter wie GitHub und LinkedIn. Für deren Inhalte ist der jeweilige Anbieter verantwortlich. Bei Hinweisen auf rechtswidrige Inhalte entferne ich den Link umgehend.</p>
   </section>
   <section>
     <h2>Urheberrecht</h2>
@@ -1261,7 +1315,7 @@ footer a:hover{color:var(--ink)}
   </section>
   <section>
     <h2>2. Überblick</h2>
-    <p>Diese Webseite ist eine persönliche Bewerbungsseite. Sie setzt keine Cookies und speichert nichts auf Ihrem Gerät. Analyse- und Trackingdienste kommen nicht zum Einsatz. Schriften, Bilder und Skripte liegen auf demselben Server wie die Seite.</p>
+    <p>Diese Webseite ist eine persönliche Bewerbungsseite. Sie setzt keine Cookies und speichert nichts auf Ihrem Gerät. Die Wahl zwischen hellem und dunklem Design gilt nur für den aktuellen Besuch. Analyse- und Trackingdienste kommen nicht zum Einsatz. Schriften, Bilder und Skripte liegen auf demselben Server wie die Seite.</p>
   </section>
   <section>
     <h2>3. Hosting bei GitHub Pages</h2>
@@ -1280,7 +1334,7 @@ footer a:hover{color:var(--ink)}
   </section>
   <section>
     <h2>5. Externe Links</h2>
-    <p>Links zu GitHub-Repositories öffnen sich in einem neuen Tab. Dort gilt die Datenschutzerklärung von GitHub.</p>
+    <p>Links zu GitHub und LinkedIn öffnen sich in einem neuen Tab. Erst nach dem Klick überträgt Ihr Browser Daten an den jeweiligen Anbieter. Dort gilt dessen Datenschutzerklärung.</p>
   </section>
   <section>
     <h2>6. Verschlüsselung</h2>
@@ -1321,6 +1375,21 @@ const tick=()=>{try{clk.textContent='Hamburg, '+new Intl.DateTimeFormat('de-DE',
 tick();setInterval(tick,30000);
 
 
+/* theme toggle (not stored) */
+{const root=document.documentElement,btn=$('thm'),sys=matchMedia('(prefers-color-scheme: dark)');
+const cur=()=>root.dataset.theme||(sys.matches?'dark':'light');
+const paint=()=>{const d=cur()==='dark';btn.classList.toggle('dk',d);btn.setAttribute('aria-label',d?'Helles Design einschalten':'Dunkles Design einschalten');btn.title=d?'Helles Design':'Dunkles Design'};
+btn.addEventListener('click',()=>{const nx=cur()==='dark'?'light':'dark',go=()=>{root.dataset.theme=nx;paint()};if(document.startViewTransition&&!reduce)document.startViewTransition(go);else go()});
+sys.addEventListener('change',paint);paint();}
+/* mobile menu */
+{const nav=document.querySelector('.nav'),mb=$('mnb'),nl=$('nl'),mqN=matchMedia('(max-width:720px)');
+const set=o=>{nav.classList.toggle('nvo',o);mb.setAttribute('aria-expanded',String(o));mb.setAttribute('aria-label',o?'Menü schließen':'Menü öffnen')};
+mb.addEventListener('click',()=>set(!nav.classList.contains('nvo')));
+nl.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('nvo')){set(false);mb.focus()}});
+document.addEventListener('pointerdown',e=>{if(nav.classList.contains('nvo')&&!nav.contains(e.target))set(false)});
+mqN.addEventListener('change',()=>set(false));addEventListener('hashchange',()=>set(false));}
+
 /* terminal */
 const SCR=[
  ['cat profil.txt',{kv:[['Name','Dalshad Ahmad'],['Abschluss','B.Sc. Wirtschaftsinformatik'],['Hochschule','FH Wedel'],['Ort','Hamburg'],['Status','<b class="dot">●</b> auf Jobsuche']]}],
@@ -1347,7 +1416,7 @@ if(fine){term.addEventListener('pointerenter',()=>{tHov=true});term.addEventList
 
 /* marquee */
 const mt=$('mt');
-const unit=['Softwareentwicklung','Software Testing','IT-Consulting','IT-Security','SAP','IT-Infrastruktur'].map((t,i)=>`<span class="${i%2?'o':''}">${t}</span><i></i>`).join('');
+const unit=['Softwareentwicklung','Software-Testing','IT-Consulting','IT-Security','SAP','IT-Infrastruktur'].map(t=>`<span>${t}</span><i></i>`).join('');
 mt.innerHTML=unit+unit+unit;
 
 /* path: timeline */
