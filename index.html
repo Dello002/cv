@@ -156,7 +156,7 @@ h2{font-size:clamp(48px,9vw,128px)}
 .pc:hover .up{transform:translateY(-8px)}
 .dash{stroke-dasharray:4 6;animation:dash 1.2s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-20}}
-.pc h3{font-size:clamp(18px,1.5vw,23px);letter-spacing:-.035em;line-height:1.1;padding-inline:6px;hyphens:auto}
+.pc h3{font-size:clamp(18px,1.5vw,23px);letter-spacing:-.035em;line-height:1.1;padding-inline:6px;-webkit-hyphens:manual;hyphens:manual}
 .pc p{display:none;color:var(--mute);padding-inline:6px;font-size:15px;line-height:1.4}
 .pc .ft{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:auto;padding-top:2px}
 .tg{display:flex;flex-wrap:wrap;gap:5px;padding-inline:6px}
@@ -845,7 +845,7 @@ footer a:hover{color:var(--ink)}
 .term{box-shadow:0 1px 2px rgba(0,0,0,.06),0 14px 28px -10px var(--tsh),0 40px 80px -30px var(--tsh)}
 .tb{background:linear-gradient(180deg,color-mix(in srgb,var(--soft) 60%,var(--bg)),var(--soft))}
 /* intro text: justified */
-.goal{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.goal{text-align:justify;-webkit-hyphens:manual;hyphens:manual}
 .goal b{text-align:left}
 /* intro: break Prozess-automatisierung only after "Prozess-" */
 .goal .hy{-webkit-hyphens:manual;hyphens:manual}
@@ -1246,6 +1246,8 @@ section.zq{padding-block:clamp(72px,10vw,136px) clamp(24px,4vw,48px)}
   .zqf figcaption span{font-size:13.5px}
 }
 @media(prefers-reduced-motion:reduce){.js .zqf .zqm,.js .zqf .zqt p,.js .zqf figcaption{opacity:1;transform:none}.zw{background-size:100% .07em}}
+.jl{text-align:left!important}
+@media(max-width:720px){.facts div{padding-inline:2px}.facts span{font-size:min(13.5px,3.5vw)}}
 </style>
 </head>
 <body>
@@ -1265,7 +1267,7 @@ section.zq{padding-block:clamp(72px,10vw,136px) clamp(24px,4vw,48px)}
     <div class="lede">
     <h1 class="vh">Dalshad Ahmad</h1>
     <p class="stm" id="stm"><span class="k">Geschäftsprozesse</span> <span class="t">verstehen.</span> <br><span class="k k2">Digitale Lösungen</span> <span class="t">entwickeln.</span></p>
-    <p class="goal"><b>Hi, ich bin Dalshad.</b>Als Absolvent der Wirtschaftsinformatik verbinde ich technisches <span class="nw">Know-how</span> mit betriebswirtschaftlichem Denken. Besonders begeistern mich Softwareentwicklung, <span class="hy">Prozess&shy;automatisierung</span> und <span class="nw">IT-Sicherheit</span>.</p>
+    <p class="goal"><b>Hi, ich bin Dalshad.</b>Als Absolvent der Wirtschaftsinformatik verbinde ich technisches <span class="nw">Know-how</span> mit betriebswirtschaftlichem Denken. Besonders begeistern mich Softwareentwicklung, <span class="hy">Prozessautomatisierung</span> und <span class="nw">IT-Sicherheit</span>.</p>
     <div class="hcta"><a class="hb pri" href="#projekte">Alle Projekte <span aria-hidden="true">→</span></a><a class="hb" href="https://github.com/Dello002" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a><a class="hb" href="https://www.linkedin.com/in/dalshad-ahmad-a50308182" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></div>
     </div>
     <div class="tslot" id="tslot"><div class="term" id="term" aria-hidden="true"><div class="tb"><i></i><i></i><i></i><span>dalshad — zsh</span></div><div class="tbody" id="tbody"></div></div></div>
@@ -1292,7 +1294,7 @@ section.zq{padding-block:clamp(72px,10vw,136px) clamp(24px,4vw,48px)}
     <h3 class="wgh">Praxiserfahrung</h3>
     <ol class="wgl">
       <li class="wge"><span class="wgn" aria-hidden="true"></span>
-        <p class="wgd">01/2026 – 04/2026</p>
+        <p class="wgd">01/2026 – 04/2026<span class="wgu">3 Monate</span></p>
         <h4 class="wgt">Bachelorarbeit: NIS2 und <span class="nw">IT-Risikomanagement</span></h4>
         <p class="wgo">MPC IT Services × FH Wedel</p>
         <ul class="wgc"><li style="--k:0">Prüfung der NIS2-Betroffenheit</li><li style="--k:1">Durchführung einer NIS2-Gap-Analyse</li><li style="--k:2">Entwicklung von Prozesskonzepten nach ISO/IEC 27001 und BSI 200-3</li></ul>
@@ -2792,7 +2794,7 @@ const follow=k=>{if(!vis||dtw.scrollWidth<=dtw.clientWidth+4)return;const s=svg.
 const ui=()=>{const isR=cur[0]==='r';dtq.classList.add('fade');
   setTimeout(()=>{dtn.textContent=isR?'Ergebnis':`Frage ${n}`;
     if(isR){dtq.innerHTML=`<b class="dres ${cur}">${R[cur]}</b>`;dta.innerHTML='<button class="tab dtre" type="button">↺ Neu prüfen</button>'}
-    else{dtq.textContent=Q[cur][0];dta.innerHTML=Q[cur][1].map((a,i)=>`<button class="tab" type="button" data-i="${i}">${a[0]}</button>`).join('')}
+    else{if(window.nwh)dtq.innerHTML='<span>'+nwh(Q[cur][0])+'</span>';else dtq.textContent=Q[cur][0];dta.innerHTML=Q[cur][1].map((a,i)=>`<button class="tab" type="button" data-i="${i}">${a[0]}</button>`).join('')}
     dtr.classList.toggle('off',n<2||isR);dtq.classList.remove('fade')},reduce?0:220)};
 const reset=()=>{drop();busy=false;svg.querySelectorAll('.on,.now').forEach(e=>e.classList.remove('on','now'));svg.classList.remove('run');cur='q1';n=1;g('q1').classList.add('now');ui();follow('q1')};
 const answer=i=>{if(cur[0]==='r')return;const[, nx,es,dd,lb]=Q[cur][1][i];busy=true;
@@ -2821,6 +2823,88 @@ const route=()=>{const h=location.hash,isPk=h==='#piraten-kapern',isSc=h==='#sma
   if(isCase){scrollTo(0,0);requestAnimationFrame(()=>{if(isPk)drawEdges();else if(isSc)scDraw();else if(isHt){htDg.draw();cht._place()}else if(isPa){paDg.draw();cpa._belt()}else if(isRn)crn._bits()})}
   else{setPin();onScroll();const id=location.hash.slice(1);const t=id&&document.getElementById(id);if(t)requestAnimationFrame(()=>t.scrollIntoView())}};
 addEventListener('hashchange',route);route();
+/* text: keep hyphenated compounds together, justify without big gaps */
+{
+const HY=/[\p{L}\p{N}]+- (?:und|oder|sowie|bis)(?= )|(?:[\p{L}\p{N}]+-)+[\p{L}\p{N}]+[^\s<]*/gu,SKIP='svg,code,pre,.nw,#tbody,.mt,.cn,.fb,script,style,button';
+const keepHy=root=>{root.querySelectorAll('p,li,h3,h4,small,figcaption,.facts span').forEach(el=>{
+  const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ts=[];let t;while(t=tw.nextNode())if(t.data.includes('-')&&!t.parentElement.closest(SKIP))ts.push(t);
+  ts.forEach(t=>{const s=t.data;HY.lastIndex=0;if(!HY.test(s))return;HY.lastIndex=0;const f=document.createDocumentFragment();let i=0,m;
+    while(m=HY.exec(s)){if(m.index>i)f.appendChild(document.createTextNode(s.slice(i,m.index)));const sp=document.createElement('span');sp.className='nw';sp.textContent=m[0];f.appendChild(sp);i=m.index+m[0].length}
+    if(i<s.length)f.appendChild(document.createTextNode(s.slice(i)));t.replaceWith(f)})})};
+document.querySelectorAll('main').forEach(keepHy);
+/* code names in the diagrams break only between their parts (Shipment|Order), never inside a part */
+document.querySelectorAll('.cn b,.cxp b,.fb b').forEach(b=>{if(b.children.length)return;const t=b.textContent.replace(/\u00ad/g,'');if(!/^[A-Za-z0-9_.]+$/.test(t))return;
+  const h=t.replace(/[a-z0-9](?=[A-Z])|[A-Z](?=[A-Z][a-z])/g,'$&<wbr>');if(h!==b.innerHTML)b.innerHTML=h});
+window.nwh=s=>s.replace(HY,'<span class="nw">$&</span>');
+/* Blocksatz without hyphenation: choose the line breaks for the whole paragraph, then stretch or shrink each line
+   a little (word spacing up to GMAX em per gap, letter spacing up to LS em per character) so it is flush on both sides.
+   If one line cannot be set flush within these limits, the whole paragraph is set ragged right instead. */
+const JS='.goal,.csh .lead,.cpage .sdx,.cxp p,.pt .pds',GMAX=.5,MINR=.85,LS=.02,LSN=.006,SAFE=1;
+const inl=(p,el)=>{for(;p&&p!==el;p=p.parentElement){const d=getComputedStyle(p).display;if(!d.startsWith('inline')&&d!=='contents')return false}return true};
+const nowrap=n=>{const c=getComputedStyle(n.parentElement);return c.textWrapMode==='nowrap'||/^(nowrap|pre)$/.test(c.whiteSpace)};
+const px=v=>parseFloat(v)||0;
+const undo=el=>{el.classList.remove('jl');el.querySelectorAll('span.jw').forEach(s=>s.replaceWith(...s.childNodes));el.querySelectorAll('br.jb').forEach(b=>b.remove());el.normalize()};
+const scan=(el,k)=>{const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];let t,flat='';
+  while(t=tw.nextNode()){if(!inl(t.parentElement,el)){flat+='\n';continue}ns.push([t,flat.length]);flat+=t.data}
+  if(!ns.length)return null;
+  const at=i=>{let a=0,b=ns.length-1;while(a<b){const m=(a+b+1)>>1;if(ns[m][1]<=i)a=m;else b=m-1}return[ns[a][0],i-ns[a][1]]};
+  const tk=[],re=/\S+/g;let m;
+  while(m=re.exec(flat)){const a=at(m.index),b=at(m.index+m[0].length-1),r=document.createRange();r.setStart(a[0],a[1]);r.setEnd(b[0],b[1]+1);
+    const rs=[...r.getClientRects()].filter(x=>x.width>0);if(!rs.length)continue;const ys=rs.map(x=>x.top);
+    tk.push({i0:m.index,i1:m.index+m[0].length,c:m[0].length,l:rs[0].left/k,r:Math.max(...rs.map(x=>x.right))/k,t:rs[0].top/k,h:rs[0].height/k,n:Math.max(...ys)-Math.min(...ys)>rs[0].height/2?2:1})}
+  let ln=-1,lt=null;tk.forEach(x=>{if(lt===null||Math.abs(x.t-lt)>=x.h/2){ln++;lt=x.t}x.ln=ln});
+  return{ns,flat,at,tk,lines:ln+1}};
+const fitOne=el=>{undo(el);if(!el.getClientRects().length||getComputedStyle(el).textAlign!=='justify')return;
+  const R=el.getBoundingClientRect(),k=el.offsetWidth?R.width/el.offsetWidth:1;if(!(k>0))return;
+  const cs=getComputedStyle(el),fs=px(cs.fontSize),W=el.clientWidth-px(cs.paddingLeft)-px(cs.paddingRight)-SAFE;
+  el.style.textAlign='left';
+  try{const S=scan(el,k);if(!S||S.tk.length<3)return;const{flat,at,tk}=S,N=tk.length;
+    if(tk.some(x=>x.n>1))return;
+    for(let i=1;i<N;i++)if(flat.slice(tk[i-1].i1,tk[i].i0).includes('\n'))return;
+    const gs=[];for(let i=1;i<N;i++)if(tk[i].ln===tk[i-1].ln)gs.push(tk[i].l-tk[i-1].r);if(!gs.length)return;
+    gs.sort((x,y)=>x-y);const sp=gs[gs.length>>1];if(!(sp>0))return;
+    const GX=Math.max(.5*sp,GMAX*fs-sp),GN=(1-MINR)*sp,LX=LS*fs,LN=LSN*fs;
+    const w=tk.map(x=>x.r-x.l),g=[0],brk=[true];
+    for(let i=1;i<N;i++){g.push(tk[i].ln===tk[i-1].ln?tk[i].l-tk[i-1].r:sp);brk.push(!nowrap(at(tk[i].i0-1)[0]))}
+    /* f: share of the allowed stretch (>0) or shrink (<0) a line needs; |f|>1 cannot be set flush */
+    const need=(s,e)=>{let nat=0,c=0;for(let j=s;j<=e;j++){nat+=(j>s?g[j]:0)+w[j];c+=tk[j].c+(j>s?1:0)}const E=W-nat,gp=e-s;
+      return{nat,f:E>=0?E/(gp*GX+c*LX):E/(gp*GN+c*LN)}};
+    const best=new Array(N+1).fill(Infinity),from=new Array(N+1).fill(-1);best[0]=0;
+    for(let i=0;i<N;i++){if(best[i]===Infinity||!brk[i])continue;
+      for(let j=i;j<N;j++){const last=j===N-1;if(!last&&!brk[j+1])continue;const{nat,f}=need(i,j);let c;
+        if(last)c=nat<=W?0:Infinity;else if(f<-1)c=Infinity;else if(f>1)c=Math.pow(1310+1e3*(f-1),2);else c=Math.pow(10+100*Math.abs(f*f*f),2);
+        if(c===Infinity){if(j>i&&f<-1)break;if(j===i)c=1e12;else continue}
+        if(best[i]+c<best[j+1]){best[j+1]=best[i]+c;from[j+1]=i}}}
+    if(best[N]===Infinity)return;
+    const st=[];for(let j=N;j>0;j=from[j])st.unshift(from[j]);
+    const ends=st.map((s,L)=>L+1<st.length?st[L+1]-1:N-1),fl=st.map((s,L)=>L===st.length-1?0:need(s,ends[L]).f);
+    if(fl.some(f=>f>1)){el.classList.add('jl');return}
+    /* apply: a break before the first token of every line, each line's text wrapped in a span; lines start fully shrunk */
+    const cuts=st.slice(1).map(s=>tk[s].i0),lineAt=i=>{let L=0;while(L<cuts.length&&cuts[L]<=i)L++;return L},sps=st.map(()=>[]);
+    S.ns.forEach(([node,off])=>{const end=off+node.data.length,ps=[[node,off]],pc=getComputedStyle(node.parentElement),bw=px(pc.wordSpacing),bl=px(pc.letterSpacing);
+      cuts.filter(c=>c>off&&c<end).forEach(c=>{const[l,o]=ps[ps.length-1];ps.push([l.splitText(c-o),c])});
+      ps.forEach(([n,o])=>{if(cuts.includes(o)){const b=document.createElement('br');b.className='jb';n.parentNode.insertBefore(b,n)}
+        const L=lineAt(o);if(L<st.length-1){const s=document.createElement('span');s.className='jw';s._b=[bw,bl];n.replaceWith(s);s.appendChild(n);sps[L].push(s)}})});
+    const set=(L,f)=>sps[L].forEach(s=>{s.style.wordSpacing=(s._b[0]+f*(f>0?GX:GN)).toFixed(3)+'px';s.style.letterSpacing=(s._b[1]+f*(f>0?LX:LN)).toFixed(3)+'px'});
+    for(let L=0;L<st.length-1;L++)set(L,-1);
+    /* measure the real width of every shrunk line, then give it exactly the spacing that makes it flush */
+    const A=scan(el,k),ok=A&&A.lines===st.length&&A.tk.length===N&&A.tk.every((x,i)=>x.ln===lineAt(tk[i].i0));
+    if(!ok){undo(el);el.classList.add('jl');return}
+    for(let L=0;L<st.length-1;L++){const s=st[L],e=ends[L];let c=0;for(let j=s;j<=e;j++)c+=tk[j].c+(j>s?1:0);const gp=e-s;
+      const nat=A.tk[e].r-A.tk[s].l+gp*GN+c*LN,E=W-nat,f=E>=0?E/(gp*GX+c*LX):E/(gp*GN+c*LN);
+      if(f>1||f<-1){undo(el);el.classList.add('jl');return}set(L,f)}
+    /* verify: the browser must lay out exactly the planned lines, otherwise fall back to ragged right */
+    const V=scan(el,k);if(!V||V.lines!==st.length||V.tk.length!==N||V.tk.some((x,i)=>x.ln!==lineAt(tk[i].i0)||x.r>V.tk[0].l+W+SAFE+.5)){undo(el);el.classList.add('jl')}
+  }catch(e){undo(el)}finally{el.style.textAlign=''}};
+const fitAll=()=>document.querySelectorAll(JS).forEach(fitOne);
+if(typeof Range!=='undefined'&&Range.prototype.getClientRects){
+  let jT=0;const later=ms=>{clearTimeout(jT);jT=setTimeout(fitAll,ms)};
+  if(typeof ResizeObserver==='function'){const Wm=new WeakMap(),ro=new ResizeObserver(es=>{let c=0;es.forEach(e=>{const v=Math.round(e.contentRect.width);if(Wm.get(e.target)!==v){Wm.set(e.target,v);c=1}});if(c)later(120)});
+    document.querySelectorAll(JS).forEach(el=>ro.observe(el))}
+  else{let jw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==jw){jw=innerWidth;later(180)}});addEventListener('hashchange',()=>later(80))}
+  if(document.fonts)document.fonts.ready.then(()=>later(0));later(60)}
+}
+
 
 }
 </script>
