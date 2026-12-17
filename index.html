@@ -866,6 +866,11 @@ footer a:hover{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.tbody.tan{transition:none}}
 /* phones: ragged right, since justify without word breaks leaves big gaps */
 @media(max-width:720px){.goal{text-align:left}}
+/* ---------- follow-up 17.12.2026 (3) ---------- */
+/* status badge: calm outlined pill, no arrow */
+.open{gap:9px;padding:7px 15px 7px 12px;border:1px solid var(--rule);border-radius:999px;background:color-mix(in srgb,var(--soft) 55%,transparent);color:var(--ink);font-size:14px;font-weight:500;letter-spacing:-.005em;transition:border-color .3s,background .3s}
+.open:hover{border-color:color-mix(in srgb,var(--ink) 22%,var(--rule));background:var(--soft);color:var(--ink)}
+.open .od{width:6px;height:6px;background:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 16%,transparent)}
 </style>
 </head>
 <body>
@@ -880,7 +885,7 @@ footer a:hover{color:var(--ink)}
 
 <main id="home">
 <header class="hero" id="start">
-  <div class="hm"><a class="open" href="#kontakt"><i class="od" aria-hidden="true"></i><span>Offen für den Berufseinstieg</span><span class="ar" aria-hidden="true">→</span></a><span class="clk" id="clk">Hamburg</span></div>
+  <div class="hm"><a class="open" href="#kontakt"><i class="od" aria-hidden="true"></i><span>Offen für den Berufseinstieg</span></a><span class="clk" id="clk">Hamburg</span></div>
   <div class="hmid">
     <div class="lede">
     <h1 class="vh">Dalshad Ahmad</h1>
@@ -903,16 +908,22 @@ footer a:hover{color:var(--ink)}
     <h3 class="wgh">Praxiserfahrung</h3>
     <ol class="wgl">
       <li class="wge"><span class="wgn" aria-hidden="true"></span>
+        <p class="wgd">01/2026 – 04/2026</p>
+        <h4 class="wgt">Bachelorarbeit: NIS2 und <span class="nw">IT-Risikomanagement</span></h4>
+        <p class="wgo">MPC IT Services × FH Wedel</p>
+        <ul class="wgc"><li style="--k:0">Prüfung der NIS2-Betroffenheit</li><li style="--k:1">Durchführung einer NIS2-Gap-Analyse</li><li style="--k:2">Entwicklung von Prozesskonzepten nach ISO/IEC 27001 und BSI 200-3</li></ul>
+      </li>
+      <li class="wge"><span class="wgn" aria-hidden="true"></span>
         <p class="wgd">11/2025 – 01/2026<span class="wgu">3 Monate</span></p>
         <h4 class="wgt">IT-Security-Praktikum</h4>
         <p class="wgo">MPC IT Services GmbH · Hamburg</p>
-        <ul class="wgc"><li style="--k:0">NIS2-Anforderungen für IT-Team und Geschäftsführung</li><li style="--k:1">Prüfung von Sicherheitsrichtlinien</li><li style="--k:2">Remote-Support für Microsoft 365</li><li style="--k:3">MCP-Server mit Python und FastMCP</li></ul>
+        <ul class="wgc"><li style="--k:0">Aufarbeitung der NIS2-Anforderungen für IT-Team und Geschäftsführung</li><li style="--k:1">Prüfung von Sicherheitsrichtlinien</li><li style="--k:2">Remote-Support für Microsoft 365</li><li style="--k:3">Einrichtung eines MCP-Servers mit Python und FastMCP</li></ul>
       </li>
       <li class="wge"><span class="wgn" aria-hidden="true"></span>
-        <p class="wgd">09/2025 – 10/2025<span class="wgu">2 Monate</span></p>
+        <p class="wgd">09/2025 – 10/2025<span class="wgu">1 Monat</span></p>
         <h4 class="wgt">IT-Praktikum: IoT und Datenvisualisierung</h4>
         <p class="wgo">GMSH · Kiel</p>
-        <ul class="wgc"><li style="--k:0">Python-Prototyp für IoT-Sensordaten</li><li style="--k:1">Smart Buildings</li><li style="--k:2">IoT im Gebäudemanagement</li></ul>
+        <ul class="wgc"><li style="--k:0">Entwicklung eines Python-Prototyps zur Visualisierung von IoT-Sensordaten aus Smart Buildings</li><li style="--k:1">Recherche zu Einsatzmöglichkeiten von IoT im Gebäudemanagement</li></ul>
       </li>
     </ol>
   </div>
@@ -923,12 +934,6 @@ footer a:hover{color:var(--ink)}
         <p class="wgd">10/2021 – 09/2026</p>
         <h4 class="wgt">B.Sc. Wirtschaftsinformatik</h4>
         <p class="wgo">Fachhochschule Wedel · Vertiefung Informatik</p>
-        <div class="wgs">
-          <p class="wgd"><b>Bachelorarbeit</b>01/2026 – 04/2026</p>
-          <p class="wgst">NIS2 und IT-Risikomanagement</p>
-          <p class="wgo">bei MPC IT Services GmbH · Hamburg</p>
-          <ul class="wgc"><li style="--k:0">NIS2-Betroffenheitsprüfung</li><li style="--k:1">NIS2-GAP-Analyse</li><li style="--k:2">Prozesskonzepte nach ISO/IEC 27001 und BSI 200-3</li></ul>
-        </div>
       </li>
       <li class="wge"><span class="wgn" aria-hidden="true"></span>
         <p class="wgd">08/2019 – 06/2021</p>
