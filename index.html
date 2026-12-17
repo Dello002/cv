@@ -1107,7 +1107,7 @@ footer a:hover{color:var(--ink)}
     </svg></div></div>
     <i class="wv w3"></i><i class="wv w2"></i><i class="wv w1"></i>
   </div>
-  <p class="lead">Piraten Kapern ist ein Würfelspiel für zwei bis vier Spieler. In jedem Zug wird eine Karte gezogen und mit acht Würfeln gewürfelt. Wer rechtzeitig aufhört, sichert seine Punkte. Die digitale Umsetzung führt vom Hauptmenü über die Spielerlobby bis zur Spielfläche. Spielstände lassen sich speichern und wieder laden.</p>
+  <p class="lead">In einer Einzelarbeit entwickelte ich eine digitale Umsetzung des Würfelspiels Piraten Kapern mit Java und JavaFX. Die Anwendung umfasst ein Hauptmenü, eine Spielerlobby und eine interaktive Spielfläche. Die Spiellogik wurde mit 99 automatisierten JUnit-Tests überprüft.</p>
   <div class="facts fx">
     <div><b data-n="4931">4.931</b><span>Zeilen Quellcode</span></div>
     <div><b data-n="25">25</b><span>Klassen</span></div>
@@ -1131,7 +1131,7 @@ footer a:hover{color:var(--ink)}
 </div></section>
 
 <section id="pk-spiel"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Das Spiel</h2><p class="sdx">Wer an der Reihe ist, zieht eine Karte und wirft alle acht Würfel. Gute Würfel werden behalten. Der Rest wird neu geworfen. Totenköpfe bleiben liegen. Beim dritten Totenkopf endet der Zug ohne Punkte. Wer vorher aufhört, sichert seine Punkte. Das Beispiel zeigt einen Zug in drei Phasen.</p></div>
+  <div class="sh stk fx"><h2 class="s2">Das Spiel</h2><p class="sdx">Jeder Spielzug beginnt mit dem Ziehen einer Karte und dem Wurf von acht Würfeln. Spieler können Würfel behalten, erneut würfeln oder ihre Punkte sichern. Totenköpfe bleiben liegen. Beim dritten Totenkopf endet der Zug im gezeigten Beispiel ohne Punkte.</p></div>
   <div class="meta2 fx"><span>2 bis 4 Spieler</span><span>8 Würfel</span><span>35 Karten</span><span>Ziel: 6.000 Punkte</span></div>
   <div class="demo fx" id="demo">
     <div class="dsteps" id="dsteps"><button class="dst" type="button" data-i="0"><b>1</b><i class="dln" aria-hidden="true"></i><span class="dnm">Wurf</span><span class="rl">Ziehen einer Karte.<br>Wurf aller 8 Würfel.</span></button><button class="dst" type="button" data-i="1"><b>2</b><i class="dln" aria-hidden="true"></i><span class="dnm">Auswahl</span><span class="rl">Behalten guter Würfel.<br>Neuwurf des Rests.<br>Drei Totenköpfe beenden den Zug.</span></button><button class="dst" type="button" data-i="2"><b>3</b><i class="dln" aria-hidden="true"></i><span class="dnm">Wertung</span><span class="rl">Sicherung der Punkte.<br>Wechsel zum nächsten Spieler.</span></button></div>
@@ -1149,7 +1149,7 @@ footer a:hover{color:var(--ink)}
 </div></section>
 
 <section id="pk-arch"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Architektur</h2><p class="sdx">Das Spiel besteht aus zwei getrennten Teilen. Die Oberfläche zeigt das Spiel an und nimmt Klicks entgegen. Die Spiellogik kennt alle Regeln und berechnet die Punkte. Beide Teile sprechen nur über eine Schnittstelle miteinander, den GUIConnector. Deshalb lässt sich die gesamte Spiellogik ohne Fenster testen.</p></div>
+  <div class="sh stk fx"><h2 class="s2">Architektur</h2><p class="sdx">Die Benutzeroberfläche und die Spiellogik sind über die Schnittstelle GUIConnector voneinander entkoppelt. Dadurch lässt sich die gesamte Spiellogik unabhängig von der grafischen Oberfläche testen.</p></div>
   <div class="flow fx">
     <div class="fb"><small>Paket gui</small><b>Oberfläche</b><p>JavaFX zeigt das Spiel an und nimmt Klicks entgegen.</p></div>
     <div class="cx"><div class="lane"><i></i><span>Klick</span></div><div class="lane rv"><i></i><span>Anzeige</span></div></div>
@@ -1161,7 +1161,7 @@ footer a:hover{color:var(--ink)}
 </div></section>
 
 <section id="pk-klassen"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Komponenten</h2><p class="sdx">Fünf Bausteine bilden das Spiel. Im Zentrum steht die PiratesLogic. Sie steuert jeden Zug. Die Oberfläche erreicht sie nur über das Interface GUIConnector. Würfel, Karten und Spieler sind eigene Spielobjekte.</p></div>
+  <div class="sh stk fx"><h2 class="s2">Komponenten</h2><p class="sdx">Die zentrale Klasse PiratesLogic steuert den Spielablauf, prüft die Spielregeln und berechnet die Punkte. Der Controller verarbeitet Benutzereingaben, während JavaFXGUI die Darstellung aktualisiert. Würfel, Karten und Spieler sind als eigenständige Objekte modelliert.</p></div>
   <div class="cd fx" id="cd"><svg id="cdl" aria-hidden="true"></svg>
     <div class="cn" data-id="uic"><small>Controller</small><b>UserInterface&shy;Controller</b><p>Entgegennahme der Klicks und Weitergabe an die Logik.</p></div>
     <div class="cn core" data-id="pl"><small>Logik</small><b>PiratesLogic</b><p>Steuerung des Spielzugs von Wurf über Regelprüfung bis zur Wertung.</p></div>
@@ -1182,7 +1182,7 @@ footer a:hover{color:var(--ink)}
   <p class="hint" style="margin-top:20px">Zweierteam · FH Wedel · SoSe 25</p>
   <h1 class="cst" aria-label="Smart Cities"><span aria-hidden="true"><span class="scl" style="--i:0">S</span><span class="scl" style="--i:1">m</span><span class="scl" style="--i:2">a</span><span class="scl" style="--i:3">r</span><span class="scl" style="--i:4">t</span> <span class="scl" style="--i:6">C</span><span class="scl" style="--i:7">i</span><span class="scl" style="--i:8">t</span><span class="scl" style="--i:9">i</span><span class="scl" style="--i:10">e</span><span class="scl" style="--i:11">s</span></span></h1>
   <div class="city" aria-hidden="true"><svg id="city" viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice"></svg></div>
-  <p class="lead">Das Smart Cities Dashboard bündelt städtische Veranstaltungen in einem Kalender. Die Monatsansicht zeigt alle Termine auf einen Blick. Eine Seitenleiste bietet Suche und Filter nach Datum, Kategorie und Ort. Im Zweierteam entstand die Kalenderansicht vom gemeinsamen Entwurf bis zur Festlegung der Datenstrukturen für das Backend.</p>
+  <p class="lead">Im Zweierteam entwickelten wir eine Kalenderansicht für ein städtisches Dashboard – vom gemeinsamen UI-Entwurf bis zur Definition der Datenstrukturen für das Backend. Die Monatsansicht ermöglicht das Anlegen und Bearbeiten von Terminen. Über die Seitenleiste lassen sich Veranstaltungen durchsuchen und nach Datum, Kategorie und Ort filtern.</p>
   <div class="facts fx">
     <div><b data-n="1">1</b><span>View</span></div>
     <div><b data-n="8">8</b><span>Komponenten</span></div>
@@ -1217,7 +1217,7 @@ footer a:hover{color:var(--ink)}
 </div></section>
 
 <section id="sc-arch"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Architektur</h2><p class="sdx">Die Anwendung ist in drei Ebenen aufgeteilt. Die Komponenten zeigen Kalender und Seitenleiste an und nehmen Eingaben entgegen. Logik und Daten liegen zentral in den Composables. Dazwischen koordiniert eine View beide Seiten. Weil alle Komponenten denselben Zustand nutzen, bleiben Kalender und Terminliste immer synchron.</p></div>
+  <div class="sh stk fx"><h2 class="s2">Architektur</h2><p class="sdx">Die Anwendung gliedert sich in drei Ebenen. Die Komponenten übernehmen Darstellung und Benutzereingaben, während die Composables Daten und Logik zentral verwalten. Die View verbindet beide Ebenen und sorgt für die Synchronisation von Kalender und Terminliste.</p></div>
   <div class="flow fx">
     <div class="fb"><small>Komponenten</small><b>Darstellung</b><p>Anzeige von Kalender und Sidebar.<br>Weitergabe aller Eingaben.</p></div>
     <div class="cx"><div class="lane"><i></i><span>Events</span></div><div class="lane rv"><i></i><span>Props</span></div></div>
@@ -1251,7 +1251,7 @@ footer a:hover{color:var(--ink)}
   <p class="hint" style="margin-top:20px">Einzelarbeit · FH Wedel · SoSe 25</p>
   <h1 class="cst htt" aria-label="Hotelbuchungssystem"><span aria-hidden="true"><span class="scl" style="--i:0">H</span><span class="scl" style="--i:1">o</span><span class="scl" style="--i:2">t</span><span class="scl" style="--i:3">e</span><span class="scl" style="--i:4">l</span><span class="scl" style="--i:5">b</span><span class="scl" style="--i:6">u</span><span class="scl" style="--i:7">c</span><span class="scl" style="--i:8">h</span><span class="scl" style="--i:9">u</span><span class="scl" style="--i:10">n</span><span class="scl" style="--i:11">g</span><span class="scl" style="--i:12">s</span><span class="scl" style="--i:13">s</span><span class="scl" style="--i:14">y</span><span class="scl" style="--i:15">s</span><span class="scl" style="--i:16">t</span><span class="scl" style="--i:17">e</span><span class="scl" style="--i:18">m</span></span></h1>
   <div class="keys" id="keys" aria-hidden="true"></div>
-  <p class="lead">Die Anwendung bildet den Buchungsablauf eines Hotels vollständig ab. Mitarbeitende legen Buchungen an und ordnen Kunden und Zimmer zu. Bei der Ankunft werden die Gäste eingecheckt. Zusatzleistungen landen direkt auf der Buchung. Grundlage war ein Prozessmodell, das Schritt für Schritt in Masken übersetzt wurde.</p>
+  <p class="lead">Auf Grundlage eines BPMN-Prozessmodells entwickelte ich eine Full-Stack-Webanwendung zur Abbildung des Hotelbuchungsprozesses. Die Anwendung ermöglicht die zentrale Verwaltung von Buchungen, Kunden, Gästen, Zimmern und Zusatzleistungen.</p>
   <div class="facts fx">
     <div><b data-n="5621">5.621</b><span>Zeilen Quellcode</span></div>
     <div><b data-n="7">7</b><span>Entitäten</span></div>
@@ -1284,7 +1284,7 @@ footer a:hover{color:var(--ink)}
 </div></section>
 
 <section id="ht-proz"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Der Prozess</h2><p class="sdx">Der Buchungsprozess beginnt mit einer neuen Buchung. Danach wird ein bestehender oder neuer Kunde zugeordnet. Im nächsten Schritt folgt die Wahl eines freien Zimmers für den gewünschten Zeitraum. Bei der Ankunft werden die Gäste eingecheckt. Während des Aufenthalts lassen sich Zusatzleistungen hinzufügen. Zum Schluss wird die Buchung ausgecheckt. Für jeden Schritt gibt es eine eigene Maske.</p></div>
+  <div class="sh stk fx"><h2 class="s2">Der Prozess</h2><p class="sdx">Nach der Zuordnung eines Kunden und eines verfügbaren Zimmers erfolgt der Check-in. Während des Aufenthalts lassen sich Zusatzleistungen erfassen. Der Check-out schließt den Buchungsvorgang ab.</p></div>
   <div class="bpm fx" id="bpm">
     <div class="bpl" id="bpl">
       <i class="ev" data-i="0"></i>
@@ -1302,7 +1302,7 @@ footer a:hover{color:var(--ink)}
 </div></section>
 
 <section id="ht-arch"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Architektur</h2><p class="sdx">Die Anwendung folgt einer klaren Schichtentrennung. Die Masken der Oberfläche greifen nie direkt auf die Datenbank zu. Sie fragen Daten über Repositories ab. Die Repositories erzeugen die SQL-Abfragen automatisch. So bleiben Oberfläche und Datenbank unabhängig voneinander.</p></div>
+  <div class="sh stk fx"><h2 class="s2">Architektur</h2><p class="sdx">Die Anwendung basiert auf einer dreischichtigen Architektur. Die Benutzeroberfläche greift über Repositories auf die Datenbank zu. Spring Data JPA übernimmt gemeinsam mit EclipseLink die Datenzugriffe und die automatische Generierung der SQL-Abfragen.</p></div>
   <div class="flow fx">
     <div class="fb"><small>Paket views</small><b>Oberfläche</b><p>Vaadin-Masken komplett in Java.</p></div>
     <div class="cx"><div class="lane"><i></i><span>Abfrage</span></div><div class="lane rv"><i></i><span>Entitäten</span></div></div>
@@ -1314,7 +1314,7 @@ footer a:hover{color:var(--ink)}
 </div></section>
 
 <section id="ht-klassen"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Komponenten</h2><p class="sdx">Die Oberfläche besteht aus fünf Masken. Die MainView hält sie zusammen und zeigt sie als Tabs. Wählt man in einer Maske eine Buchung oder einen Kunden, gibt die MainView diese Daten an die anderen Masken weiter.</p></div>
+  <div class="sh stk fx"><h2 class="s2">Komponenten</h2><p class="sdx">Die MainView bündelt fünf Eingabemasken in einer Tab-Navigation und koordiniert den Datenaustausch. Ausgewählte Kunden- und Buchungsdaten werden automatisch an die relevanten Masken weitergegeben.</p></div>
   <div class="scd htd fx" id="htd"><svg id="htdl" aria-hidden="true"></svg>
     <div class="cn" data-k="cmv"><small>Kundenmaske</small><b>ClientManagement&shy;View</b><p>Kunden und ihre Buchungen</p></div>
     <div class="cn core" data-k="mv"><small>Koordinator</small><b>MainView</b><p>Tabs und Navigation</p></div>
@@ -1336,7 +1336,7 @@ footer a:hover{color:var(--ink)}
   <p class="hint" style="margin-top:20px">Einzelarbeit · FH Wedel · SoSe 25</p>
   <h1 class="cst pazt" aria-label="Prozessautomatisierung"><span aria-hidden="true"><span class="scl" style="--i:0">P</span><span class="scl" style="--i:1">r</span><span class="scl" style="--i:2">o</span><span class="scl" style="--i:3">z</span><span class="scl" style="--i:4">e</span><span class="scl" style="--i:5">s</span><span class="scl" style="--i:6">s</span><span class="scl phy" style="--i:7">-</span><span class="pw2"><span class="scl" style="--i:8">a</span><span class="scl" style="--i:9">u</span><span class="scl" style="--i:10">t</span><span class="scl" style="--i:11">o</span><span class="scl" style="--i:12">m</span><span class="scl" style="--i:13">a</span><span class="scl" style="--i:14">t</span><span class="scl" style="--i:15">i</span><span class="scl" style="--i:16">s</span><span class="scl" style="--i:17">i</span><span class="scl" style="--i:18">e</span><span class="scl" style="--i:19">r</span><span class="scl" style="--i:20">u</span><span class="scl" style="--i:21">n</span><span class="scl" style="--i:22">g</span></span></span></h1>
   <div class="belt" id="belt" aria-hidden="true"><div class="bsf"></div><div class="brs" id="brs"></div><div class="bgate" id="bgate"></div></div>
-  <p class="lead">Das Projekt automatisiert die Abwicklung von Kundenaufträgen. Jeder Auftrag prüft zuerst den Lagerbestand. Ist genug Ware da, entsteht ein Versandauftrag. Fehlt Ware, wartet der Auftrag auf eine neue Lieferung oder wird storniert. Ein zweiter Prozess füllt das Lager regelmäßig auf.</p>
+  <p class="lead">Für die automatisierte Abwicklung von Kundenaufträgen entwickelte ich zwei ausführbare BPMN-Prozesse zur Lagerbestandsverwaltung und Versandabwicklung. Je nach Warenverfügbarkeit und Lieferart unterstützt die Anwendung Sofort-, Teil- und Komplettlieferungen sowie Stornierungen.</p>
   <div class="facts fx">
     <div><b data-n="2">2</b><span>BPMN-Modelle</span></div>
     <div><b data-n="17">17</b><span>Service-Tasks</span></div>
@@ -1351,7 +1351,7 @@ footer a:hover{color:var(--ink)}
 </header>
 
 <section id="pa-proz"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Die Prozesse</h2><p class="sdx">Zwei Prozesse arbeiten zusammen. Der obere erhöht alle zehn Sekunden den Lagerbestand und meldet eine neue Lieferung. Der untere wickelt einen Auftrag ab. Zuerst wird der vorhandene Bestand den offenen Positionen zugeordnet. Ist Ware verfügbar, entsteht ein Versandauftrag. Danach wird die Trackingnummer erfasst und der Versand angekündigt. Sind alle Positionen geliefert, ist der Auftrag abgeschlossen. Sonst wartet der Prozess auf eine neue Lieferung oder eine Stornierung. Die Tabs zeigen vier typische Abläufe.</p></div>
+  <div class="sh stk fx"><h2 class="s2">Die Prozesse</h2><p class="sdx">Der erste Prozess erhöht im Zehn-Sekunden-Takt den Lagerbestand und signalisiert den Wareneingang. Der zweite ordnet verfügbare Waren den offenen Auftragspositionen zu und erstellt entsprechende Versandaufträge. Anschließend werden Trackingnummern erfasst und Lieferungen angekündigt. Offene Positionen warten auf Nachschub oder eine Stornierung.</p></div>
   <div class="pdx fx">
     <div class="pbar">
       <div class="tabs" id="patabs"><button class="tab on" type="button" data-i="0">Sofort lieferbar</button><button class="tab" type="button" data-i="1">Teillieferung</button><button class="tab" type="button" data-i="2">Komplettlieferung</button><button class="tab" type="button" data-i="3">Stornierung</button></div>
@@ -1364,7 +1364,7 @@ footer a:hover{color:var(--ink)}
 </div></section>
 
 <section id="pa-arch"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Architektur</h2><p class="sdx">Die Prozess-Engine steuert den Ablauf. Sie entscheidet aber nicht selbst. Jeder Schritt ruft einen REST-Service auf. Der Service liest und schreibt die Daten in der Datenbank. Seine Antwort bestimmt, welchen Weg der Prozess an der nächsten Verzweigung nimmt.</p></div>
+  <div class="sh stk fx"><h2 class="s2">Architektur</h2><p class="sdx">Camunda 8 steuert den Prozessablauf, während REST-Services die Geschäftslogik und Datenbankzugriffe übernehmen. Die Rückgabewerte der Services bestimmen über FEEL-Ausdrücke den weiteren Prozessverlauf.</p></div>
   <div class="flow fx">
     <div class="fb"><small>Camunda 8</small><b>Prozess-Engine</b><p>Ausführung beider BPMN-Modelle.</p></div>
     <div class="cx"><div class="lane"><i></i><span>HTTP-Aufruf</span></div><div class="lane rv"><i></i><span>JSON</span></div></div>
@@ -1376,7 +1376,7 @@ footer a:hover{color:var(--ink)}
 </div></section>
 
 <section id="pa-daten"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Datenmodell</h2><p class="sdx">Im Mittelpunkt steht der Auftrag. Ein Kunde kann mehrere Aufträge und Versandaufträge haben. Jeder Auftrag besteht aus Auftragspositionen mit Soll- und Istmenge. Jede Position verweist auf genau einen Artikel. Geliefert wird über Versandaufträge mit eigenen Versandpositionen. Jede Versandposition gehört zu genau einer Auftragsposition. So lässt sich eine Position auch auf mehrere Lieferungen verteilen.</p></div>
+  <div class="sh stk fx"><h2 class="s2">Datenmodell</h2><p class="sdx">Ein Kunde kann mehrere Aufträge und Versandaufträge besitzen. Jede Auftragsposition enthält einen Artikel sowie dessen Soll- und Istmenge. Die Zuordnung einzelner Versandpositionen zu den jeweiligen Auftragspositionen ermöglicht die Aufteilung einer Bestellung auf mehrere Lieferungen.</p></div>
   <div class="scd pad fx" id="pad"><svg id="padl" aria-hidden="true"></svg>
     <div class="cn" data-k="cl"><small>Kunde</small><b>Client</b><p>Name und Anschrift</p></div>
     <div class="cn core" data-k="od"><small>Auftrag</small><b>Order</b><p>Lieferart und Status</p></div>
@@ -1395,7 +1395,7 @@ footer a:hover{color:var(--ink)}
   <p class="hint" style="margin-top:20px">Praktikum · Einzelarbeit · FH Wedel · SoSe 24</p>
   <h1 class="cst rnt" aria-label="Rechnernetz-Labor"><span aria-hidden="true"><span class="scl" style="--i:0">R</span><span class="scl" style="--i:1">e</span><span class="scl" style="--i:2">c</span><span class="scl" style="--i:3">h</span><span class="scl" style="--i:4">n</span><span class="scl" style="--i:5">e</span><span class="scl" style="--i:6">r</span><span class="scl" style="--i:7">n</span><span class="scl" style="--i:8">e</span><span class="scl" style="--i:9">t</span><span class="scl" style="--i:10">z</span><span class="scl" style="--i:11">-</span><span class="scl" style="--i:12">L</span><span class="scl" style="--i:13">a</span><span class="scl" style="--i:14">b</span><span class="scl" style="--i:15">o</span><span class="scl" style="--i:16">r</span></span></h1>
   <div class="rbit" id="rbit" aria-hidden="true"><div class="row" id="rbrow"><i class="pm" id="rbpm"><span>/26</span></i></div><p class="rbcap" id="rbcap"></p></div>
-  <p class="lead">Im Labor wurde ein Netzwerk mit vier Subnetzen geplant und aufgebaut. Büro, WLAN, Server und Router erhielten je einen eigenen Adressbereich. Danach wurden die Verbindungen zwischen den Geräten getestet. Das OSI-Modell zeigt, auf welcher Schicht jeder Test arbeitet.</p>
+  <p class="lead">Im Rahmen des Rechnernetzpraktikums plante und konfigurierte ich Netzwerke mit unterschiedlichen Netzwerkkomponenten wie Routern und Switches. Schwerpunkte waren IPv4-Adressierung, Subnetting sowie die Analyse verschiedener Netzwerkprotokolle anhand des OSI-Modells.</p>
   <div class="tsk fx" id="rntsk">
     <h2 class="tsh">Themen und Werkzeuge</h2>
     <div class="tsv" role="group" aria-roledescription="Karussell" aria-label="Themen und Werkzeuge"></div>
@@ -1405,7 +1405,7 @@ footer a:hover{color:var(--ink)}
 </header>
 
 <section id="rn-netz"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Beispielnetz</h2><p class="sdx">Das Netz ist in vier Subnetze mit je 64 Adressen geteilt. Jedes Subnetz hat eine eigene Netzadresse, 62 nutzbare Hostadressen und eine Broadcast-Adresse. Die Tabs zeigen, wie Ping, SSH und Telnet zwischen den Geräten laufen.</p></div>
+  <div class="sh stk fx"><h2 class="s2">Beispielnetz</h2><p class="sdx">Das Beispielnetz besteht aus vier /26-Subnetzen mit jeweils 64 IP-Adressen, davon 62 nutzbare Hostadressen. Die Simulation veranschaulicht die Kommunikation zwischen Netzwerkgeräten anhand von Ping, SSH und Telnet.</p></div>
   <div class="rnx fx">
     <div class="tabs" id="rntabs"><button class="tab on" type="button" data-i="0">Ping</button><button class="tab" type="button" data-i="1">SSH</button><button class="tab" type="button" data-i="2">Telnet</button></div>
     <p class="pcap" id="rncap" aria-live="polite"></p>
@@ -1422,7 +1422,7 @@ footer a:hover{color:var(--ink)}
 </div></section>
 
 <section id="rn-osi"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">OSI-Modell</h2><p class="sdx">Jede Verbindung durchläuft sieben Schichten. Auf dem Weg nach unten werden die Daten Schicht für Schicht verpackt. Jede Schicht ergänzt eigene Angaben, zum Beispiel Port, IP-Adresse oder MAC-Adresse.</p></div>
+  <div class="sh stk fx"><h2 class="s2">OSI-Modell</h2><p class="sdx">Das OSI-Modell beschreibt die Netzwerkkommunikation in sieben Schichten. Beim Senden werden die Daten schrittweise um Protokollinformationen wie Portnummern, IP- und MAC-Adressen ergänzt. Beim Empfang erfolgt die Verarbeitung in umgekehrter Reihenfolge.</p></div>
   <div class="osi fx" id="osi">
     <div class="olr" data-l="7"><i>7</i><div><b>Anwendung</b><small>SSH · Telnet</small></div><div class="pdu"><span>Daten</span></div></div>
     <div class="olr" data-l="6"><i>6</i><div><b>Darstellung</b><small>Verschlüsselung bei SSH</small></div><div class="pdu"><span>Daten</span></div></div>
@@ -1627,13 +1627,13 @@ const A={
  sap:()=>{let t='';for(let r=0;r<2;r++)for(let c=0;c<2;c++){const x=196+c*34,y=76+r*34;t+=(r===0&&c===1)?`<rect class="a" x="${x}" y="${y}" width="26" height="26" rx="5"/>`:`<rect class="s" x="${x}" y="${y}" width="26" height="26" rx="5"/>`}return `<g class="up"><rect class="s" x="56" y="40" width="208" height="128" rx="12"/><line class="s" x1="56" y1="62" x2="264" y2="62"/><circle class="f" cx="70" cy="51" r="3"/><circle class="f" cx="81" cy="51" r="3" opacity=".5"/><line class="s" x1="74" y1="82" x2="170" y2="82"/><line class="s" x1="74" y1="100" x2="150" y2="100" opacity=".6"/><line class="s" x1="74" y1="118" x2="164" y2="118" opacity=".6"/><line class="s" x1="74" y1="136" x2="138" y2="136" opacity=".6"/><rect class="s" x="74" y="148" width="44" height="12" rx="6"/>${t}</g>`}
 };
 const P=[
- ['Smart Cities Dashboard','Kalender für städtische Veranstaltungen. Termine lassen sich anlegen, durchsuchen und nach Kategorien filtern.','cal',['Vue.js','TypeScript','Tailwind CSS','PostgreSQL','Docker'],'#smart-cities','SoSe 25','Zweierteam','https://github.com/TheSynus/SWP-SS25-SmartCities'],
- ['Hotelbuchungssystem','Webanwendung für den Buchungsablauf eines Hotels. Von der Reservierung über den Check-in bis zum Check-out.','hotel',['Java','Spring Boot','Vaadin','JPA','MariaDB'],'#hotelbuchung','SoSe 25','Einzelarbeit','https://github.com/Dello002/projects_uni/tree/88eb9914aeac0e8d51d85326bd5b7096ec210815/Hotelbuchungssoftware/src/main'],
- ['Prozessautomatisierung','Zwei automatisierte Geschäftsprozesse. Aufträge laufen selbstständig von der Lagerprüfung bis zum Versand.','bpm',['Camunda 8','Spring Boot','MariaDB','Spring Data REST'],'#prozessautomatisierung','SoSe 25','Einzelarbeit','https://github.com/Dello002/projects_uni/tree/88eb9914aeac0e8d51d85326bd5b7096ec210815/Prozessautomation'],
- ['Piraten Kapern','Digitale Umsetzung eines Würfelspiels für zwei bis vier Spieler. Mit Speicherstand und 99 Unit-Tests.','dice',['Java','JavaFX','JUnit 5','Gson'],'#piraten-kapern','WiSe 24','Einzelarbeit','https://github.com/Dello002/projects_uni/tree/88eb9914aeac0e8d51d85326bd5b7096ec210815/piraten-kapern'],
- ['Rechnernetz-Labor','Planung eines Netzwerks mit vier Subnetzen. Test der Verbindungen mit Ping, SSH und Telnet.','net',['Cisco Packet Tracer','IPv4','SSH','Windows Server'],'#rechnernetz-labor','SoSe 24','Einzelarbeit'],
- ['SAP-Praktikum','Reports und Dynpros mit ABAP Objects. Einstieg in SAP Fiori, Fiori Elements und SAPUI5.','sap',['ABAP Objects','Dynpro','SAP Fiori','SAPUI5'],'','WiSe 24','Einzelarbeit'],
- ['Videoportal','Client-Server-Anwendung zum Suchen und Abspielen von Videos. Die Daten kommen über eine API-Anbindung.','vid',['JavaScript','Node.js','HTML','CSS'],'','SoSe 23','Zweierteam']
+ ['Smart Cities Dashboard','Interaktiver Veranstaltungskalender zur Verwaltung städtischer Termine mit integrierter Such- und Filterfunktion.','cal',['Vue.js','TypeScript','Tailwind CSS','PostgreSQL','Docker'],'#smart-cities','SoSe 25','Zweierteam','https://github.com/TheSynus/SWP-SS25-SmartCities'],
+ ['Hotelbuchungssystem','Webanwendung zur Verwaltung von Hotelbuchungen – von der Reservierung bis zum Check-out.','hotel',['Java','Spring Boot','Vaadin','JPA','MariaDB'],'#hotelbuchung','SoSe 25','Einzelarbeit','https://github.com/Dello002/projects_uni/tree/88eb9914aeac0e8d51d85326bd5b7096ec210815/Hotelbuchungssoftware/src/main'],
+ ['Prozessautomatisierung','Automatisierte Auftragsabwicklung mit Camunda 8 – von der Lagerbestandsprüfung bis zum Versand.','bpm',['Camunda 8','Spring Boot','MariaDB','Spring Data REST'],'#prozessautomatisierung','SoSe 25','Einzelarbeit','https://github.com/Dello002/projects_uni/tree/88eb9914aeac0e8d51d85326bd5b7096ec210815/Prozessautomation'],
+ ['Piraten Kapern','Digitales Würfelspiel für zwei bis vier Spieler mit grafischer Benutzeroberfläche und speicherbaren Spielständen.','dice',['Java','JavaFX','JUnit 5','Gson'],'#piraten-kapern','WiSe 24','Einzelarbeit','https://github.com/Dello002/projects_uni/tree/88eb9914aeac0e8d51d85326bd5b7096ec210815/piraten-kapern'],
+ ['Rechnernetz-Labor','Planung, Konfiguration und Simulation von IPv4-Netzwerken mit Cisco Packet Tracer.','net',['Cisco Packet Tracer','IPv4','SSH','Windows Server'],'#rechnernetz-labor','SoSe 24','Einzelarbeit'],
+ ['SAP-Praktikum','Entwicklung von Reports und Dialoganwendungen mit ABAP Objects und Dynpros. Einführung in moderne SAP-Benutzeroberflächen mit SAP Fiori, SAP Fiori elements und SAPUI5.','sap',['ABAP Objects','Dynpro','SAP Fiori','SAPUI5'],'','WiSe 24','Einzelarbeit'],
+ ['Videoportal','Entwicklung einer Client-Server-Webanwendung mit integrierter Videosuche und Videowiedergabe. Die Bereitstellung der Videodaten erfolgt über eine API-Schnittstelle.','vid',['JavaScript','Node.js','HTML','CSS'],'','SoSe 23','Zweierteam']
 ];
 const trk=$('trk');
 const GH='<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
