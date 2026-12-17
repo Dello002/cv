@@ -849,6 +849,23 @@ footer a:hover{color:var(--ink)}
 .goal b{text-align:left}
 /* intro: break Prozess-automatisierung only after "Prozess-" */
 .goal .hy{-webkit-hyphens:manual;hyphens:manual}
+/* ---------- follow-up 17.12.2026 (2) ---------- */
+/* intro: no automatic word breaks on phones and tablets */
+@media(max-width:900px){.goal{-webkit-hyphens:manual;hyphens:manual}}
+/* status link: quiet text with a small dot */
+.open{overflow:visible;gap:10px;min-height:0;padding:0;border:0;border-radius:0;background:none;color:var(--mute);font-weight:500;font-size:15px;transition:color .3s}
+.open::after{content:none}
+.open:hover{border:0;background:none;color:var(--ink);transform:none}
+.open .od{width:7px;height:7px;border-radius:50%;background:var(--ac);flex:none}
+.open .ar{color:inherit;transition:transform .3s}
+.open:hover .ar{transform:translateX(3px)}
+/* terminal: height follows each output, same gap top and bottom */
+.tslot{display:flex;flex-direction:column;justify-content:center;min-width:0}
+@media(max-width:900px){.tslot{justify-content:flex-start}}
+.tbody.tan{transition:height .9s cubic-bezier(.4,0,.2,1)}
+@media(prefers-reduced-motion:reduce){.tbody.tan{transition:none}}
+/* phones: ragged right, since justify without word breaks leaves big gaps */
+@media(max-width:720px){.goal{text-align:left}}
 </style>
 </head>
 <body>
@@ -863,15 +880,15 @@ footer a:hover{color:var(--ink)}
 
 <main id="home">
 <header class="hero" id="start">
-  <div class="hm"><a class="open" href="#kontakt"><svg class="bc" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M8.5 7.5V5.8A1.8 1.8 0 0 1 10.3 4h3.4a1.8 1.8 0 0 1 1.8 1.8v1.7M3 12.5h18M10.5 12.5v1.6h3v-1.6"/></svg><span>Offen für den Berufseinstieg</span><span class="ar" aria-hidden="true">→</span></a><span class="clk" id="clk">Hamburg</span></div>
+  <div class="hm"><a class="open" href="#kontakt"><i class="od" aria-hidden="true"></i><span>Offen für den Berufseinstieg</span><span class="ar" aria-hidden="true">→</span></a><span class="clk" id="clk">Hamburg</span></div>
   <div class="hmid">
     <div class="lede">
     <h1 class="vh">Dalshad Ahmad</h1>
     <p class="stm" id="stm"><span class="k">Geschäftsprozesse</span> <span class="t">verstehen.</span> <br><span class="k k2">Digitale Lösungen</span> <span class="t">entwickeln.</span></p>
-    <p class="goal"><b>Hi, ich bin Dalshad.</b>Als Absolvent der Wirtschaftsinformatik verbinde ich technisches Know-how mit betriebswirtschaftlichem Denken. Besonders begeistern mich Softwareentwicklung, <span class="hy">Prozess&shy;automatisierung</span> und <span class="nw">IT-Sicherheit</span>.<br>Mein Ziel ist es, komplexe Herausforderungen zu verstehen, durchdachte digitale Lösungen zu entwickeln und damit den Arbeitsalltag nachhaltig zu verbessern.</p>
+    <p class="goal"><b>Hi, ich bin Dalshad.</b>Als Absolvent der Wirtschaftsinformatik verbinde ich technisches <span class="nw">Know-how</span> mit betriebswirtschaftlichem Denken. Besonders begeistern mich Softwareentwicklung, <span class="hy">Prozess&shy;automatisierung</span> und <span class="nw">IT-Sicherheit</span>.</p>
     <div class="hcta"><a class="hb pri" href="#projekte">Alle Projekte <span aria-hidden="true">→</span></a><a class="hb" href="https://github.com/Dello002" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a><a class="hb" href="https://www.linkedin.com/in/dalshad-ahmad-a50308182" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></div>
     </div>
-    <div class="term" id="term" aria-hidden="true"><div class="tb"><i></i><i></i><i></i><span>dalshad — zsh</span></div><div class="tbody" id="tbody"></div></div>
+    <div class="tslot" id="tslot"><div class="term" id="term" aria-hidden="true"><div class="tb"><i></i><i></i><i></i><span>dalshad — zsh</span></div><div class="tbody" id="tbody"></div></div></div>
   </div>
   <div class="hf">
     <a class="down" href="#werdegang">Scrollen <span>↓</span></a>
@@ -1418,16 +1435,23 @@ const SCR=[
 ];
 const tbody=$('tbody'),term=$('term'),homeEl=$('home');let tOn=true;
 let tHov=false;const tWait=ms=>new Promise(r=>{const go=()=>{if(tOn&&!tHov&&!homeEl.hidden)setTimeout(r,ms);else setTimeout(go,400)};go()});
-const tAdd=(html,cls)=>{const d=document.createElement('div');d.className=cls;d.innerHTML=html;tbody.appendChild(d);return d};
+const tAdd=(html,cls,par=tbody)=>{const d=document.createElement('div');d.className=cls;d.innerHTML=html;par.appendChild(d);return d};
 const tPrompt=()=>tAdd('<span class="pr">dalshad ~ %</span> <span class="cm"></span><span class="tcur"></span>','tl');
-const tOutput=async(o,anim)=>{const box=tAdd('','to');
+const tOutput=async(o,anim,par=tbody)=>{const box=tAdd('','to',par);
   if(o.kv)for(const[k,v]of o.kv){const r=document.createElement('div');r.className='kv';r.innerHTML=`<span>${k}</span><span>${v}</span>`;box.appendChild(r);if(anim)await tWait(170)}
   if(o.pj)for(const[n,h]of o.pj){const r=document.createElement('div');r.className='tpj';r.innerHTML=`<span>${n}</span>`+(h?`<a href="#${h}" aria-label="${n} ansehen" title="Projekt ansehen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></a>`:'');box.appendChild(r);if(anim)await tWait(150)}
   if(o.ls){const g=document.createElement('div');g.className='ls';box.appendChild(g);for(const it of o.ls){const sp=document.createElement('span');sp.textContent=it;g.appendChild(sp);if(anim)await tWait(150)}}};
 const tType=async(ln,txt)=>{const cm=ln.querySelector('.cm');for(const ch of txt){cm.textContent+=ch;await tWait(45+Math.random()*60)}await tWait(320);ln.querySelector('.tcur').remove()};
+const tslot=$('tslot');let tHs=[],tCur=0,tW=-1;
+const tFit=()=>{const w=tbody.getBoundingClientRect().width;if(!w)return;const m=document.createElement('div');m.className='tbody';m.style.cssText=`position:absolute;width:${w}px;height:auto;visibility:hidden;pointer-events:none`;term.appendChild(m);
+  tHs=SCR.map(([cmd,out])=>{m.innerHTML='';tAdd(`<span class="pr">dalshad ~ %</span> ${cmd}`,'tl',m);tOutput(out,false,m);tAdd('<span class="pr">dalshad ~ %</span> <span class="cm">clear</span><span class="tcur"></span>','tl',m);return Math.ceil(m.getBoundingClientRect().height)});
+  m.remove();tbody.style.height=tHs[tCur]+'px';tslot.style.minHeight=(Math.max(...tHs)+term.offsetHeight-tbody.offsetHeight)+'px'};
+const tSet=k=>{tCur=k;if(tHs.length)tbody.style.height=tHs[k]+'px'};
+new ResizeObserver(()=>{const w=tbody.clientWidth;if(w!==tW){tW=w;tFit()}}).observe(term);if(document.fonts)document.fonts.ready.then(tFit);
+requestAnimationFrame(()=>requestAnimationFrame(()=>tbody.classList.add('tan')));
 if(reduce){const ln=tAdd(`<span class="pr">dalshad ~ %</span> ${SCR[0][0]}`,'tl');tOutput(SCR[0][1],false)}
 else(async()=>{await tWait(1200);let i=0;
-  for(;;){const[cmd,out]=SCR[i%SCR.length];i++;
+  for(;;){const[cmd,out]=SCR[i%SCR.length];tSet(i%SCR.length);i++;
     let ln=tPrompt();await tWait(450);await tType(ln,cmd);await tOutput(out,true);
     ln=tPrompt();await tWait(out.pj?6500:3200);await tType(ln,'clear');await tWait(150);tbody.innerHTML=''}})();
 new IntersectionObserver(es=>{tOn=es[0].isIntersecting},{threshold:.1}).observe(term);
