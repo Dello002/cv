@@ -994,14 +994,16 @@ footer a:hover{color:var(--ink)}
 #case-is .sh.stk{margin-bottom:clamp(30px,4.4vw,56px)}
 
 /* approach steps */
-.isv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 20px}
-.isv li{display:flex;flex-direction:column;align-items:flex-start}
-.isv b{font-size:15px;font-weight:600;color:var(--ac);font-variant-numeric:tabular-nums}
-.isv i{position:relative;display:block;width:100%;height:2px;margin:12px 0 14px;background:var(--rule);overflow:hidden}
-.isv i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.4,0,.2,1);transition-delay:calc(var(--k)*.45s + .35s)}
-.isv.in i::after{transform:none}
-.isv span{font-weight:600;font-size:18px;letter-spacing:-.015em}
-.isv small{display:block;margin-top:6px;color:var(--mute);font-size:14.5px;line-height:1.45}
+.isv{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:1120px;margin-inline:auto}
+.isv::before,.isv::after{content:"";position:absolute;left:10%;right:10%;top:21px;height:2px;background:var(--rule)}
+.isv::after{background:var(--ink);transform-origin:left;transition:transform 2.6s cubic-bezier(.4,0,.2,1) .3s}
+.js .isv::after{transform:scaleX(0)}
+.js .isv.in::after{transform:none}
+.isv li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 8px}
+.isv b{display:grid;place-items:center;width:44px;height:44px;border:1.5px solid var(--ink);border-radius:50%;background:var(--bg);font-weight:600;font-size:16px;font-variant-numeric:tabular-nums;transition:background .5s,color .5s;transition-delay:calc(var(--k)*.55s + .3s)}
+.isv.in b{background:var(--ink);color:var(--bg)}
+.isv li>span{margin-top:14px;font-weight:600;font-size:17px;letter-spacing:-.015em}
+.isv li>small{margin-top:4px;color:var(--mute);font-size:14px;line-height:1.4}
 
 /* figure 1: NIS2 overview */
 .nov{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr) 48px minmax(0,1fr);max-width:1120px;margin:0 auto}
@@ -1162,9 +1164,6 @@ footer a:hover{color:var(--ink)}
   .prow{grid-template-columns:minmax(0,1fr);gap:44px}
   .preg{justify-self:center;width:min(100%,440px)}
 }
-@media(max-width:1000px){
-  .isv{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
 @media(max-width:820px){
   .dtw svg.dt{width:780px}
   .nov{grid-template-columns:minmax(0,1fr);max-width:520px}
@@ -1179,9 +1178,15 @@ footer a:hover{color:var(--ink)}
 @media(max-width:720px){
   .cst.ist{font-size:min(54px,calc((100vw - 40px)/6.1))}
   #case-is h2.s2{font-size:min(40px,calc((100vw - 40px)/9.2))}
-  .isv{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
-  .isv span{font-size:16.5px}
-  .isv small{font-size:13.5px}
+  #bachelorarbeit h2{font-size:min(48px,calc((100vw - 40px)/6.6))}
+  .isv{grid-template-columns:minmax(0,1fr);gap:14px;max-width:420px}
+  .isv::before,.isv::after{left:21px;right:auto;top:22px;bottom:22px;width:2px;height:auto}
+  .isv::after{transform-origin:top}
+  .js .isv::after{transform:scaleY(0)}
+  .isv li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;text-align:left;padding:0}
+  .isv b{grid-row:1/3;align-self:center}
+  .isv li>span{margin:0;align-self:end;font-size:16.5px}
+  .isv li>small{margin:0;align-self:start;font-size:13.5px}
   .gslg{padding:14px;gap:8px 10px}
   .gsc{font-size:14px;padding:8px 10px}
   .prow{margin-top:72px}
@@ -1291,6 +1296,11 @@ footer a:hover{color:var(--ink)}
 <section class="pj" id="projekte"><div class="wrap">
   <div class="sh fx"><h2>Projekte</h2><p class="hint">Hochschulprojekte an der FH Wedel · <a class="hl" href="https://github.com/Dello002/projects_uni" target="_blank" rel="noopener">Code auf GitHub ↗</a></p></div>
   <div class="pgr" id="trk"></div>
+</div></section>
+
+<section class="pj" id="bachelorarbeit"><div class="wrap">
+  <div class="sh fx"><h2>Bachelorarbeit</h2><p class="hint">Abschlussarbeit im B.Sc. Wirtschaftsinformatik</p></div>
+  <div class="pgr pgl" id="batrk"></div>
 </div></section>
 
 <section id="stack"><div class="wrap">
@@ -1667,37 +1677,26 @@ footer a:hover{color:var(--ink)}
 </main>
 <main id="case-is" class="cpage" hidden>
 <header class="wrap csh">
-  <a class="back" href="#projekte">← Alle Projekte</a>
-  <p class="hint" style="margin-top:20px"><span class="nw">Bachelorarbeit</span> · <span class="nw">MPC IT Services × FH Wedel</span> · 2026</p>
+  <a class="back" href="#bachelorarbeit">← Zurück</a>
+  <p class="hint" style="margin-top:20px"><span class="nw">Bachelorarbeit</span> · <span class="nw">MPC IT Services × FH Wedel · 2026</span></p>
   <h1 class="cst ist" aria-label="IT Security"><span aria-hidden="true"><span class="scl" style="--i:0">I</span><span class="scl" style="--i:1">T</span> <span class="scl" style="--i:3">S</span><span class="scl" style="--i:4">e</span><span class="scl" style="--i:5">c</span><span class="scl" style="--i:6">u</span><span class="scl" style="--i:7">r</span><span class="scl" style="--i:8">i</span><span class="scl" style="--i:9">t</span><span class="scl" style="--i:10">y</span></span></h1>
   <p class="issub">NIS2 &amp; Risikomanagement Standards</p>
-  <p class="lead">In meiner Bachelorarbeit bei MPC IT Services habe ich untersucht, welche Anforderungen die NIS2-Richtlinie an Unternehmen stellt. Dafür habe ich die NIS2-Betroffenheit geprüft, den Handlungsbedarf mit einer Gap-Analyse ermittelt und einen Praxisleitfaden für Risiko- und Incident-Management entwickelt. Die Ergebnisse habe ich für Geschäftsführung und <span class="nw">IT-Team</span> aufbereitet und präsentiert.</p>
-  <div class="facts fx">
-    <div><b data-n="24">24</b><span>Stunden bis zur Erstmeldung</span></div>
-    <div><b data-n="72">72</b><span>Stunden bis zur Hauptmeldung</span></div>
-    <div><b data-n="3">3</b><span>Monate bis zur Registrierung</span></div>
-  </div>
-  <div class="tsk fx" id="istsk">
-    <h2 class="tsh">Themen</h2>
-    <div class="tsv" role="group" aria-roledescription="Karussell" aria-label="Themen"></div>
-    <p class="tsc" aria-live="polite"></p>
-    <div class="tsp" aria-hidden="true"><i></i></div>
-  </div>
+  <p class="lead">In meiner Bachelorarbeit bei MPC IT Services habe ich untersucht, welche Anforderungen die NIS2-Richtlinie an Unternehmen stellt. Dafür habe ich geprüft, ob das Unternehmen betroffen ist, und den Handlungsbedarf mit einer Gap-Analyse ermittelt. Daraus entstand ein Praxisleitfaden für das Risiko- und Incident-Management. Die Ergebnisse habe ich für Geschäftsführung und <span class="nw">IT-Team</span> aufbereitet und präsentiert.</p>
 </header>
 
 <section id="is-einblick"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2" data-toc="Einblicke">Einblicke in die Bachelorarbeit</h2><p class="sdx">Die folgenden Abbildungen stammen aus meiner Bachelorarbeit und wurden für diese Seite neu umgesetzt. Sie zeigen den Weg von den Anforderungen der NIS2-Richtlinie über die Prüfung der Betroffenheit bis zur Konzeption eines Risikomanagementprozesses.</p></div>
+  <div class="sh stk fx"><h2 class="s2" data-toc="Einblicke">Einblicke in die Bachelorarbeit</h2><p class="sdx">Die Abbildungen auf dieser Seite stammen aus meiner Bachelorarbeit. Mein Vorgehen umfasste fünf Schritte.</p></div>
   <ol class="isv fx" aria-label="Vorgehen">
-    <li style="--k:0"><b>1</b><i aria-hidden="true"></i><span>Anforderungen</span><small>NIS2-Richtlinie und NIS2UmsuCG aufgearbeitet</small></li>
-    <li style="--k:1"><b>2</b><i aria-hidden="true"></i><span>Betroffenheit</span><small>NIS2-Betroffenheit des Unternehmens geprüft</small></li>
-    <li style="--k:2"><b>3</b><i aria-hidden="true"></i><span>Gap-Analyse</span><small>Handlungsbedarf ermittelt</small></li>
-    <li style="--k:3"><b>4</b><i aria-hidden="true"></i><span>Konzeption</span><small>Leitfaden für Risiko- und Incident-Management entwickelt</small></li>
-    <li style="--k:4"><b>5</b><i aria-hidden="true"></i><span>Präsentation</span><small>Ergebnisse für Geschäftsführung und <span class="nw">IT-Team</span> aufbereitet</small></li>
+    <li style="--k:0"><b>1</b><span>Anforderungen</span><small>NIS2 und NIS2UmsuCG</small></li>
+    <li style="--k:1"><b>2</b><span>Betroffenheit</span><small>Prüfung des Unternehmens</small></li>
+    <li style="--k:2"><b>3</b><span>Gap-Analyse</span><small>Ermittlung des Handlungsbedarfs</small></li>
+    <li style="--k:3"><b>4</b><span>Konzeption</span><small>Risiko- und <span class="nw">Incident-Management</span></small></li>
+    <li style="--k:4"><b>5</b><span>Präsentation</span><small>Geschäftsführung und <span class="nw">IT-Team</span></small></li>
   </ol>
 </div></section>
 
 <section id="is-nis2"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">NIS2-Überblick</h2><p class="sdx">Die NIS2-Richtlinie der EU regelt die Netzwerk- und Informationssicherheit. Ihr Ziel sind einheitliche Mindeststandards und der Schutz kritischer Infrastruktur. In Deutschland wird sie durch das NIS2UmsuCG umgesetzt, das am 06.12.2025 in Kraft getreten ist.</p></div>
+  <div class="sh stk fx"><h2 class="s2">NIS2-Überblick</h2></div>
   <div class="nov fx" role="group" aria-label="Abbildung: NIS2-Überblick">
     <div class="nvc" style="--k:0"><div class="nvt"><b>NIS2</b><span class="nvk">EU</span></div><p>Richtlinie für Netzwerk- und Informationssicherheit</p><span class="nvi"><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M6 18 24 8l18 10z"/><path pathLength="1" d="M8 21.5h32"/><path pathLength="1" d="M12 25v11M20 25v11M28 25v11M36 25v11"/><path pathLength="1" d="M8 39.5h32M5 43.5h38"/></svg></span></div>
     <i class="nva" style="--k:0" aria-hidden="true"></i>
@@ -1757,7 +1756,7 @@ footer a:hover{color:var(--ink)}
   </div>
 </div></section>
 
-<section><div class="wrap csend"><a class="back" href="#projekte">← Zurück zu allen Projekten</a><a class="back" href="#kontakt">Kontakt aufnehmen →</a></div></section>
+<section><div class="wrap csend"><a class="back" href="#bachelorarbeit">← Zurück zur Startseite</a><a class="back" href="#kontakt">Kontakt aufnehmen →</a></div></section>
 </main>
 <main id="lg-im" class="cpage lgp" hidden>
 <header class="wrap csh">
@@ -1878,7 +1877,7 @@ mqN.addEventListener('change',()=>set(false));addEventListener('hashchange',()=>
 /* terminal */
 const SCR=[
  ['cat profil.txt',{kv:[['Name','Dalshad Ahmad'],['Abschluss','B.Sc. Wirtschaftsinformatik'],['Hochschule','FH Wedel'],['Ort','Hamburg'],['Status','<b class="dot">●</b> auf Jobsuche']]}],
- ['ls projekte/',{pj:[['IT Security · NIS2','it-security'],['Smart Cities Dashboard','smart-cities'],['Hotelbuchungssystem','hotelbuchung'],['Prozessautomatisierung','prozessautomatisierung'],['Piraten Kapern','piraten-kapern'],['Rechnernetz-Labor','rechnernetz-labor'],['SAP-Praktikum',''],['Videoportal','']]}],
+ ['ls projekte/',{pj:[['Smart Cities Dashboard','smart-cities'],['Hotelbuchungssystem','hotelbuchung'],['Prozessautomatisierung','prozessautomatisierung'],['Piraten Kapern','piraten-kapern'],['Rechnernetz-Labor','rechnernetz-labor'],['SAP-Praktikum',''],['Videoportal','']]}],
  ['ls interessen/',{ls:['Softwareentwicklung','Software-Testing','IT-Consulting','IT-Security','SAP','Prozessautomatisierung']}],
  ['cat techstack.txt',{kv:[['Frontend','Vue.js · TypeScript · HTML/CSS · Tailwind'],['Backend','Java · Spring Boot · Node.js · Python'],['Datenbanken','PostgreSQL · MariaDB · JPA'],['SAP','ABAP Objects · Fiori/UI5'],['Tools','Git · Docker · Maven · Linux']]}]
 ];
@@ -1950,7 +1949,6 @@ const A={
  sap:()=>{let t='';for(let r=0;r<2;r++)for(let c=0;c<2;c++){const x=196+c*34,y=76+r*34;t+=(r===0&&c===1)?`<rect class="a" x="${x}" y="${y}" width="26" height="26" rx="5"/>`:`<rect class="s" x="${x}" y="${y}" width="26" height="26" rx="5"/>`}return `<g class="up"><rect class="s" x="56" y="40" width="208" height="128" rx="12"/><line class="s" x1="56" y1="62" x2="264" y2="62"/><circle class="f" cx="70" cy="51" r="3"/><circle class="f" cx="81" cy="51" r="3" opacity=".5"/><line class="s" x1="74" y1="82" x2="170" y2="82"/><line class="s" x1="74" y1="100" x2="150" y2="100" opacity=".6"/><line class="s" x1="74" y1="118" x2="164" y2="118" opacity=".6"/><line class="s" x1="74" y1="136" x2="138" y2="136" opacity=".6"/><rect class="s" x="74" y="148" width="44" height="12" rx="6"/>${t}</g>`}
 };
 const P=[
- ['IT Security – NIS2 &amp; Risikomanagement Standards','Einblicke in meine Bachelorarbeit bei MPC IT Services: von der Prüfung der NIS2-Betroffenheit bis zur Konzeption eines Risikomanagementprozesses nach <span class="nw">ISO/IEC 27005</span> und <span class="nw">BSI 200-3</span>.','sec',['NIS2','NIS2UmsuCG','ISO/IEC 27005','BSI 200-3','Gap-Analyse'],'#it-security','2026','Bachelorarbeit'],
  ['Smart Cities Dashboard','Interaktiver Veranstaltungskalender zur Verwaltung städtischer Termine mit integrierter Such- und Filterfunktion.','cal',['Vue.js','TypeScript','Tailwind CSS','PostgreSQL','Docker'],'#smart-cities','SoSe 25','Zweierteam','https://github.com/TheSynus/SWP-SS25-SmartCities'],
  ['Hotelbuchungssystem','Webanwendung zur Verwaltung von Hotelbuchungen – von der Reservierung bis zum Check-out.','hotel',['Java','Spring Boot','Vaadin','JPA','MariaDB'],'#hotelbuchung','SoSe 25','Einzelarbeit','https://github.com/Dello002/projects_uni/tree/88eb9914aeac0e8d51d85326bd5b7096ec210815/Hotelbuchungssoftware/src/main'],
  ['Prozessautomatisierung','Automatisierte Auftragsabwicklung mit Camunda 8 – von der Lagerbestandsprüfung bis zum Versand.','bpm',['Camunda 8','Spring Boot','MariaDB','Spring Data REST'],'#prozessautomatisierung','SoSe 25','Einzelarbeit','https://github.com/Dello002/projects_uni/tree/88eb9914aeac0e8d51d85326bd5b7096ec210815/Prozessautomation'],
@@ -1959,6 +1957,7 @@ const P=[
  ['SAP-Praktikum','Entwicklung von Reports und Dialoganwendungen mit ABAP Objects und Dynpros. Einführung in moderne SAP-Benutzeroberflächen mit SAP Fiori, SAP Fiori elements und SAPUI5.','sap',['ABAP Objects','Dynpro','SAP Fiori','SAPUI5'],'','WiSe 24','Einzelarbeit'],
  ['Videoportal','Entwicklung einer Client-Server-Webanwendung mit integrierter Videosuche und Videowiedergabe. Die Bereitstellung der Videodaten erfolgt über eine API-Schnittstelle.','vid',['JavaScript','Node.js','HTML','CSS'],'','SoSe 23','Zweierteam']
 ];
+const BA=['IT Security – NIS2 &amp; Risikomanagement Standards','Einblicke in meine Bachelorarbeit: Prüfung der NIS2-Betroffenheit, Gap-Analyse und ein Konzept für das Risikomanagement nach <span class="nw">ISO/IEC 27005</span> und <span class="nw">BSI 200-3</span>.','sec',['NIS2','NIS2UmsuCG','ISO/IEC 27005','BSI 200-3','Gap-Analyse'],'#it-security','2026','MPC IT Services × FH Wedel','','Einblicke ansehen'];
 const trk=$('trk');
 const GH='<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
 const PI={
@@ -1995,7 +1994,9 @@ const PV={
  vid:()=>{let s='';for(let x=8;x<520;x+=26)s+=`<rect class="t2" x="${x}" y="14" width="13" height="10" rx="2"/><rect class="t2" x="${x}" y="276" width="13" height="10" rx="2"/>`;
   return s+'<g class="mv"><rect class="l b" x="106" y="52" width="308" height="180" rx="16"/><path class="f" d="M244 116 L286 142 L244 168 Z"/><line class="l lm" x1="132" y1="204" x2="388" y2="204"/><line class="l" x1="132" y1="204" x2="246" y2="204" style="stroke-width:3"/><circle class="l b" cx="246" cy="204" r="6"/></g>'}};
 trk.classList.add('pgl');
-trk.innerHTML=P.map((p,i)=>{const m=[p[5],p[6]].filter(Boolean);return `<article class="pt fx" data-k="${p[2]}"><div class="pbd"><div class="ptop"><span class="pic" aria-hidden="true">${PI[p[2]]}</span><span>${m.join(' · ')}</span><span class="pno" aria-hidden="true">${String(i+1).padStart(2,'0')}</span></div><h3>${p[0]}</h3><p class="pds">${p[1]}</p><div class="tg">${p[3].map(t=>`<span>${t}</span>`).join('')}</div>${p[4]||p[7]?`<div class="lk">${p[4]?`<a class="cs" href="${p[4]}">Projekt ansehen <span aria-hidden="true">→</span></a>`:''}${p[7]?`<a class="gh" href="${p[7]}" target="_blank" rel="noopener" aria-label="Code auf GitHub" title="Code auf GitHub">${GH}</a>`:''}</div>`:''}</div><div class="pvz" data-k="${p[2]}" aria-hidden="true"><svg viewBox="0 0 520 300" preserveAspectRatio="xMidYMid meet">${PV[p[2]]()}</svg></div></article>`}).join('');
+const tileH=(p,no)=>{const m=[p[5],p[6]].filter(Boolean);return `<article class="pt fx" data-k="${p[2]}"><div class="pbd"><div class="ptop"><span class="pic" aria-hidden="true">${PI[p[2]]}</span><span>${m.join(' · ')}</span>${no?`<span class="pno" aria-hidden="true">${no}</span>`:''}</div><h3>${p[0]}</h3><p class="pds">${p[1]}</p><div class="tg">${p[3].map(t=>`<span>${t}</span>`).join('')}</div>${p[4]||p[7]?`<div class="lk">${p[4]?`<a class="cs" href="${p[4]}">${p[8]||'Projekt ansehen'} <span aria-hidden="true">→</span></a>`:''}${p[7]?`<a class="gh" href="${p[7]}" target="_blank" rel="noopener" aria-label="Code auf GitHub" title="Code auf GitHub">${GH}</a>`:''}</div>`:''}</div><div class="pvz" data-k="${p[2]}" aria-hidden="true"><svg viewBox="0 0 520 300" preserveAspectRatio="xMidYMid meet">${PV[p[2]]()}</svg></div></article>`};
+trk.innerHTML=P.map((p,i)=>tileH(p,String(i+1).padStart(2,'0'))).join('');
+$('batrk').innerHTML=tileH(BA,'');
 const setPin=()=>{},hzScroll=()=>{},showP=()=>{};
 
 /* languages tap */
@@ -2721,10 +2722,6 @@ mkCar($('rntsk'),[['Cisco Packet Tracer','Simulation der Netzwerke'],['IPv4','Ad
 
 /* ===== case study: IT Security ===== */
 const cis=$('case-is');
-mkCar($('istsk'),[['NIS2','EU-Richtlinie für Netzwerk- und Informationssicherheit'],['NIS2UmsuCG','Umsetzung der Richtlinie in deutsches Recht'],['Betroffenheitsprüfung','Prüfung, ob NIS2 für ein Unternehmen gilt'],
-  ['Gap-Analyse','Ermittlung des Handlungsbedarfs'],['ISO/IEC 27001','Anforderungen an ein ISMS'],['ISO/IEC 27005','Leitfaden für das Risikomanagement'],['BSI 200-3','Risikoanalyse auf Basis von IT-Grundschutz'],['Incident-Management','Meldung und Behandlung von Sicherheitsvorfällen']],cis);
-{const f=cis.querySelector('.facts'),c=mkCount(f);
- const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){c();o.disconnect()}},{threshold:.25});o.observe(f)}
 /* decision tree */
 {
 const svg=$('dt'),W=880;
