@@ -832,6 +832,22 @@ footer a:hover{color:var(--ink)}
 .mt{font-size:24px;gap:22px}
 }
 .nw{white-space:nowrap}
+/* ---------- follow-up 17.12.2026 ---------- */
+/* header: transparent glass in dark mode */
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .nav{background:linear-gradient(180deg,rgba(12,12,13,.42),rgba(12,12,13,.22));-webkit-backdrop-filter:saturate(1.6) blur(26px);backdrop-filter:saturate(1.6) blur(26px);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}:root:not([data-theme=light]) .nav::before{display:none}}
+:root[data-theme=dark] .nav{background:linear-gradient(180deg,rgba(12,12,13,.42),rgba(12,12,13,.22));-webkit-backdrop-filter:saturate(1.6) blur(26px);backdrop-filter:saturate(1.6) blur(26px);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+:root[data-theme=dark] .nav::before{display:none}
+/* title: each sentence on one line */
+.stm{white-space:nowrap;font-size:min(45px,3.5vw)}
+@media(max-width:900px){.stm{font-size:min(46px,calc((100vw - 2 * max(4vw,20px)) / 14))}}
+/* terminal: 3D slab, no glow */
+:root{--te:light-dark(#d4d4da,#26262c);--tsh:light-dark(rgba(20,20,30,.22),rgba(0,0,0,.6))}
+.hmid{perspective:1600px}
+.term{--rx:6deg;--ry:-12deg;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-origin:40% 50%;border-color:var(--te);box-shadow:1px 1px 0 var(--te),2px 2px 0 var(--te),3px 3px 0 var(--te),4px 4px 0 var(--te),5px 5px 0 var(--te),6px 6px 0 var(--te),7px 7px 0 var(--te),8px 8px 0 var(--te),26px 34px 34px -14px var(--tsh),60px 80px 80px -40px var(--tsh);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.tb{background:linear-gradient(180deg,color-mix(in srgb,var(--soft) 60%,var(--bg)),var(--soft))}
+.tbody{background:linear-gradient(160deg,var(--bg) 55%,color-mix(in srgb,var(--soft) 70%,var(--bg)))}
+@media(max-width:900px){.term{--rx:9deg;--ry:0deg;transform:rotateX(var(--rx)) scale(.97);transform-origin:50% 100%}}
+@media(prefers-reduced-motion:reduce){.term{transition:none}}
 </style>
 </head>
 <body>
@@ -851,8 +867,8 @@ footer a:hover{color:var(--ink)}
     <div class="lede">
     <h1 class="vh">Dalshad Ahmad</h1>
     <p class="stm" id="stm"><span class="k">Geschäftsprozesse</span> <span class="t">verstehen.</span> <br><span class="k k2">Digitale Lösungen</span> <span class="t">entwickeln.</span></p>
-    <p class="goal"><b>Hi, ich bin Dalshad.</b>Als Wirtschaftsinformatiker verbinde ich technisches Know-how mit betriebswirtschaftlichem Denken. Besonders begeistern mich Softwareentwicklung, Prozessautomatisierung und <span class="nw">IT-Sicherheit</span>.</p>
-    <div class="hcta"><a class="hb pri" href="#projekte">Alle Projekte <span aria-hidden="true">→</span></a><a class="hb" href="https://github.com/Dello002" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a><a class="hb" href="https://www.linkedin.com/in/dalshad-ahmad-a50308182" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a><a class="hb ac" href="#kontakt">Get in Touch <span aria-hidden="true">→</span></a></div>
+    <p class="goal"><b>Hi, ich bin Dalshad.</b>Wirtschaftsinformatiker (B.Sc.) mit Praxis in <span class="nw">IT-Security</span> und Softwareentwicklung. Ich verbinde technisches Know-how mit betriebswirtschaftlichem Denken. Schwerpunkte: Softwareentwicklung, Prozessautomatisierung und <span class="nw">IT-Sicherheit</span>. Mein Ziel: der Berufseinstieg im Raum Hamburg.</p>
+    <div class="hcta"><a class="hb pri" href="#projekte">Alle Projekte <span aria-hidden="true">→</span></a><a class="hb" href="https://github.com/Dello002" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a><a class="hb" href="https://www.linkedin.com/in/dalshad-ahmad-a50308182" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></div>
     </div>
     <div class="term" id="term" aria-hidden="true"><div class="tb"><i></i><i></i><i></i><span>dalshad — zsh</span></div><div class="tbody" id="tbody"></div></div>
   </div>
@@ -1370,6 +1386,8 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 let ci=0;const big=$('stm'),bigTxt=big.textContent;
 big.querySelectorAll('span').forEach(sp=>{sp.setAttribute('aria-hidden','true');sp.innerHTML=sp.textContent.split(' ').map(w=>`<span class="wd">${[...w].map(c=>`<span class="ch" style="--i:${ci++}">${c}</span>`).join('')}</span>`).join(' ')});
 big.insertAdjacentHTML('afterbegin',`<span class="vh">${bigTxt}</span>`);
+const fitStm=()=>{big.style.fontSize='';const fs=parseFloat(getComputedStyle(big).fontSize),need=big.scrollWidth,have=big.clientWidth;if(have&&need>have+1)big.style.fontSize=(fs*have/need*.98).toFixed(2)+'px'};
+new ResizeObserver(fitStm).observe(big.parentElement);if(document.fonts)document.fonts.ready.then(fitStm);
 const clk=$('clk');
 const tick=()=>{try{clk.textContent='Hamburg, '+new Intl.DateTimeFormat('de-DE',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Berlin'}).format(new Date())+' Uhr'}catch(_){}};
 tick();setInterval(tick,30000);
@@ -1412,6 +1430,9 @@ else(async()=>{await tWait(1200);let i=0;
     let ln=tPrompt();await tWait(450);await tType(ln,cmd);await tOutput(out,true);
     ln=tPrompt();await tWait(out.pj?6500:3200);await tType(ln,'clear');await tWait(150);tbody.innerHTML=''}})();
 new IntersectionObserver(es=>{tOn=es[0].isIntersecting},{threshold:.1}).observe(term);
+if(fine&&!reduce){const hz=term.parentElement,mq9=matchMedia('(max-width:900px)');let tf=0;
+ hz.addEventListener('pointermove',e=>{if(mq9.matches)return;cancelAnimationFrame(tf);tf=requestAnimationFrame(()=>{const r=term.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width-.5,-1,1),y=clamp((e.clientY-r.top)/r.height-.5,-1,1);term.style.setProperty('--ry',(-12+x*6).toFixed(2)+'deg');term.style.setProperty('--rx',(6-y*4).toFixed(2)+'deg')})});
+ hz.addEventListener('pointerleave',()=>{cancelAnimationFrame(tf);term.style.removeProperty('--ry');term.style.removeProperty('--rx')})}
 if(fine){term.addEventListener('pointerenter',()=>{tHov=true});term.addEventListener('pointerleave',()=>{tHov=false})}
 
 /* marquee */
