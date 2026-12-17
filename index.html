@@ -1246,7 +1246,8 @@ section.zq{padding-block:clamp(72px,10vw,136px) clamp(24px,4vw,48px)}
   .zqf figcaption span{font-size:13.5px}
 }
 @media(prefers-reduced-motion:reduce){.js .zqf .zqm,.js .zqf .zqt p,.js .zqf figcaption{opacity:1;transform:none}.zw{background-size:100% .07em}}
-.jl{text-align:left!important}.jha{-webkit-hyphens:auto!important;hyphens:auto!important}
+.jl{text-align:left!important}
+@media(max-width:720px){.csh .lead,.cpage .sdx,.cxp p{text-align:left!important;-webkit-hyphens:auto!important;hyphens:auto!important}.csh .lead .nw,.cpage .sdx .nw,.cxp p .nw{white-space:normal!important}}
 @media(max-width:720px){.facts div{padding-inline:2px}.facts span{font-size:min(13.5px,3.5vw)}}
 </style>
 </head>
@@ -2842,16 +2843,13 @@ window.nwh=s=>s.replace(HY,'<span class="nw">$&</span>');
    a single word in the last line, hyphens on consecutive lines and a line starting with a dash.
    FORCE paragraphs (the project texts) always stay justified; the others are set ragged right if a line cannot be flush. */
 const JS='.goal,.csh .lead,.cpage .sdx,.cxp p,.pt .pds',FORCE='.csh .lead,.cpage .sdx',GMAX=.5,MINR=.8,SAFE=.5;
-/* narrow measures (phones, W<500px): the project texts are left-aligned (class jl, owner's wish) and every line is filled as far as possible, breaking at the extra hyphenation points; no sentence rule there. Wide measures keep RGF 60 / FMAX 4 */
+/* narrow measures (phones, W<500px) accept wider gaps before a line may end ragged; wide measures keep RGF 60 / FMAX 4 */
 /* costs in 'ugliness points' per line, squared and summed: flush line 10*f^2 (f=1: gaps of 0.5em), ragged line RG/RS + 40*emptiness */
-const FMAX=6,RG=32,RGF=160,RS=30,UH=3,UW=2,UHH=40,UHL=8,UD=10,UO=400,UA=7,HARD=1e9;
-/* phones only (measure under 500px): extra hyphenation points for the project texts, German TeX patterns (de-1996), at least 3 letters on each side of a break */
-const AHS='Abbil|dung Abbil|dun|gen Abfra|gen Abwick|lung Adres|sen Adres|sie|rung Ana|lyse Anfor|de|run|gen Anle|gen Anschlie|ßend Anwen|dung Archi|tek|tur Arti|kel Auf|ent|halts Auf|tei|lung Auf|trags|po|si|tion Auf|trags|po|si|tio|nen Auf|träge Aus|drü|cke Aus|ge|wählte Bache|lor|ar|beit Bau|steine Bear|bei|ten Behand|lung Bei|spiel Bei|spiel|netz Benut|zer|ein|ga|ben Benut|zer|ober|flä|che Bestel|lung Betrof|fen|heits|prü|fung Bewer|tung Buchun|gen Buchungs|da|ten Buchungs|vor|gang Dar|stel|lung Dash|board Daten|aus|tausch Daten|bank Daten|bank|zu|griffe Daten|struk|tu|ren Daten|zu|griffe Defi|ni|tion Dritt|dienst|an|bie|ter Ein|ga|be|mas|ken Ein|ga|ben Ein|rich|tun|gen Ein|zel|ar|beit Emp|fang Ent|wurf Ergeb|nisse Gene|rie|rung Geschäfts|füh|rung Geschäfts|lei|tung Geschäfts|lo|gik Grund|lage Hand|lungs|be|darf Haupt|menü Host|adres|sen Hotel|bu|chungs|pro|zes|ses Iden|ti|fi|ka|tion Inci|dent Ist|menge Kalen|der Kalen|der|an|sicht Kate|go|rie Kom|mu|ni|ka|tion Kom|plett|lie|fe|run|gen Kom|po|nen|ten Kun|den|auf|trä|gen Lager|be|stand Lager|be|stands|ver|wal|tung Lie|fer|art Lie|fe|run|gen Manage|ment Maß|nah|men Mel|de|pflich|ten Mona|ten Monats|an|sicht Nach|schub Navi|ga|tion Netz|werke Netz|werk|ge|rä|ten Netz|werk|kom|mu|ni|ka|tion Netz|werk|kom|po|nen|ten Netz|werk|pro|to|kolle Ober|flä|che Pflicht|ver|let|zun|gen Pira|ten Port|num|mern Posi|tio|nen Pra|xis|leit|fa|den Pro|to|koll|in|for|ma|tio|nen Pro|zess Pro|zess|ab|lauf Pro|zesse Pro|zess|mo|dells Pro|zess|ver|lauf Prü|fung Rech|ner|netz|prak|ti|kums Rei|hen|folge Richt|li|nie Risi|ken Risi|ko|ma|nage|ment Risi|ko|ma|nage|ment|pro|zess Rou|tern Rück|ga|be|werte Schich|ten Schnell|check Schnitt|stelle Schu|lun|gen Schwer|punkte Sei|ten|leiste Sek|to|ren Sekun|den Simu|la|tion Spiel|ab|lauf Spie|ler Spie|ler|lobby Spiel|flä|che Spiel|lo|gik Spiel|re|geln Spiel|zug Stan|dard Stan|dards Stor|nie|rung Stor|nie|run|gen Sub|net|ting Sub|net|zen Syn|chro|ni|sa|tion Ter|mine Ter|mi|nen Ter|min|liste Toten|kopf Toten|köpfe Tracking|num|mern Tätig|keits|be|reich Umset|zung Unter|neh|men Unter|neh|mens|größe Ver|an|stal|tun|gen Ver|ar|bei|tung Ver|sand|ab|wick|lung Ver|sand|auf|träge Ver|sand|po|si|tio|nen Ver|wal|tung Vor|ge|hen Waren|ein|gang Waren|ver|füg|bar|keit Web|an|wen|dung Wert|schöp|fung Wäh|rend Wür|feln Wür|fel|spiels Zim|mern Zim|mers Zuord|nung Zusatz|leis|tun|gen Zwei|er|team aktua|li|siert ange|kün|digt arbei|ten auf|be|rei|tet aus|führ|bare auto|ma|tisch auto|ma|ti|sche auto|ma|ti|sierte auto|ma|ti|sier|ten außer|halb behal|ten berech|net beschrei|ben besit|zen bestim|men betrof|fen betrof|fene betrof|fe|ner blei|ben bün|delt die|sel|ben digi|tale drei|schich|ti|gen drit|ten durch|su|chen eigen|stän|dige ein|zel|ner emp|fängt ent|hält ent|kop|pelt ent|spre|chende ent|stand ent|wi|ckelte ent|wi|ckel|ten erfas|sen ermit|telt ermög|licht eta|blier|ten fil|tern gemein|sam gemein|sa|men gezeig|ten glie|dert gra|fi|schen grei|fen indi|rekt inner|halb inter|ak|tive jewei|li|gen kon|fi|gu|rierte kon|zi|piert koor|di|niert meh|rere model|liert nutz|bare offe|nen prä|sen|tiert regis|trie|ren rele|van|ten schritt|weise signa|li|siert stam|men steu|ert städ|ti|sches teil|neh|men umge|kehr|ter unab|hän|gig unter|schied|li|chen unter|stützt unter|sucht ver|an|schau|licht ver|ant|wort|lich ver|ar|bei|tet ver|bin|det ver|füg|bare ver|füg|ba|ren ver|schie|de|ner ver|wal|ten von|ein|an|der wei|te|ren wei|ter|ge|ge|ben wäh|rend wür|feln zen|tral zen|trale zusam|men zusam|men|ge|führt zwi|schen Über|wa|chung über|neh|men über|nimmt über|prüft';let AH=null;
-const ahOf=w=>{if(!AH){AH=new Map();AHS.split(' ').forEach(h=>{const p=[];let n=0;h.split('|').forEach((x,i,a)=>{n+=x.length;if(i<a.length-1)p.push(n)});AH.set(h.replace(/\|/g,''),p)})}return AH.get(w)};
+const FMAX=6,RG=32,RGF=160,RS=30,UH=3,UW=2,UHH=40,UHL=8,UD=10,UO=400,HARD=1e9;
 const px=v=>parseFloat(v)||0;
 const isBlk=n=>{const d=getComputedStyle(n).display;return!d.startsWith('inline')&&d!=='contents'};
 const nwc=(n,el)=>{for(let p=n.parentElement;p&&p!==el;p=p.parentElement){const c=getComputedStyle(p);if(c.textWrapMode==='nowrap'||/^(nowrap|pre)$/.test(c.whiteSpace))return true}return false};
-const undo=el=>{el.classList.remove('jl','jha');el.querySelectorAll('span.jh').forEach(s=>s.classList.contains('ja')?s.remove():s.replaceWith('\u00ad'));
+const undo=el=>{el.classList.remove('jl');el.querySelectorAll('span.jh').forEach(s=>s.replaceWith('\u00ad'));
   el.querySelectorAll('span.jw').forEach(s=>s.replaceWith(...s.childNodes));el.querySelectorAll('br.jb').forEach(b=>b.remove());el.normalize()};
 const collect=el=>{const ns=[],wb=[];let flat='';
   const walk=p=>{for(let c=p.firstChild;c;c=c.nextSibling){if(c.nodeType===3){ns.push([c,flat.length]);flat+=c.data}
@@ -2865,20 +2863,16 @@ const lineBox=(nodes,k)=>{let l=1/0,r=-1/0,t=1/0,b=-1/0;nodes.forEach(n=>{const 
 const fitOne=el=>{undo(el);if(!el.getClientRects().length||getComputedStyle(el).textAlign!=='justify')return;
   const force=el.matches(FORCE),R=el.getBoundingClientRect(),k=el.offsetWidth?R.width/el.offsetWidth:1;if(!(k>0))return;
   const cs=getComputedStyle(el),fs=px(cs.fontSize),lh=px(cs.lineHeight)||fs*1.4,W=el.clientWidth-px(cs.paddingLeft)-px(cs.paddingRight)-SAFE;
-  const ahy=force&&W<500,C=collect(el),{flat,at,wb}=C;if(!C.ns.length)return;
-  const tk=[],re=/\S+/g;let m;while(m=re.exec(flat))tk.push([m.index,m.index+m[0].length]);
-  const NB=[];if(ahy&&!(force&&W<500)){const nr=/MPC IT Services/g;while(m=nr.exec(flat))NB.push([m.index,m.index+m[0].length])}if(tk.length<3)return;
+  const C=collect(el),{flat,at,wb}=C;if(!C.ns.length)return;
+  const tk=[],re=/\S+/g;let m;while(m=re.exec(flat))tk.push([m.index,m.index+m[0].length]);if(tk.length<3)return;
   for(let i=1;i<tk.length;i++)if(flat.slice(tk[i-1][1],tk[i][0]).includes('\n'))return;
   /* pieces: tokens cut at soft hyphens and <wbr>; bt = kind of break allowed after the piece */
   const P=[],SE=[],DA=[];
   tk.forEach(([a,b],t)=>{const word=flat.slice(a,b).replace(/\u00ad/g,'');SE.push(/[.!?][\"“”'’)»]*$/.test(word));DA.push(/^[–—]$/.test(word));
     const cuts=[];for(let i=a;i<b;i++)if(flat[i]==='\u00ad'&&!nwc(at(i)[0],el))cuts.push([i,i+1,'shy']);
-    wb.forEach(w=>{if(w>a&&w<b)cuts.push([w,w,'wbr'])});
-    if(ahy){const mp=[];let pl='';for(let i=a;i<b;i++)if(flat[i]!=='\u00ad'){mp.push(i);pl+=flat[i]}
-      const wr=/[A-Za-zÄÖÜäöüß]+/g;let q;while(q=wr.exec(pl)){const ps=ahOf(q[0]);if(ps)ps.forEach(o=>{const fi=mp[q.index+o];if(flat[fi-1]!=='\u00ad')cuts.push([fi,fi,'ahy'])})}
-      for(let i=a+1;i<b-1;i++)if(flat[i]==='-'&&/[\p{L}\p{N}]/u.test(flat[i-1])&&/[\p{L}\p{N}]/u.test(flat[i+1])&&!wb.includes(i+1))cuts.push([i+1,i+1,'wbr'])}cuts.sort((x,y)=>x[0]-y[0]);
+    wb.forEach(w=>{if(w>a&&w<b)cuts.push([w,w,'wbr'])});cuts.sort((x,y)=>x[0]-y[0]);
     let s=a;cuts.forEach(([e,n,ty])=>{if(e>s){P.push({s,e,t,bt:ty});s=n}else s=Math.max(s,n)});
-    const sp=t<tk.length-1&&!nwc(at(tk[t+1][0]-1)[0],el)&&!(ahy&&NB.some(([x,y])=>a>=x&&b<y));P.push({s,e:b,t,bt:sp?'sp':null})});
+    const sp=t<tk.length-1&&!nwc(at(tk[t+1][0]-1)[0],el);P.push({s,e:b,t,bt:sp?'sp':null})});
   P.forEach(p=>{if(p.e>p.s&&!flat.slice(p.s,p.e).replace(/\u00ad/g,''))p.e=p.s});
   /* measure every piece on one long line (no wrapping, no automatic hyphens) */
   const st=el.style,MP=['white-space','text-align','hyphens','-webkit-hyphens'],MV=['nowrap','left','none','none'];
@@ -2893,43 +2887,41 @@ const fitOne=el=>{undo(el);if(!el.getClientRects().length||getComputedStyle(el).
   finally{MP.forEach(q=>st.removeProperty(q));wbs.forEach(w=>w.removeAttribute('style'))}
   for(let i=P.length-1;i>=0;i--)if(P[i].l==null){if(i>0&&P[i].bt&&!P[i-1].bt)P[i-1].bt=P[i].bt;P.splice(i,1)}
   if(!(sp>0)||P.length<3)return;
-  const nar=W<500,fl=force&&nar,Wf=fl?W-1.5:W,RGFw=nar?RGF:60,FMw=nar?99:4,M=P.length,GX=Math.max(.5*sp,GMAX*fs-sp),GN=(1-MINR)*sp;
+  const nar=W<500,RGFw=nar?RGF:60,FMw=nar?FMAX:4,M=P.length,GX=Math.max(.5*sp,GMAX*fs-sp),GN=(1-MINR)*sp;
   /* dp over (start piece, previous line hyphenated) */
   const best=new Float64Array(2*M+2).fill(1/0),from=new Int32Array(2*M+2).fill(-1),rg=new Uint8Array(2*M+2);best[0]=0;
   for(let i=0;i<M;i++)for(let h=0;h<2;h++){const b0=best[2*i+h];if(b0===1/0||(i&&!P[i-1].bt))continue;
     for(let j=i;j<M;j++){const last=j===M-1;if(!last&&!P[j].bt)continue;
-      const ty=last?null:P[j].bt,nat=P[j].r-P[i].l+(ty==='shy'||ty==='ahy'?hw:0),gp=P[j].t-P[i].t;let u,x=0,r=0;
-      if(last){if(nat>Wf)break;u=i&&gp===0?UO:0;if(h)u+=UHL}
-      else if(fl){const E=Wf-nat;if(E<0)break;u=100*E/W;r=1;if(ty==='shy')u+=1;if(ty==='ahy')u+=2;if(ty==='wbr')u+=1;if((ty==='shy'||ty==='wbr'||ty==='ahy')&&h)u+=4}
+      const ty=last?null:P[j].bt,nat=P[j].r-P[i].l+(ty==='shy'?hw:0),gp=P[j].t-P[i].t;let u,x=0,r=0;
+      if(last){if(nat>W)break;u=i&&gp===0?UO:0;if(h)u+=UHL}
       else{const E=W-nat;if(E<-gp*GN-.01)break;const f=gp?E/(gp*(E>=0?GX:GN)):(E>.5?99:0);
         /* flush line, or (if it would gap too much) a ragged line; a line that ends a sentence may end ragged more cheaply */
         u=f<=FMw?10*f*f:1/0;
-        if(E>=0&&!(force&&nar)){const se=ty==='sp'&&SE[P[j].t],ur=(se?RS:force?RGFw:RG)+(force?100:40)*E/W;if(ur<u){u=ur;r=se?1:2}}
-        const hy=ty==='shy'||ty==='wbr'||ty==='ahy';if(ty==='shy')u+=UH;if(ty==='ahy')u+=nar?2:UA;if(nar&&ty==='shy')u-=1;if(ty==='wbr')u+=UW;if(hy&&h)u+=nar?6:UHH;
-        for(let t=P[j].t-1;t>=P[i].t;t--)if(SE[t]){if(P[j].t-t<=2&&!(force&&nar))x=force?HARD:2500;break}}
+        if(E>=0){const se=ty==='sp'&&SE[P[j].t],ur=(se?RS:force?RGFw:RG)+(force?100:40)*E/W;if(ur<u){u=ur;r=se?1:2}}
+        const hy=ty==='shy'||ty==='wbr';if(ty==='shy')u+=UH;if(ty==='wbr')u+=UW;if(hy&&h)u+=UHH;
+        for(let t=P[j].t-1;t>=P[i].t;t--)if(SE[t]){if(P[j].t-t<=2)x=force?HARD:2500;break}}
       if(DA[P[i].t]&&(i===0||P[i-1].t!==P[i].t))u+=UD;
       const c=u*u+x;
-      const nh=!last&&(ty==='shy'||ty==='wbr'||ty==='ahy')?1:0,kk=2*(j+1)+nh;if(b0+c<best[kk]){best[kk]=b0+c;from[kk]=2*i+h;rg[kk]=r}}}
+      const nh=!last&&(ty==='shy'||ty==='wbr')?1:0,kk=2*(j+1)+nh;if(b0+c<best[kk]){best[kk]=b0+c;from[kk]=2*i+h;rg[kk]=r}}}
   let e=best[2*M]<=best[2*M+1]?2*M:2*M+1;if(best[e]===1/0)return;
   const ln=[],rag=[];while(e>0){const f=from[e];ln.unshift([f>>1,(e>>1)-1]);rag.unshift(rg[e]);e=f}
   if(!force&&rag.some(x=>x)){el.classList.add('jl');return}
-  if(fl)el.classList.add('jl');
   /* apply: split text at every line start and soft-hyphen break, add br.jb, show the hyphen, wrap each line's text */
-  const starts=[],shy=new Set(),ahs=new Set();
-  ln.slice(0,-1).forEach(([,j])=>{const p=P[j];if(p.bt==='shy'){shy.add(p.e);starts.push(p.e+1)}else if(p.bt==='wbr')starts.push(p.e);else if(p.bt==='ahy'){starts.push(p.e);ahs.add(p.e)}else starts.push(P[j+1].s)});
+  const starts=[],shy=new Set();
+  ln.slice(0,-1).forEach(([,j])=>{const p=P[j];if(p.bt==='shy'){shy.add(p.e);starts.push(p.e+1)}else if(p.bt==='wbr')starts.push(p.e);else starts.push(P[j+1].s)});
   const lineOf=i=>{let L=0;while(L<starts.length&&starts[L]<=i)L++;return L},cutAt=new Set([...starts,...shy]),lines=ln.map(()=>[]),jw=ln.map(()=>[]);
   C.ns.forEach(([node,off])=>{const end=off+node.data.length,ps=[[node,off]];
     [...cutAt].filter(c=>c>off&&c<end).sort((x,y)=>x-y).forEach(c=>{const[l,o]=ps[ps.length-1];ps.push([l.splitText(c-o),c])});
     ps.forEach(([n,o])=>{let L=lineOf(o);
       if(shy.has(o)&&n.data[0]==='\u00ad'){const hs=document.createElement('span');hs.className='jh';hs.textContent='-';n.parentNode.insertBefore(hs,n);lines[L].push(hs);
         n.data=n.data.slice(1);if(!n.data){n.remove();return}o++;L=lineOf(o)}
-      if(starts.includes(o)){if(ahs.has(o)&&L>0){const hs=document.createElement('span');hs.className='jh ja';hs.textContent='-';n.parentNode.insertBefore(hs,n);lines[L-1].push(hs)}const b=document.createElement('br');b.className='jb';n.parentNode.insertBefore(b,n)}
+      if(starts.includes(o)){const b=document.createElement('br');b.className='jb';n.parentNode.insertBefore(b,n)}
       lines[L].push(n);if(L<ln.length-1){const s=document.createElement('span');s.className='jw';n.replaceWith(s);s.appendChild(n);jw[L].push(s)}})});
   jw.forEach(a=>a.forEach(s=>s._b=px(getComputedStyle(s.parentElement).wordSpacing)));
   const setW=(L,v)=>jw[L].forEach(s=>s.style.wordSpacing=(s._b+v).toFixed(3)+'px');
   const boxes=()=>lines.map(a=>lineBox(a.filter(n=>n.nodeType===1||n.data.trim()),k));
   const sane=B=>B.every((b,i)=>b.spread<lh/2&&(i===0||b.t>B[i-1].t+lh/2));
-  const bail=()=>{undo(el);if(!force)el.classList.add('jl');else if(ahy)el.classList.add('jl','jha')};
+  const bail=()=>{undo(el);if(!force)el.classList.add('jl')};
   st.setProperty('text-align','left','important');
   try{for(let L=0;L<ln.length-1;L++)setW(L,-GN);
     const A=boxes();if(!sane(A)){bail();return}
