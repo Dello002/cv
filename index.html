@@ -2842,7 +2842,7 @@ window.nwh=s=>s.replace(HY,'<span class="nw">$&</span>');
    a single word in the last line, hyphens on consecutive lines and a line starting with a dash.
    FORCE paragraphs (the project texts) always stay justified; the others are set ragged right if a line cannot be flush. */
 const JS='.goal,.csh .lead,.cpage .sdx,.cxp p,.pt .pds',FORCE='.csh .lead,.cpage .sdx',GMAX=.5,MINR=.8,SAFE=.5;
-/* narrow measures (phones, W<500px): the project texts fill every line (no ragged lines, no sentence rule, owner's wish), breaking freely at the extra hyphenation points; wide measures keep RGF 60 / FMAX 4 */
+/* narrow measures (phones, W<500px): the project texts are left-aligned (class jl, owner's wish) and every line is filled as far as possible, breaking at the extra hyphenation points; no sentence rule there. Wide measures keep RGF 60 / FMAX 4 */
 /* costs in 'ugliness points' per line, squared and summed: flush line 10*f^2 (f=1: gaps of 0.5em), ragged line RG/RS + 40*emptiness */
 const FMAX=6,RG=32,RGF=160,RS=30,UH=3,UW=2,UHH=40,UHL=8,UD=10,UO=400,UA=7,HARD=1e9;
 /* phones only (measure under 500px): extra hyphenation points for the project texts, German TeX patterns (de-1996), at least 3 letters on each side of a break */
@@ -2867,7 +2867,7 @@ const fitOne=el=>{undo(el);if(!el.getClientRects().length||getComputedStyle(el).
   const cs=getComputedStyle(el),fs=px(cs.fontSize),lh=px(cs.lineHeight)||fs*1.4,W=el.clientWidth-px(cs.paddingLeft)-px(cs.paddingRight)-SAFE;
   const ahy=force&&W<500,C=collect(el),{flat,at,wb}=C;if(!C.ns.length)return;
   const tk=[],re=/\S+/g;let m;while(m=re.exec(flat))tk.push([m.index,m.index+m[0].length]);
-  const NB=[];if(ahy){const nr=/MPC IT Services/g;while(m=nr.exec(flat))NB.push([m.index,m.index+m[0].length])}if(tk.length<3)return;
+  const NB=[];if(ahy&&!(force&&W<500)){const nr=/MPC IT Services/g;while(m=nr.exec(flat))NB.push([m.index,m.index+m[0].length])}if(tk.length<3)return;
   for(let i=1;i<tk.length;i++)if(flat.slice(tk[i-1][1],tk[i][0]).includes('\n'))return;
   /* pieces: tokens cut at soft hyphens and <wbr>; bt = kind of break allowed after the piece */
   const P=[],SE=[],DA=[];
@@ -2893,13 +2893,14 @@ const fitOne=el=>{undo(el);if(!el.getClientRects().length||getComputedStyle(el).
   finally{MP.forEach(q=>st.removeProperty(q));wbs.forEach(w=>w.removeAttribute('style'))}
   for(let i=P.length-1;i>=0;i--)if(P[i].l==null){if(i>0&&P[i].bt&&!P[i-1].bt)P[i-1].bt=P[i].bt;P.splice(i,1)}
   if(!(sp>0)||P.length<3)return;
-  const nar=W<500,RGFw=nar?RGF:60,FMw=nar?99:4,M=P.length,GX=Math.max(.5*sp,GMAX*fs-sp),GN=(1-MINR)*sp;
+  const nar=W<500,fl=force&&nar,Wf=fl?W-1.5:W,RGFw=nar?RGF:60,FMw=nar?99:4,M=P.length,GX=Math.max(.5*sp,GMAX*fs-sp),GN=(1-MINR)*sp;
   /* dp over (start piece, previous line hyphenated) */
   const best=new Float64Array(2*M+2).fill(1/0),from=new Int32Array(2*M+2).fill(-1),rg=new Uint8Array(2*M+2);best[0]=0;
   for(let i=0;i<M;i++)for(let h=0;h<2;h++){const b0=best[2*i+h];if(b0===1/0||(i&&!P[i-1].bt))continue;
     for(let j=i;j<M;j++){const last=j===M-1;if(!last&&!P[j].bt)continue;
       const ty=last?null:P[j].bt,nat=P[j].r-P[i].l+(ty==='shy'||ty==='ahy'?hw:0),gp=P[j].t-P[i].t;let u,x=0,r=0;
-      if(last){if(nat>W)break;u=i&&gp===0?UO:0;if(h)u+=UHL}
+      if(last){if(nat>Wf)break;u=i&&gp===0?UO:0;if(h)u+=UHL}
+      else if(fl){const E=Wf-nat;if(E<0)break;u=100*E/W;r=1;if(ty==='shy')u+=1;if(ty==='ahy')u+=2;if(ty==='wbr')u+=1;if((ty==='shy'||ty==='wbr'||ty==='ahy')&&h)u+=4}
       else{const E=W-nat;if(E<-gp*GN-.01)break;const f=gp?E/(gp*(E>=0?GX:GN)):(E>.5?99:0);
         /* flush line, or (if it would gap too much) a ragged line; a line that ends a sentence may end ragged more cheaply */
         u=f<=FMw?10*f*f:1/0;
@@ -2912,6 +2913,7 @@ const fitOne=el=>{undo(el);if(!el.getClientRects().length||getComputedStyle(el).
   let e=best[2*M]<=best[2*M+1]?2*M:2*M+1;if(best[e]===1/0)return;
   const ln=[],rag=[];while(e>0){const f=from[e];ln.unshift([f>>1,(e>>1)-1]);rag.unshift(rg[e]);e=f}
   if(!force&&rag.some(x=>x)){el.classList.add('jl');return}
+  if(fl)el.classList.add('jl');
   /* apply: split text at every line start and soft-hyphen break, add br.jb, show the hyphen, wrap each line's text */
   const starts=[],shy=new Set(),ahs=new Set();
   ln.slice(0,-1).forEach(([,j])=>{const p=P[j];if(p.bt==='shy'){shy.add(p.e);starts.push(p.e+1)}else if(p.bt==='wbr')starts.push(p.e);else if(p.bt==='ahy'){starts.push(p.e);ahs.add(p.e)}else starts.push(P[j+1].s)});
@@ -2927,7 +2929,7 @@ const fitOne=el=>{undo(el);if(!el.getClientRects().length||getComputedStyle(el).
   const setW=(L,v)=>jw[L].forEach(s=>s.style.wordSpacing=(s._b+v).toFixed(3)+'px');
   const boxes=()=>lines.map(a=>lineBox(a.filter(n=>n.nodeType===1||n.data.trim()),k));
   const sane=B=>B.every((b,i)=>b.spread<lh/2&&(i===0||b.t>B[i-1].t+lh/2));
-  const bail=()=>{undo(el);if(!force)el.classList.add('jl');else if(ahy)el.classList.add('jha')};
+  const bail=()=>{undo(el);if(!force)el.classList.add('jl');else if(ahy)el.classList.add('jl','jha')};
   st.setProperty('text-align','left','important');
   try{for(let L=0;L<ln.length-1;L++)setW(L,-GN);
     const A=boxes();if(!sane(A)){bail();return}
