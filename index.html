@@ -2842,7 +2842,7 @@ window.nwh=s=>s.replace(HY,'<span class="nw">$&</span>');
    a single word in the last line, hyphens on consecutive lines and a line starting with a dash.
    FORCE paragraphs (the project texts) always stay justified; the others are set ragged right if a line cannot be flush. */
 const JS='.goal,.csh .lead,.cpage .sdx,.cxp p,.pt .pds',FORCE='.csh .lead,.cpage .sdx',GMAX=.5,MINR=.8,SAFE=.5;
-/* narrow measures (phones, W<500px) also break at the extra hyphenation points and accept wider gaps before a line may end ragged; wide measures keep RGF 60 / FMAX 4 */
+/* narrow measures (phones, W<500px): the project texts fill every line (no ragged lines, no sentence rule, owner's wish), breaking freely at the extra hyphenation points; wide measures keep RGF 60 / FMAX 4 */
 /* costs in 'ugliness points' per line, squared and summed: flush line 10*f^2 (f=1: gaps of 0.5em), ragged line RG/RS + 40*emptiness */
 const FMAX=6,RG=32,RGF=160,RS=30,UH=3,UW=2,UHH=40,UHL=8,UD=10,UO=400,UA=7,HARD=1e9;
 /* phones only (measure under 500px): extra hyphenation points for the project texts, German TeX patterns (de-1996), at least 3 letters on each side of a break */
@@ -2875,7 +2875,8 @@ const fitOne=el=>{undo(el);if(!el.getClientRects().length||getComputedStyle(el).
     const cuts=[];for(let i=a;i<b;i++)if(flat[i]==='\u00ad'&&!nwc(at(i)[0],el))cuts.push([i,i+1,'shy']);
     wb.forEach(w=>{if(w>a&&w<b)cuts.push([w,w,'wbr'])});
     if(ahy){const mp=[];let pl='';for(let i=a;i<b;i++)if(flat[i]!=='\u00ad'){mp.push(i);pl+=flat[i]}
-      const wr=/[A-Za-zÄÖÜäöüß]+/g;let q;while(q=wr.exec(pl)){const ps=ahOf(q[0]);if(ps)ps.forEach(o=>{const fi=mp[q.index+o];if(flat[fi-1]!=='\u00ad'&&!nwc(at(fi)[0],el))cuts.push([fi,fi,'ahy'])})}}cuts.sort((x,y)=>x[0]-y[0]);
+      const wr=/[A-Za-zÄÖÜäöüß]+/g;let q;while(q=wr.exec(pl)){const ps=ahOf(q[0]);if(ps)ps.forEach(o=>{const fi=mp[q.index+o];if(flat[fi-1]!=='\u00ad')cuts.push([fi,fi,'ahy'])})}
+      for(let i=a+1;i<b-1;i++)if(flat[i]==='-'&&/[\p{L}\p{N}]/u.test(flat[i-1])&&/[\p{L}\p{N}]/u.test(flat[i+1])&&!wb.includes(i+1))cuts.push([i+1,i+1,'wbr'])}cuts.sort((x,y)=>x[0]-y[0]);
     let s=a;cuts.forEach(([e,n,ty])=>{if(e>s){P.push({s,e,t,bt:ty});s=n}else s=Math.max(s,n)});
     const sp=t<tk.length-1&&!nwc(at(tk[t+1][0]-1)[0],el)&&!(ahy&&NB.some(([x,y])=>a>=x&&b<y));P.push({s,e:b,t,bt:sp?'sp':null})});
   P.forEach(p=>{if(p.e>p.s&&!flat.slice(p.s,p.e).replace(/\u00ad/g,''))p.e=p.s});
@@ -2892,7 +2893,7 @@ const fitOne=el=>{undo(el);if(!el.getClientRects().length||getComputedStyle(el).
   finally{MP.forEach(q=>st.removeProperty(q));wbs.forEach(w=>w.removeAttribute('style'))}
   for(let i=P.length-1;i>=0;i--)if(P[i].l==null){if(i>0&&P[i].bt&&!P[i-1].bt)P[i-1].bt=P[i].bt;P.splice(i,1)}
   if(!(sp>0)||P.length<3)return;
-  const nar=W<500,RGFw=nar?RGF:60,FMw=nar?FMAX:4,M=P.length,GX=Math.max(.5*sp,GMAX*fs-sp),GN=(1-MINR)*sp;
+  const nar=W<500,RGFw=nar?RGF:60,FMw=nar?99:4,M=P.length,GX=Math.max(.5*sp,GMAX*fs-sp),GN=(1-MINR)*sp;
   /* dp over (start piece, previous line hyphenated) */
   const best=new Float64Array(2*M+2).fill(1/0),from=new Int32Array(2*M+2).fill(-1),rg=new Uint8Array(2*M+2);best[0]=0;
   for(let i=0;i<M;i++)for(let h=0;h<2;h++){const b0=best[2*i+h];if(b0===1/0||(i&&!P[i-1].bt))continue;
@@ -2902,9 +2903,9 @@ const fitOne=el=>{undo(el);if(!el.getClientRects().length||getComputedStyle(el).
       else{const E=W-nat;if(E<-gp*GN-.01)break;const f=gp?E/(gp*(E>=0?GX:GN)):(E>.5?99:0);
         /* flush line, or (if it would gap too much) a ragged line; a line that ends a sentence may end ragged more cheaply */
         u=f<=FMw?10*f*f:1/0;
-        if(E>=0){const se=ty==='sp'&&SE[P[j].t],ur=(se?RS:force?RGFw:RG)+(force?100:40)*E/W;if(ur<u){u=ur;r=se?1:2}}
-        const hy=ty==='shy'||ty==='wbr'||ty==='ahy';if(ty==='shy')u+=UH;if(ty==='ahy')u+=UA;if(ty==='wbr')u+=UW;if(hy&&h)u+=nar?60:UHH;
-        for(let t=P[j].t-1;t>=P[i].t;t--)if(SE[t]){if(P[j].t-t<=2)x=force?HARD:2500;break}}
+        if(E>=0&&!(force&&nar)){const se=ty==='sp'&&SE[P[j].t],ur=(se?RS:force?RGFw:RG)+(force?100:40)*E/W;if(ur<u){u=ur;r=se?1:2}}
+        const hy=ty==='shy'||ty==='wbr'||ty==='ahy';if(ty==='shy')u+=UH;if(ty==='ahy')u+=nar?2:UA;if(nar&&ty==='shy')u-=1;if(ty==='wbr')u+=UW;if(hy&&h)u+=nar?6:UHH;
+        for(let t=P[j].t-1;t>=P[i].t;t--)if(SE[t]){if(P[j].t-t<=2&&!(force&&nar))x=force?HARD:2500;break}}
       if(DA[P[i].t]&&(i===0||P[i-1].t!==P[i].t))u+=UD;
       const c=u*u+x;
       const nh=!last&&(ty==='shy'||ty==='wbr'||ty==='ahy')?1:0,kk=2*(j+1)+nh;if(b0+c<best[kk]){best[kk]=b0+c;from[kk]=2*i+h;rg[kk]=r}}}
