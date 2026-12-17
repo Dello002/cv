@@ -1383,7 +1383,7 @@ section.zq{padding-block:clamp(72px,10vw,136px) clamp(24px,4vw,48px)}
     </svg></div></div>
     <i class="wv w3"></i><i class="wv w2"></i><i class="wv w1"></i>
   </div>
-  <p class="lead">In einer Einzelarbeit entwickelte ich eine digitale Umsetzung des Würfelspiels Piraten Kapern mit Java und JavaFX. Die Anwendung umfasst ein Hauptmenü, eine Spielerlobby und eine interaktive Spielfläche. Die Spiellogik wurde mit 99 automatisierten JUnit-Tests überprüft.</p>
+  <p class="lead">In einer Einzel&shy;arbeit entwickelte ich eine digitale Umsetzung des Würfel&shy;spiels Piraten Kapern mit Java und JavaFX. Die Anwendung umfasst ein Haupt&shy;menü, eine Spieler&shy;lobby und eine interaktive Spiel&shy;fläche. Die Spiel&shy;logik wurde mit 99 automatisierten JUnit-Tests überprüft.</p>
   <div class="facts fx">
     <div><b data-n="4931">4.931</b><span>Zeilen Quellcode</span></div>
     <div><b data-n="25">25</b><span>Klassen</span></div>
@@ -1407,7 +1407,7 @@ section.zq{padding-block:clamp(72px,10vw,136px) clamp(24px,4vw,48px)}
 </div></section>
 
 <section id="pk-spiel"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Das Spiel</h2><p class="sdx">Jeder Spielzug beginnt mit dem Ziehen einer Karte und dem Wurf von acht Würfeln. Spieler können Würfel behalten, erneut würfeln oder ihre Punkte sichern. Totenköpfe bleiben liegen. Beim dritten Totenkopf endet der Zug im gezeigten Beispiel ohne Punkte.</p></div>
+  <div class="sh stk fx"><h2 class="s2">Das Spiel</h2><p class="sdx">Jeder Spielzug beginnt mit dem Ziehen einer Karte und dem Wurf von acht Würfeln. Spieler können Würfel behalten, erneut würfeln oder ihre Punkte sichern. Toten&shy;köpfe bleiben liegen. Beim dritten Toten&shy;kopf endet der Zug im gezeigten Beispiel ohne Punkte.</p></div>
   <div class="meta2 fx"><span>2 bis 4 Spieler</span><span>8 Würfel</span><span>35 Karten</span><span>Ziel: 6.000 Punkte</span></div>
   <div class="demo fx" id="demo">
     <div class="dsteps" id="dsteps"><button class="dst" type="button" data-i="0"><b>1</b><i class="dln" aria-hidden="true"></i><span class="dnm">Wurf</span><span class="rl">Ziehen einer Karte.<br>Wurf aller 8 Würfel.</span></button><button class="dst" type="button" data-i="1"><b>2</b><i class="dln" aria-hidden="true"></i><span class="dnm">Auswahl</span><span class="rl">Behalten guter Würfel.<br>Neuwurf des Rests.<br>Drei Totenköpfe beenden den Zug.</span></button><button class="dst" type="button" data-i="2"><b>3</b><i class="dln" aria-hidden="true"></i><span class="dnm">Wertung</span><span class="rl">Sicherung der Punkte.<br>Wechsel zum nächsten Spieler.</span></button></div>
@@ -1425,7 +1425,7 @@ section.zq{padding-block:clamp(72px,10vw,136px) clamp(24px,4vw,48px)}
 </div></section>
 
 <section id="pk-arch"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Architektur</h2><p class="sdx">Die Benutzeroberfläche und die Spiellogik sind über die Schnittstelle GUIConnector voneinander entkoppelt. Dadurch lässt sich die gesamte Spiellogik unabhängig von der grafischen Oberfläche testen.</p></div>
+  <div class="sh stk fx"><h2 class="s2">Architektur</h2><p class="sdx">Die Benutzer&shy;oberfläche und die Spiel&shy;logik sind über die Schnitt&shy;stelle GUI&shy;Connector voneinander ent&shy;koppelt. Dadurch lässt sich die gesamte Spiel&shy;logik unabhängig von der grafischen Oberfläche testen.</p></div>
   <div class="flow fx">
     <div class="fb"><small>Paket gui</small><b>Oberfläche</b><p>JavaFX zeigt das Spiel an und nimmt Klicks entgegen.</p></div>
     <div class="cx"><div class="lane"><i></i><span>Klick</span></div><div class="lane rv"><i></i><span>Anzeige</span></div></div>
@@ -1437,7 +1437,7 @@ section.zq{padding-block:clamp(72px,10vw,136px) clamp(24px,4vw,48px)}
 </div></section>
 
 <section id="pk-klassen"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Komponenten</h2><p class="sdx">Die zentrale Klasse PiratesLogic steuert den Spielablauf, prüft die Spielregeln und berechnet die Punkte. Der Controller verarbeitet Benutzereingaben, während JavaFXGUI die Darstellung aktualisiert. Würfel, Karten und Spieler sind als eigenständige Objekte modelliert.</p></div>
+  <div class="sh stk fx"><h2 class="s2">Komponenten</h2><p class="sdx">Die zentrale Klasse PiratesLogic steuert den Spiel&shy;ablauf, prüft die Spiel&shy;regeln und berechnet die Punkte. Der Controller verarbeitet Benutzer&shy;eingaben, während JavaFXGUI die Darstellung aktualisiert. Würfel, Karten und Spieler sind als eigenständige Objekte modelliert.</p></div>
   <div class="cd fx" id="cd"><svg id="cdl" aria-hidden="true"></svg>
     <div class="cn" data-id="uic"><small>Controller</small><b>UserInterface&shy;Controller</b><p>Entgegennahme der Klicks und Weitergabe an die Logik.</p></div>
     <div class="cn core" data-id="pl"><small>Logik</small><b>PiratesLogic</b><p>Steuerung des Spielzugs von Wurf über Regelprüfung bis zur Wertung.</p></div>
@@ -1458,7 +1458,7 @@ section.zq{padding-block:clamp(72px,10vw,136px) clamp(24px,4vw,48px)}
   <p class="hint" style="margin-top:20px">Zweierteam · FH Wedel · SoSe 25</p>
   <h1 class="cst" aria-label="Smart Cities"><span aria-hidden="true"><span class="scl" style="--i:0">S</span><span class="scl" style="--i:1">m</span><span class="scl" style="--i:2">a</span><span class="scl" style="--i:3">r</span><span class="scl" style="--i:4">t</span> <span class="scl" style="--i:6">C</span><span class="scl" style="--i:7">i</span><span class="scl" style="--i:8">t</span><span class="scl" style="--i:9">i</span><span class="scl" style="--i:10">e</span><span class="scl" style="--i:11">s</span></span></h1>
   <div class="city" aria-hidden="true"><svg id="city" viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice"></svg></div>
-  <p class="lead">Im Zweierteam entwickelten wir eine Kalenderansicht für ein städtisches Dashboard – vom gemeinsamen UI-Entwurf bis zur Definition der Datenstrukturen für das Backend. Die Monatsansicht ermöglicht das Anlegen und Bearbeiten von Terminen. Über die Seitenleiste lassen sich Veranstaltungen durchsuchen und nach Datum, Kategorie und Ort filtern.</p>
+  <p class="lead">Im Zweier&shy;team entwickelten wir eine Kalender&shy;ansicht für ein städtisches Dashboard – vom gemeinsamen UI-Entwurf bis zur Definition der Daten&shy;strukturen für das Backend. Die Monats&shy;ansicht ermöglicht das Anlegen und Bearbeiten von Terminen. Über die Seiten&shy;leiste lassen sich Veranstaltungen durchsuchen und nach Datum, Kategorie und Ort filtern.</p>
   <div class="facts fx">
     <div><b data-n="1">1</b><span>View</span></div>
     <div><b data-n="8">8</b><span>Komponenten</span></div>
@@ -1493,7 +1493,7 @@ section.zq{padding-block:clamp(72px,10vw,136px) clamp(24px,4vw,48px)}
 </div></section>
 
 <section id="sc-arch"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Architektur</h2><p class="sdx">Die Anwendung gliedert sich in drei Ebenen. Die Komponenten übernehmen Darstellung und Benutzereingaben, während die Composables Daten und Logik zentral verwalten. Die View verbindet beide Ebenen und sorgt für die Synchronisation von Kalender und Terminliste.</p></div>
+  <div class="sh stk fx"><h2 class="s2">Architektur</h2><p class="sdx">Die Anwendung gliedert sich in drei Ebenen. Die Komponenten übernehmen Darstellung und Benutzer&shy;eingaben, während die Composables Daten und Logik zentral verwalten. Die View verbindet beide Ebenen und sorgt für die Synchronisation von Kalender und Termin&shy;liste.</p></div>
   <div class="flow fx">
     <div class="fb"><small>Komponenten</small><b>Darstellung</b><p>Anzeige von Kalender und Sidebar.<br>Weitergabe aller Eingaben.</p></div>
     <div class="cx"><div class="lane"><i></i><span>Events</span></div><div class="lane rv"><i></i><span>Props</span></div></div>
@@ -1527,7 +1527,7 @@ section.zq{padding-block:clamp(72px,10vw,136px) clamp(24px,4vw,48px)}
   <p class="hint" style="margin-top:20px">Einzelarbeit · FH Wedel · SoSe 25</p>
   <h1 class="cst htt" aria-label="Hotelbuchungssystem"><span aria-hidden="true"><span class="scl" style="--i:0">H</span><span class="scl" style="--i:1">o</span><span class="scl" style="--i:2">t</span><span class="scl" style="--i:3">e</span><span class="scl" style="--i:4">l</span><span class="scl" style="--i:5">b</span><span class="scl" style="--i:6">u</span><span class="scl" style="--i:7">c</span><span class="scl" style="--i:8">h</span><span class="scl" style="--i:9">u</span><span class="scl" style="--i:10">n</span><span class="scl" style="--i:11">g</span><span class="scl" style="--i:12">s</span><span class="scl" style="--i:13">s</span><span class="scl" style="--i:14">y</span><span class="scl" style="--i:15">s</span><span class="scl" style="--i:16">t</span><span class="scl" style="--i:17">e</span><span class="scl" style="--i:18">m</span></span></h1>
   <div class="keys" id="keys" aria-hidden="true"></div>
-  <p class="lead">Auf Grundlage eines BPMN-Prozessmodells entwickelte ich eine Full-Stack-Webanwendung zur Abbildung des Hotelbuchungsprozesses. Die Anwendung ermöglicht die zentrale Verwaltung von Buchungen, Kunden, Gästen, Zimmern und Zusatzleistungen.</p>
+  <p class="lead">Auf Grundlage eines BPMN-Prozessmodells entwickelte ich eine Full-Stack-<wbr>Webanwendung zur Abbildung des Hotel&shy;buchungs&shy;prozesses. Die Anwendung ermöglicht die zentrale Verwaltung von Buchungen, Kunden, Gästen, Zimmern und Zusatz&shy;leistungen.</p>
   <div class="facts fx">
     <div><b data-n="5621">5.621</b><span>Zeilen Quellcode</span></div>
     <div><b data-n="7">7</b><span>Entitäten</span></div>
@@ -1560,7 +1560,7 @@ section.zq{padding-block:clamp(72px,10vw,136px) clamp(24px,4vw,48px)}
 </div></section>
 
 <section id="ht-proz"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Der Prozess</h2><p class="sdx">Nach der Zuordnung eines Kunden und eines verfügbaren Zimmers erfolgt der Check-in. Während des Aufenthalts lassen sich Zusatzleistungen erfassen. Der Check-out schließt den Buchungsvorgang ab.</p></div>
+  <div class="sh stk fx"><h2 class="s2">Der Prozess</h2><p class="sdx">Nach der Zuordnung eines Kunden und eines verfügbaren Zimmers erfolgt der Check-in. Während des Aufenthalts lassen sich Zusatz&shy;leistungen erfassen. Der Check-out schließt den Buchungs&shy;vorgang ab.</p></div>
   <div class="bpm fx" id="bpm">
     <div class="bpl" id="bpl">
       <i class="ev" data-i="0"></i>
@@ -1578,7 +1578,7 @@ section.zq{padding-block:clamp(72px,10vw,136px) clamp(24px,4vw,48px)}
 </div></section>
 
 <section id="ht-arch"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Architektur</h2><p class="sdx">Die Anwendung basiert auf einer dreischichtigen Architektur. Die Benutzeroberfläche greift über Repositories auf die Datenbank zu. Spring Data JPA übernimmt gemeinsam mit EclipseLink die Datenzugriffe und die automatische Generierung der SQL-Abfragen.</p></div>
+  <div class="sh stk fx"><h2 class="s2">Architektur</h2><p class="sdx">Die Anwendung basiert auf einer drei&shy;schichtigen Architektur. Die Benutzer&shy;oberfläche greift über Repositories auf die Datenbank zu. Spring Data JPA übernimmt gemeinsam mit EclipseLink die Daten&shy;zugriffe und die automatische Generierung der SQL-<wbr>Abfragen.</p></div>
   <div class="flow fx">
     <div class="fb"><small>Paket views</small><b>Oberfläche</b><p>Vaadin-Masken komplett in Java.</p></div>
     <div class="cx"><div class="lane"><i></i><span>Abfrage</span></div><div class="lane rv"><i></i><span>Entitäten</span></div></div>
@@ -1590,7 +1590,7 @@ section.zq{padding-block:clamp(72px,10vw,136px) clamp(24px,4vw,48px)}
 </div></section>
 
 <section id="ht-klassen"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Komponenten</h2><p class="sdx">Die MainView bündelt fünf Eingabemasken in einer Tab-Navigation und koordiniert den Datenaustausch. Ausgewählte Kunden- und Buchungsdaten werden automatisch an die relevanten Masken weitergegeben.</p></div>
+  <div class="sh stk fx"><h2 class="s2">Komponenten</h2><p class="sdx">Die MainView bündelt fünf Eingabe&shy;masken in einer Tab-<wbr>Navigation und koordiniert den Daten&shy;austausch. Ausgewählte Kunden-<wbr> und Buchungs&shy;daten werden automatisch an die relevanten Masken weiter&shy;gegeben.</p></div>
   <div class="scd htd fx" id="htd"><svg id="htdl" aria-hidden="true"></svg>
     <div class="cn" data-k="cmv"><small>Kundenmaske</small><b>ClientManagement&shy;View</b><p>Kunden und ihre Buchungen</p></div>
     <div class="cn core" data-k="mv"><small>Koordinator</small><b>MainView</b><p>Tabs und Navigation</p></div>
@@ -1612,7 +1612,7 @@ section.zq{padding-block:clamp(72px,10vw,136px) clamp(24px,4vw,48px)}
   <p class="hint" style="margin-top:20px">Einzelarbeit · FH Wedel · SoSe 25</p>
   <h1 class="cst pazt" aria-label="Prozessautomatisierung"><span aria-hidden="true"><span class="scl" style="--i:0">P</span><span class="scl" style="--i:1">r</span><span class="scl" style="--i:2">o</span><span class="scl" style="--i:3">z</span><span class="scl" style="--i:4">e</span><span class="scl" style="--i:5">s</span><span class="scl" style="--i:6">s</span><span class="scl phy" style="--i:7">-</span><span class="pw2"><span class="scl" style="--i:8">a</span><span class="scl" style="--i:9">u</span><span class="scl" style="--i:10">t</span><span class="scl" style="--i:11">o</span><span class="scl" style="--i:12">m</span><span class="scl" style="--i:13">a</span><span class="scl" style="--i:14">t</span><span class="scl" style="--i:15">i</span><span class="scl" style="--i:16">s</span><span class="scl" style="--i:17">i</span><span class="scl" style="--i:18">e</span><span class="scl" style="--i:19">r</span><span class="scl" style="--i:20">u</span><span class="scl" style="--i:21">n</span><span class="scl" style="--i:22">g</span></span></span></h1>
   <div class="belt" id="belt" aria-hidden="true"><div class="bsf"></div><div class="brs" id="brs"></div><div class="bgate" id="bgate"></div></div>
-  <p class="lead">Für die automatisierte Abwicklung von Kundenaufträgen entwickelte ich zwei ausführbare BPMN-Prozesse zur Lagerbestandsverwaltung und Versandabwicklung. Je nach Warenverfügbarkeit und Lieferart unterstützt die Anwendung Sofort-, Teil- und Komplettlieferungen sowie Stornierungen.</p>
+  <p class="lead">Für die automatisierte Abwicklung von Kunden&shy;aufträgen entwickelte ich zwei ausführbare BPMN-Prozesse zur Lager&shy;bestandsverwaltung und Versand&shy;abwicklung. Je nach Waren&shy;verfügbarkeit und Liefer&shy;art unterstützt die Anwendung Sofort-, Teil- und Komplett&shy;lieferungen sowie Stornierungen.</p>
   <div class="facts fx">
     <div><b data-n="2">2</b><span>BPMN-Modelle</span></div>
     <div><b data-n="17">17</b><span>Service-Tasks</span></div>
@@ -1627,7 +1627,7 @@ section.zq{padding-block:clamp(72px,10vw,136px) clamp(24px,4vw,48px)}
 </header>
 
 <section id="pa-proz"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Die Prozesse</h2><p class="sdx">Der erste Prozess erhöht im Zehn-Sekunden-Takt den Lagerbestand und signalisiert den Wareneingang. Der zweite ordnet verfügbare Waren den offenen Auftragspositionen zu und erstellt entsprechende Versandaufträge. Anschließend werden Trackingnummern erfasst und Lieferungen angekündigt. Offene Positionen warten auf Nachschub oder eine Stornierung.</p></div>
+  <div class="sh stk fx"><h2 class="s2">Die Prozesse</h2><p class="sdx">Der erste Prozess erhöht im Zehn-Sekunden-Takt den Lager&shy;bestand und signalisiert den Waren&shy;eingang. Der zweite ordnet verfügbare Waren den offenen Auftrags&shy;positionen zu und erstellt entsprechende Versand&shy;aufträge. Anschließend werden Tracking&shy;nummern erfasst und Lieferungen angekündigt. Offene Positionen warten auf Nachschub oder eine Stornierung.</p></div>
   <div class="pdx fx">
     <div class="pbar">
       <div class="tabs" id="patabs"><button class="tab on" type="button" data-i="0">Sofort lieferbar</button><button class="tab" type="button" data-i="1">Teillieferung</button><button class="tab" type="button" data-i="2">Komplettlieferung</button><button class="tab" type="button" data-i="3">Stornierung</button></div>
@@ -1640,7 +1640,7 @@ section.zq{padding-block:clamp(72px,10vw,136px) clamp(24px,4vw,48px)}
 </div></section>
 
 <section id="pa-arch"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Architektur</h2><p class="sdx">Camunda 8 steuert den Prozessablauf, während REST-Services die Geschäftslogik und Datenbankzugriffe übernehmen. Die Rückgabewerte der Services bestimmen über FEEL-Ausdrücke den weiteren Prozessverlauf.</p></div>
+  <div class="sh stk fx"><h2 class="s2">Architektur</h2><p class="sdx">Camunda 8 steuert den Prozess&shy;ablauf, während REST-Services die Geschäfts&shy;logik und Datenbank&shy;zugriffe übernehmen. Die Rückgabe&shy;werte der Services bestimmen über FEEL-Ausdrücke den weiteren Prozess&shy;verlauf.</p></div>
   <div class="flow fx">
     <div class="fb"><small>Camunda 8</small><b>Prozess-Engine</b><p>Ausführung beider BPMN-Modelle.</p></div>
     <div class="cx"><div class="lane"><i></i><span>HTTP-Aufruf</span></div><div class="lane rv"><i></i><span>JSON</span></div></div>
@@ -1652,7 +1652,7 @@ section.zq{padding-block:clamp(72px,10vw,136px) clamp(24px,4vw,48px)}
 </div></section>
 
 <section id="pa-daten"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Datenmodell</h2><p class="sdx">Ein Kunde kann mehrere Aufträge und Versandaufträge besitzen. Jede Auftragsposition enthält einen Artikel sowie dessen Soll- und Istmenge. Die Zuordnung einzelner Versandpositionen zu den jeweiligen Auftragspositionen ermöglicht die Aufteilung einer Bestellung auf mehrere Lieferungen.</p></div>
+  <div class="sh stk fx"><h2 class="s2">Datenmodell</h2><p class="sdx">Ein Kunde kann mehrere Aufträge und Versand&shy;aufträge besitzen. Jede Auftrags&shy;position enthält einen Artikel sowie dessen Soll- und Ist&shy;menge. Die Zuordnung einzelner Versand&shy;positionen zu den jeweiligen Auftrags&shy;positionen ermöglicht die Aufteilung einer Bestellung auf mehrere Lieferungen.</p></div>
   <div class="scd pad fx" id="pad"><svg id="padl" aria-hidden="true"></svg>
     <div class="cn" data-k="cl"><small>Kunde</small><b>Client</b><p>Name und Anschrift</p></div>
     <div class="cn core" data-k="od"><small>Auftrag</small><b>Order</b><p>Lieferart und Status</p></div>
@@ -1718,7 +1718,7 @@ section.zq{padding-block:clamp(72px,10vw,136px) clamp(24px,4vw,48px)}
   <p class="hint" style="margin-top:20px"><span class="nw">Bachelorarbeit</span> · <span class="nw">MPC IT Services × FH Wedel · 2026</span></p>
   <h1 class="cst ist" aria-label="IT Security"><span aria-hidden="true"><span class="scl" style="--i:0">I</span><span class="scl" style="--i:1">T</span> <span class="scl" style="--i:3">S</span><span class="scl" style="--i:4">e</span><span class="scl" style="--i:5">c</span><span class="scl" style="--i:6">u</span><span class="scl" style="--i:7">r</span><span class="scl" style="--i:8">i</span><span class="scl" style="--i:9">t</span><span class="scl" style="--i:10">y</span></span></h1>
   <p class="issub">NIS2 &amp; Risikomanagement Standards</p>
-  <p class="lead">In meiner Bachelorarbeit bei MPC IT Services habe ich untersucht, welche Anforderungen die NIS2-Richtlinie an Unternehmen stellt. Dafür habe ich geprüft, ob das Unternehmen betroffen ist, und den Handlungsbedarf mit einer Gap-Analyse ermittelt. Daraus entstand ein Praxisleitfaden für das Risiko- und Incident-Management. Die Ergebnisse habe ich für Geschäftsführung und <span class="nw">IT-Team</span> aufbereitet und präsentiert.</p>
+  <p class="lead">In meiner Bachelor&shy;arbeit bei MPC IT Services habe ich untersucht, welche Anforderungen die NIS2-<wbr>Richtlinie an Unternehmen stellt. Dafür habe ich geprüft, ob das Unternehmen betroffen ist, und den Handlungs&shy;bedarf mit einer Gap-<wbr>Analyse ermittelt. Daraus entstand ein Praxis&shy;leitfaden für das Risiko-<wbr> und Incident-<wbr>Management. Die Ergebnisse habe ich für Geschäfts&shy;führung und <span class="nw">IT-</span><wbr><span class="nw">Team</span> aufbereitet und präsentiert.</p>
 </header>
 
 <section id="is-einblick"><div class="wrap">
@@ -1744,7 +1744,7 @@ section.zq{padding-block:clamp(72px,10vw,136px) clamp(24px,4vw,48px)}
 </div></section>
 
 <section id="is-pflichten"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">NIS2-Pflichten</h2><p class="sdx">Die Geschäftsleitung ist für die Umsetzung und Überwachung der Maßnahmen verantwortlich, haftet bei Pflichtverletzungen und muss an Schulungen teilnehmen. Nach der Betroffenheitsprüfung müssen sich betroffene Unternehmen innerhalb von drei Monaten registrieren. Der Fokus meiner Arbeit liegt auf dem Risikomanagement und den Meldepflichten.</p></div>
+  <div class="sh stk fx"><h2 class="s2">NIS2-Pflichten</h2><p class="sdx">Die Geschäfts&shy;leitung ist für die Umsetzung und Überwachung der Maßnahmen verantwortlich, haftet bei Pflicht&shy;verletzungen und muss an Schulungen teilnehmen. Nach der Betroffenheits&shy;prüfung müssen sich betroffene Unternehmen innerhalb von drei Monaten registrieren. Der Fokus meiner Arbeit liegt auf dem Risiko&shy;management und den Melde&shy;pflichten.</p></div>
   <div class="npf fx" role="group" aria-label="Abbildung: NIS2-Pflichten und Fokus der Arbeit">
     <div class="gsl">
       <div class="gslh"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.6" r="3"/><path d="M6.6 19a5.4 5.4 0 0 1 10.8 0"/><circle cx="5.2" cy="9.6" r="2.1"/><path d="M1.6 17.4a3.9 3.9 0 0 1 5.6-3.5"/><circle cx="18.8" cy="9.6" r="2.1"/><path d="M22.4 17.4a3.9 3.9 0 0 0-5.6-3.5"/></svg><b>Geschäftsleitung</b></div>
@@ -1764,7 +1764,7 @@ section.zq{padding-block:clamp(72px,10vw,136px) clamp(24px,4vw,48px)}
 </div></section>
 
 <section id="is-check"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2" data-toc="Betroffenheit">Wer ist betroffen?</h2><p class="sdx">Ob ein Unternehmen unter NIS2 fällt, hängt vom Tätigkeitsbereich, vom Ort der Wertschöpfung und von der Unternehmensgröße ab. Unternehmen außerhalb der NIS2-Sektoren können als Drittdienstanbieter betroffener Einrichtungen indirekt betroffen sein. Der Schnellcheck führt Schritt für Schritt durch die Prüfung.</p></div>
+  <div class="sh stk fx"><h2 class="s2" data-toc="Betroffenheit">Wer ist betroffen?</h2><p class="sdx">Ob ein Unternehmen unter NIS2 fällt, hängt vom Tätigkeits&shy;bereich, vom Ort der Wert&shy;schöpfung und von der Unternehmens&shy;größe ab. Unternehmen außerhalb der NIS2-<wbr>Sektoren können als Drittdienst&shy;anbieter betroffener Einrichtungen indirekt betroffen sein. Der Schnell&shy;check führt Schritt für Schritt durch die Prüfung.</p></div>
   <div class="dtx fx">
     <div class="dtc" id="dtc">
       <p class="dtk"><span id="dtn">Frage 1</span><span class="dtp" aria-hidden="true"><i></i><i></i><i></i></span></p>
@@ -1778,7 +1778,7 @@ section.zq{padding-block:clamp(72px,10vw,136px) clamp(24px,4vw,48px)}
 </div></section>
 
 <section id="is-standards"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2" data-toc="Standards">Risikomanagement Standards</h2><p class="sdx">Die NIS2-Anforderungen habe ich mit zwei etablierten Standards zusammengeführt: <span class="nw">ISO/IEC 27005:2022</span> und <span class="nw">BSI-Standard 200-3</span>. Beide beschreiben den Weg von der Identifikation über die Bewertung bis zur Behandlung von Risiken. Daraus habe ich einen Risikomanagementprozess konzipiert.</p></div>
+  <div class="sh stk fx"><h2 class="s2" data-toc="Standards">Risikomanagement Standards</h2><p class="sdx">Die NIS2-<wbr>Anforderungen habe ich mit zwei etablierten Standards zusammengeführt: <span class="nw">ISO/IEC 27005:2022</span> und <span class="nw">BSI-</span><wbr><span class="nw">Standard 200-3</span>. Beide beschreiben den Weg von der Identifikation über die Bewertung bis zur Behandlung von Risiken. Daraus habe ich einen Risiko&shy;management&shy;prozess konzipiert.</p></div>
   <div class="rms fx" role="group" aria-label="Abbildung: Risikomanagement Standards">
     <div class="rmn"><b class="rmb">NIS2<br>Anforderungen</b><i class="rmv" aria-hidden="true"></i></div>
     <b class="rmb rmhl">ISO/IEC 27005:2022</b>
@@ -2836,66 +2836,98 @@ document.querySelectorAll('main').forEach(keepHy);
 document.querySelectorAll('.cn b,.cxp b,.fb b').forEach(b=>{if(b.children.length)return;const t=b.textContent.replace(/\u00ad/g,'');if(!/^[A-Za-z0-9_.]+$/.test(t))return;
   const h=t.replace(/[a-z0-9](?=[A-Z])|[A-Z](?=[A-Z][a-z])/g,'$&<wbr>');if(h!==b.innerHTML)b.innerHTML=h});
 window.nwh=s=>s.replace(HY,'<span class="nw">$&</span>');
-/* Blocksatz without hyphenation: choose the line breaks for the whole paragraph, then stretch or shrink each line
-   a little (word spacing up to GMAX em per gap, letter spacing up to LS em per character) so it is flush on both sides.
-   If one line cannot be set flush within these limits, the whole paragraph is set ragged right instead. */
-const JS='.goal,.csh .lead,.cpage .sdx,.cxp p,.pt .pds',GMAX=.5,MINR=.85,LS=.02,LSN=.006,SAFE=1;
-const inl=(p,el)=>{for(;p&&p!==el;p=p.parentElement){const d=getComputedStyle(p).display;if(!d.startsWith('inline')&&d!=='contents')return false}return true};
-const nowrap=n=>{const c=getComputedStyle(n.parentElement);return c.textWrapMode==='nowrap'||/^(nowrap|pre)$/.test(c.whiteSpace)};
+/* Blocksatz: the line breaks of a whole paragraph are planned together (Knuth-Plass style) and every line but the last
+   is made flush by word spacing alone (no letter spacing). Breaks are allowed at spaces, at soft hyphens (&shy;) and at
+   <wbr> after a hyphen. The plan avoids: big or tight gaps, a new sentence starting with only one or two words at a line end,
+   a single word in the last line, hyphens on consecutive lines and a line starting with a dash.
+   FORCE paragraphs (the project texts) always stay justified; the others are set ragged right if a line cannot be flush. */
+const JS='.goal,.csh .lead,.cpage .sdx,.cxp p,.pt .pds',FORCE='.csh .lead,.cpage .sdx',GMAX=.5,MINR=.8,SAFE=.5;
+/* narrow measures (phones, W<500px) accept wider gaps before a line may end ragged; wide measures keep RGF 60 / FMAX 4 */
+/* costs in 'ugliness points' per line, squared and summed: flush line 10*f^2 (f=1: gaps of 0.5em), ragged line RG/RS + 40*emptiness */
+const FMAX=6,RG=32,RGF=160,RS=30,UH=3,UW=2,UHH=40,UHL=8,UD=10,UO=400,HARD=1e9;
 const px=v=>parseFloat(v)||0;
-const undo=el=>{el.classList.remove('jl');el.querySelectorAll('span.jw').forEach(s=>s.replaceWith(...s.childNodes));el.querySelectorAll('br.jb').forEach(b=>b.remove());el.normalize()};
-const scan=(el,k)=>{const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];let t,flat='';
-  while(t=tw.nextNode()){if(!inl(t.parentElement,el)){flat+='\n';continue}ns.push([t,flat.length]);flat+=t.data}
-  if(!ns.length)return null;
-  const at=i=>{let a=0,b=ns.length-1;while(a<b){const m=(a+b+1)>>1;if(ns[m][1]<=i)a=m;else b=m-1}return[ns[a][0],i-ns[a][1]]};
-  const tk=[],re=/\S+/g;let m;
-  while(m=re.exec(flat)){const a=at(m.index),b=at(m.index+m[0].length-1),r=document.createRange();r.setStart(a[0],a[1]);r.setEnd(b[0],b[1]+1);
-    const rs=[...r.getClientRects()].filter(x=>x.width>0);if(!rs.length)continue;const ys=rs.map(x=>x.top);
-    tk.push({i0:m.index,i1:m.index+m[0].length,c:m[0].length,l:rs[0].left/k,r:Math.max(...rs.map(x=>x.right))/k,t:rs[0].top/k,h:rs[0].height/k,n:Math.max(...ys)-Math.min(...ys)>rs[0].height/2?2:1})}
-  let ln=-1,lt=null;tk.forEach(x=>{if(lt===null||Math.abs(x.t-lt)>=x.h/2){ln++;lt=x.t}x.ln=ln});
-  return{ns,flat,at,tk,lines:ln+1}};
+const isBlk=n=>{const d=getComputedStyle(n).display;return!d.startsWith('inline')&&d!=='contents'};
+const nwc=(n,el)=>{for(let p=n.parentElement;p&&p!==el;p=p.parentElement){const c=getComputedStyle(p);if(c.textWrapMode==='nowrap'||/^(nowrap|pre)$/.test(c.whiteSpace))return true}return false};
+const undo=el=>{el.classList.remove('jl');el.querySelectorAll('span.jh').forEach(s=>s.replaceWith('\u00ad'));
+  el.querySelectorAll('span.jw').forEach(s=>s.replaceWith(...s.childNodes));el.querySelectorAll('br.jb').forEach(b=>b.remove());el.normalize()};
+const collect=el=>{const ns=[],wb=[];let flat='';
+  const walk=p=>{for(let c=p.firstChild;c;c=c.nextSibling){if(c.nodeType===3){ns.push([c,flat.length]);flat+=c.data}
+    else if(c.nodeType===1){if(c.tagName==='WBR'){if(!nwc(c,el))wb.push(flat.length)}else if(c.tagName==='BR'||isBlk(c))flat+='\n';else walk(c)}}};
+  walk(el);const at=i=>{let a=0,b=ns.length-1;while(a<b){const m=(a+b+1)>>1;if(ns[m][1]<=i)a=m;else b=m-1}return[ns[a][0],i-ns[a][1]]};
+  return{ns,wb,flat,at}};
+const rng=(at,s,e)=>{const a=at(s),b=at(e-1),r=document.createRange();r.setStart(a[0],a[1]);r.setEnd(b[0],b[1]+1);return r};
+const lineBox=(nodes,k)=>{let l=1/0,r=-1/0,t=1/0,b=-1/0;nodes.forEach(n=>{const r0=document.createRange();r0.selectNodeContents(n);
+  [...r0.getClientRects()].forEach(x=>{if(x.width<=0)return;l=Math.min(l,x.left);r=Math.max(r,x.right);t=Math.min(t,x.top);b=Math.max(b,x.top)})});
+  return{l:l/k,r:r/k,t:t/k,spread:(b-t)/k}};
 const fitOne=el=>{undo(el);if(!el.getClientRects().length||getComputedStyle(el).textAlign!=='justify')return;
-  const R=el.getBoundingClientRect(),k=el.offsetWidth?R.width/el.offsetWidth:1;if(!(k>0))return;
-  const cs=getComputedStyle(el),fs=px(cs.fontSize),W=el.clientWidth-px(cs.paddingLeft)-px(cs.paddingRight)-SAFE;
-  el.style.textAlign='left';
-  try{const S=scan(el,k);if(!S||S.tk.length<3)return;const{flat,at,tk}=S,N=tk.length;
-    if(tk.some(x=>x.n>1))return;
-    for(let i=1;i<N;i++)if(flat.slice(tk[i-1].i1,tk[i].i0).includes('\n'))return;
-    const gs=[];for(let i=1;i<N;i++)if(tk[i].ln===tk[i-1].ln)gs.push(tk[i].l-tk[i-1].r);if(!gs.length)return;
-    gs.sort((x,y)=>x-y);const sp=gs[gs.length>>1];if(!(sp>0))return;
-    const GX=Math.max(.5*sp,GMAX*fs-sp),GN=(1-MINR)*sp,LX=LS*fs,LN=LSN*fs;
-    const w=tk.map(x=>x.r-x.l),g=[0],brk=[true];
-    for(let i=1;i<N;i++){g.push(tk[i].ln===tk[i-1].ln?tk[i].l-tk[i-1].r:sp);brk.push(!nowrap(at(tk[i].i0-1)[0]))}
-    /* f: share of the allowed stretch (>0) or shrink (<0) a line needs; |f|>1 cannot be set flush */
-    const need=(s,e)=>{let nat=0,c=0;for(let j=s;j<=e;j++){nat+=(j>s?g[j]:0)+w[j];c+=tk[j].c+(j>s?1:0)}const E=W-nat,gp=e-s;
-      return{nat,f:E>=0?E/(gp*GX+c*LX):E/(gp*GN+c*LN)}};
-    const best=new Array(N+1).fill(Infinity),from=new Array(N+1).fill(-1);best[0]=0;
-    for(let i=0;i<N;i++){if(best[i]===Infinity||!brk[i])continue;
-      for(let j=i;j<N;j++){const last=j===N-1;if(!last&&!brk[j+1])continue;const{nat,f}=need(i,j);let c;
-        if(last)c=nat<=W?0:Infinity;else if(f<-1)c=Infinity;else if(f>1)c=Math.pow(1310+1e3*(f-1),2);else c=Math.pow(10+100*Math.abs(f*f*f),2);
-        if(c===Infinity){if(j>i&&f<-1)break;if(j===i)c=1e12;else continue}
-        if(best[i]+c<best[j+1]){best[j+1]=best[i]+c;from[j+1]=i}}}
-    if(best[N]===Infinity)return;
-    const st=[];for(let j=N;j>0;j=from[j])st.unshift(from[j]);
-    const ends=st.map((s,L)=>L+1<st.length?st[L+1]-1:N-1),fl=st.map((s,L)=>L===st.length-1?0:need(s,ends[L]).f);
-    if(fl.some(f=>f>1)){el.classList.add('jl');return}
-    /* apply: a break before the first token of every line, each line's text wrapped in a span; lines start fully shrunk */
-    const cuts=st.slice(1).map(s=>tk[s].i0),lineAt=i=>{let L=0;while(L<cuts.length&&cuts[L]<=i)L++;return L},sps=st.map(()=>[]);
-    S.ns.forEach(([node,off])=>{const end=off+node.data.length,ps=[[node,off]],pc=getComputedStyle(node.parentElement),bw=px(pc.wordSpacing),bl=px(pc.letterSpacing);
-      cuts.filter(c=>c>off&&c<end).forEach(c=>{const[l,o]=ps[ps.length-1];ps.push([l.splitText(c-o),c])});
-      ps.forEach(([n,o])=>{if(cuts.includes(o)){const b=document.createElement('br');b.className='jb';n.parentNode.insertBefore(b,n)}
-        const L=lineAt(o);if(L<st.length-1){const s=document.createElement('span');s.className='jw';s._b=[bw,bl];n.replaceWith(s);s.appendChild(n);sps[L].push(s)}})});
-    const set=(L,f)=>sps[L].forEach(s=>{s.style.wordSpacing=(s._b[0]+f*(f>0?GX:GN)).toFixed(3)+'px';s.style.letterSpacing=(s._b[1]+f*(f>0?LX:LN)).toFixed(3)+'px'});
-    for(let L=0;L<st.length-1;L++)set(L,-1);
-    /* measure the real width of every shrunk line, then give it exactly the spacing that makes it flush */
-    const A=scan(el,k),ok=A&&A.lines===st.length&&A.tk.length===N&&A.tk.every((x,i)=>x.ln===lineAt(tk[i].i0));
-    if(!ok){undo(el);el.classList.add('jl');return}
-    for(let L=0;L<st.length-1;L++){const s=st[L],e=ends[L];let c=0;for(let j=s;j<=e;j++)c+=tk[j].c+(j>s?1:0);const gp=e-s;
-      const nat=A.tk[e].r-A.tk[s].l+gp*GN+c*LN,E=W-nat,f=E>=0?E/(gp*GX+c*LX):E/(gp*GN+c*LN);
-      if(f>1||f<-1){undo(el);el.classList.add('jl');return}set(L,f)}
-    /* verify: the browser must lay out exactly the planned lines, otherwise fall back to ragged right */
-    const V=scan(el,k);if(!V||V.lines!==st.length||V.tk.length!==N||V.tk.some((x,i)=>x.ln!==lineAt(tk[i].i0)||x.r>V.tk[0].l+W+SAFE+.5)){undo(el);el.classList.add('jl')}
-  }catch(e){undo(el)}finally{el.style.textAlign=''}};
+  const force=el.matches(FORCE),R=el.getBoundingClientRect(),k=el.offsetWidth?R.width/el.offsetWidth:1;if(!(k>0))return;
+  const cs=getComputedStyle(el),fs=px(cs.fontSize),lh=px(cs.lineHeight)||fs*1.4,W=el.clientWidth-px(cs.paddingLeft)-px(cs.paddingRight)-SAFE;
+  const C=collect(el),{flat,at,wb}=C;if(!C.ns.length)return;
+  const tk=[],re=/\S+/g;let m;while(m=re.exec(flat))tk.push([m.index,m.index+m[0].length]);if(tk.length<3)return;
+  for(let i=1;i<tk.length;i++)if(flat.slice(tk[i-1][1],tk[i][0]).includes('\n'))return;
+  /* pieces: tokens cut at soft hyphens and <wbr>; bt = kind of break allowed after the piece */
+  const P=[],SE=[],DA=[];
+  tk.forEach(([a,b],t)=>{const word=flat.slice(a,b).replace(/\u00ad/g,'');SE.push(/[.!?][\"“”'’)»]*$/.test(word));DA.push(/^[–—]$/.test(word));
+    const cuts=[];for(let i=a;i<b;i++)if(flat[i]==='\u00ad'&&!nwc(at(i)[0],el))cuts.push([i,i+1,'shy']);
+    wb.forEach(w=>{if(w>a&&w<b)cuts.push([w,w,'wbr'])});cuts.sort((x,y)=>x[0]-y[0]);
+    let s=a;cuts.forEach(([e,n,ty])=>{if(e>s){P.push({s,e,t,bt:ty});s=n}else s=Math.max(s,n)});
+    const sp=t<tk.length-1&&!nwc(at(tk[t+1][0]-1)[0],el);P.push({s,e:b,t,bt:sp?'sp':null})});
+  P.forEach(p=>{if(p.e>p.s&&!flat.slice(p.s,p.e).replace(/\u00ad/g,''))p.e=p.s});
+  /* measure every piece on one long line (no wrapping, no automatic hyphens) */
+  const st=el.style,MP=['white-space','text-align','hyphens','-webkit-hyphens'],MV=['nowrap','left','none','none'];
+  let hw=0,sp=0;
+  const wbs=[...el.querySelectorAll('wbr')];
+  try{MP.forEach((q,i)=>st.setProperty(q,MV[i],'important'));wbs.forEach(w=>w.style.display='none');
+    P.forEach(p=>{if(p.e<=p.s){p.l=p.r=null;return}const rs=[...rng(at,p.s,p.e).getClientRects()].filter(x=>x.width>0);
+      if(!rs.length){p.l=p.r=null;return}p.l=Math.min(...rs.map(x=>x.left))/k;p.r=Math.max(...rs.map(x=>x.right))/k});
+    const h=document.createElement('span');h.textContent='-';el.appendChild(h);hw=h.getBoundingClientRect().width/k;h.remove();
+    const gs=[];for(let i=1;i<P.length;i++)if(P[i].t!==P[i-1].t&&P[i].l!=null&&P[i-1].r!=null)gs.push(P[i].l-P[i-1].r);
+    gs.sort((x,y)=>x-y);sp=gs[gs.length>>1]||0}
+  finally{MP.forEach(q=>st.removeProperty(q));wbs.forEach(w=>w.removeAttribute('style'))}
+  for(let i=P.length-1;i>=0;i--)if(P[i].l==null){if(i>0&&P[i].bt&&!P[i-1].bt)P[i-1].bt=P[i].bt;P.splice(i,1)}
+  if(!(sp>0)||P.length<3)return;
+  const nar=W<500,RGFw=nar?RGF:60,FMw=nar?FMAX:4,M=P.length,GX=Math.max(.5*sp,GMAX*fs-sp),GN=(1-MINR)*sp;
+  /* dp over (start piece, previous line hyphenated) */
+  const best=new Float64Array(2*M+2).fill(1/0),from=new Int32Array(2*M+2).fill(-1),rg=new Uint8Array(2*M+2);best[0]=0;
+  for(let i=0;i<M;i++)for(let h=0;h<2;h++){const b0=best[2*i+h];if(b0===1/0||(i&&!P[i-1].bt))continue;
+    for(let j=i;j<M;j++){const last=j===M-1;if(!last&&!P[j].bt)continue;
+      const ty=last?null:P[j].bt,nat=P[j].r-P[i].l+(ty==='shy'?hw:0),gp=P[j].t-P[i].t;let u,x=0,r=0;
+      if(last){if(nat>W)break;u=i&&gp===0?UO:0;if(h)u+=UHL}
+      else{const E=W-nat;if(E<-gp*GN-.01)break;const f=gp?E/(gp*(E>=0?GX:GN)):(E>.5?99:0);
+        /* flush line, or (if it would gap too much) a ragged line; a line that ends a sentence may end ragged more cheaply */
+        u=f<=FMw?10*f*f:1/0;
+        if(E>=0){const se=ty==='sp'&&SE[P[j].t],ur=(se?RS:force?RGFw:RG)+(force?100:40)*E/W;if(ur<u){u=ur;r=se?1:2}}
+        const hy=ty==='shy'||ty==='wbr';if(ty==='shy')u+=UH;if(ty==='wbr')u+=UW;if(hy&&h)u+=UHH;
+        for(let t=P[j].t-1;t>=P[i].t;t--)if(SE[t]){if(P[j].t-t<=2)x=force?HARD:2500;break}}
+      if(DA[P[i].t]&&(i===0||P[i-1].t!==P[i].t))u+=UD;
+      const c=u*u+x;
+      const nh=!last&&(ty==='shy'||ty==='wbr')?1:0,kk=2*(j+1)+nh;if(b0+c<best[kk]){best[kk]=b0+c;from[kk]=2*i+h;rg[kk]=r}}}
+  let e=best[2*M]<=best[2*M+1]?2*M:2*M+1;if(best[e]===1/0)return;
+  const ln=[],rag=[];while(e>0){const f=from[e];ln.unshift([f>>1,(e>>1)-1]);rag.unshift(rg[e]);e=f}
+  if(!force&&rag.some(x=>x)){el.classList.add('jl');return}
+  /* apply: split text at every line start and soft-hyphen break, add br.jb, show the hyphen, wrap each line's text */
+  const starts=[],shy=new Set();
+  ln.slice(0,-1).forEach(([,j])=>{const p=P[j];if(p.bt==='shy'){shy.add(p.e);starts.push(p.e+1)}else if(p.bt==='wbr')starts.push(p.e);else starts.push(P[j+1].s)});
+  const lineOf=i=>{let L=0;while(L<starts.length&&starts[L]<=i)L++;return L},cutAt=new Set([...starts,...shy]),lines=ln.map(()=>[]),jw=ln.map(()=>[]);
+  C.ns.forEach(([node,off])=>{const end=off+node.data.length,ps=[[node,off]];
+    [...cutAt].filter(c=>c>off&&c<end).sort((x,y)=>x-y).forEach(c=>{const[l,o]=ps[ps.length-1];ps.push([l.splitText(c-o),c])});
+    ps.forEach(([n,o])=>{let L=lineOf(o);
+      if(shy.has(o)&&n.data[0]==='\u00ad'){const hs=document.createElement('span');hs.className='jh';hs.textContent='-';n.parentNode.insertBefore(hs,n);lines[L].push(hs);
+        n.data=n.data.slice(1);if(!n.data){n.remove();return}o++;L=lineOf(o)}
+      if(starts.includes(o)){const b=document.createElement('br');b.className='jb';n.parentNode.insertBefore(b,n)}
+      lines[L].push(n);if(L<ln.length-1){const s=document.createElement('span');s.className='jw';n.replaceWith(s);s.appendChild(n);jw[L].push(s)}})});
+  jw.forEach(a=>a.forEach(s=>s._b=px(getComputedStyle(s.parentElement).wordSpacing)));
+  const setW=(L,v)=>jw[L].forEach(s=>s.style.wordSpacing=(s._b+v).toFixed(3)+'px');
+  const boxes=()=>lines.map(a=>lineBox(a.filter(n=>n.nodeType===1||n.data.trim()),k));
+  const sane=B=>B.every((b,i)=>b.spread<lh/2&&(i===0||b.t>B[i-1].t+lh/2));
+  const bail=()=>{undo(el);if(!force)el.classList.add('jl')};
+  st.setProperty('text-align','left','important');
+  try{for(let L=0;L<ln.length-1;L++)setW(L,-GN);
+    const A=boxes();if(!sane(A)){bail();return}
+    for(let L=0;L<ln.length-1;L++){const[i,j]=ln[L],gp=P[j].t-P[i].t,E=W-(A[L].r-A[L].l+gp*GN);const v=rag[L]?0:gp?E/gp:0;
+      if(!force&&v>GX+.01){bail();return}setW(L,Math.max(-GN,v))}
+    const B=boxes();if(!sane(B)||B.some(b=>b.r-B[0].l>W+SAFE+.5))bail()}
+  catch(e){undo(el)}finally{st.removeProperty('text-align')}};
 const fitAll=()=>document.querySelectorAll(JS).forEach(fitOne);
 if(typeof Range!=='undefined'&&Range.prototype.getClientRects){
   let jT=0;const later=ms=>{clearTimeout(jT);jT=setTimeout(fitAll,ms)};
