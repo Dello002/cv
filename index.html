@@ -986,6 +986,235 @@ footer a:hover{color:var(--ink)}
 /* project texts: justified, full line length, no automatic word breaks */
 .csh .lead,.cpage .sdx,.cxp p,.pt .pds{max-width:none;text-align:justify;-webkit-hyphens:manual;hyphens:manual}
 .cpage .sdx{align-self:stretch}
+
+/* ---------- case study: IT Security (12/2026) ---------- */
+#case-is{--lnc:color-mix(in srgb,var(--ink) 36%,var(--bg))}
+.issub{margin:clamp(14px,1.6vw,22px) 0 clamp(26px,3vw,40px);font-size:clamp(22px,3.2vw,44px);font-weight:500;letter-spacing:-.035em;line-height:1.12;color:var(--mute)}
+#case-is h2.s2{font-size:clamp(36px,5.2vw,72px);text-wrap:balance}
+#case-is .sh.stk{margin-bottom:clamp(30px,4.4vw,56px)}
+
+/* approach steps */
+.isv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 20px}
+.isv li{display:flex;flex-direction:column;align-items:flex-start}
+.isv b{font-size:15px;font-weight:600;color:var(--ac);font-variant-numeric:tabular-nums}
+.isv i{position:relative;display:block;width:100%;height:2px;margin:12px 0 14px;background:var(--rule);overflow:hidden}
+.isv i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.4,0,.2,1);transition-delay:calc(var(--k)*.45s + .35s)}
+.isv.in i::after{transform:none}
+.isv span{font-weight:600;font-size:18px;letter-spacing:-.015em}
+.isv small{display:block;margin-top:6px;color:var(--mute);font-size:14.5px;line-height:1.45}
+
+/* figure 1: NIS2 overview */
+.nov{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr) 48px minmax(0,1fr);max-width:1120px;margin:0 auto}
+.nvc{display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 22px 32px;border:1px solid var(--rule);border-radius:24px;background:var(--soft);min-height:330px}
+.nvt{display:flex;flex-direction:column;align-items:center;gap:10px;min-height:78px}
+.nvt b{font-size:clamp(30px,3.1vw,44px);font-weight:600;letter-spacing:-.045em;line-height:1}
+.nvk{font:500 11.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;padding:5px 9px 5px 10px;border:1px solid var(--rule);border-radius:999px;color:var(--mute);background:var(--bg)}
+.nvc p{margin:auto 0;padding:18px 0;font-size:17px;line-height:1.45;max-width:24ch}
+.nvc em{display:block;font-style:normal;color:var(--ac);font-weight:400;font-size:24px;line-height:1;margin:6px 0}
+.nvi{display:block;line-height:0}
+.nvi svg{width:58px;height:58px;fill:none;stroke:var(--ac);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nvi .tdot{fill:var(--ac);stroke:none}
+.nva{position:relative;align-self:center;height:2px;margin:0 9px;background:var(--lnc)}
+.nva::after{content:"";position:absolute;right:-1px;top:50%;border:5px solid transparent;border-left:8px solid var(--lnc);border-right:0;transform:translateY(-50%)}
+.js .nov .nvc{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--k)*.3s + .15s)}
+.js .nov.in .nvc{opacity:1;transform:none}
+.js .nov .nva{transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.4,0,.2,1);transition-delay:calc(var(--k)*.3s + .6s)}
+.js .nov.in .nva{transform:none}
+.js .nov .nvi path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.4,0,.2,1);transition-delay:calc(var(--k)*.3s + .55s)}
+.js .nov.in .nvi path{stroke-dashoffset:0}
+.js .nov .nvi .tdot{opacity:0;transition:opacity .5s;transition-delay:calc(var(--k)*.3s + 1.9s)}
+.js .nov.in .nvi .tdot{opacity:1}
+
+/* figure 2: NIS2 duties */
+.npf{max-width:1180px;margin:0 auto}
+.gsl{max-width:580px;margin:0 auto;padding:22px clamp(16px,3vw,30px) 24px;border:1.5px solid var(--ink);border-radius:26px;text-align:center;background:var(--bg)}
+.gslh{display:flex;align-items:center;justify-content:center;gap:10px;font-size:19px;letter-spacing:-.01em}
+.gslh b{font-weight:600}
+.gslh svg{width:30px;height:30px;fill:none;stroke:var(--ac);stroke-width:1.6;stroke-linecap:round}
+.gslg{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px 14px;margin-top:16px;padding:18px;border-radius:18px;background:var(--soft)}
+.gslg em{font-style:normal;color:var(--ac);font-size:30px;font-weight:400;line-height:1}
+.gsc{display:flex;align-items:center;justify-content:center;min-height:42px;padding:8px 14px;border:1px solid var(--ink);border-radius:11px;background:var(--bg);font-size:15px;font-weight:500}
+.gsc.gsh{grid-column:1/-1;justify-self:center;min-width:46%;border-color:var(--rule)}
+.gsc.gss{display:inline-flex;min-width:46%;margin-top:14px}
+.prow{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,2.4fr);gap:28px;align-items:start;margin-top:80px}
+.pfoc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.pcol{container-type:inline-size}
+.phd{display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px 12px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;font-size:16.5px;letter-spacing:-.01em;text-align:center}
+.pchips{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:10px}
+.pchips span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:50px;padding:7px 6px;border:1px solid var(--rule);border-radius:10px;background:var(--soft);font-size:13.5px;font-weight:500;line-height:1.25;text-align:center}
+.pchips small{margin-top:3px;color:var(--ac);font-size:12px;font-weight:500}
+@container (max-width:398px){.pchips.rm{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:400px){
+  .pchips.md{grid-auto-flow:row;grid-template-columns:minmax(0,1fr);gap:6px}
+  .pchips.md span{flex-direction:row;justify-content:space-between;min-height:42px;padding:8px 14px}
+  .pchips.md small{margin:0;font-size:12.5px}}
+.preg{position:relative}
+.pchk{position:absolute;left:0;right:0;bottom:calc(100% + 14px);display:flex;justify-content:center;margin:0}
+.pchk span{position:relative;padding:8px 14px;border:1.5px solid var(--ac);border-radius:10px;color:var(--ac);font-weight:600;font-size:14px;background:var(--bg);white-space:nowrap}
+.pchk span::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:14px;margin-left:-.75px;background:var(--ac)}
+.pbr{grid-column:1/-1;position:relative;display:grid;grid-template-columns:1fr 1fr;height:26px;margin-top:16px}
+.pbr i{height:13px;border-bottom:2px solid var(--ac)}
+.pbr i:first-child{border-left:2px solid var(--ac);border-bottom-left-radius:13px;margin-right:12px}
+.pbr i:last-child{border-right:2px solid var(--ac);border-bottom-right-radius:13px;margin-left:12px}
+.pbr::before,.pbr::after{content:"";position:absolute;top:11px;width:13px;height:15px;border-top:2px solid var(--ac)}
+.pbr::before{left:calc(50% - 12px);border-right:2px solid var(--ac);border-top-right-radius:13px}
+.pbr::after{left:calc(50% - 1px);border-left:2px solid var(--ac);border-top-left-radius:13px}
+.pbl{grid-column:1/-1;text-align:center;margin:8px 0 0;color:var(--ac);font-weight:600;font-size:18px;letter-spacing:-.01em}
+.js .npf .pcol,.js .npf .pchk{opacity:0;transform:translateY(14px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--k,0)*.25s + .4s)}
+.js .npf .pchk{transition-delay:.2s}
+.js .npf.in .pcol,.js .npf.in .pchk{opacity:1;transform:none}
+.js .npf .pbr{transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.8,.2,1) 1.15s}
+.js .npf.in .pbr{transform:none}
+.js .npf .pbl{opacity:0;transition:opacity .7s 1.6s}
+.js .npf.in .pbl{opacity:1}
+
+/* figure 3: decision tree */
+.dtx{max-width:1060px;margin:0 auto}
+.dtc{max-width:660px;margin:0 auto 26px;text-align:center}
+.dtk{margin:0;color:var(--mute);font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase}
+.dtq{display:flex;align-items:center;justify-content:center;min-height:2.8em;margin:10px 0 0;font-size:clamp(18px,1.8vw,22px);font-weight:600;letter-spacing:-.02em;line-height:1.35;text-wrap:balance;transition:opacity .25s}
+.dtq.fade{opacity:0}
+.dres{font-size:clamp(26px,3vw,36px);letter-spacing:-.035em}
+.dres.r1,.dres.r3{color:var(--ac)}
+.dta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:44px;margin-top:14px}
+.dta .tab{font-size:15px}
+.dta .tab.pick{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dtr{margin-top:8px;border:0;background:none;padding:0 6px;font:inherit;font-weight:500;cursor:pointer}
+.dtr.off{visibility:hidden}
+.dtw svg.dt{max-width:none}
+.dt{display:block;width:100%;height:auto;overflow:visible;font-family:Geist,system-ui,sans-serif}
+.dt text{text-anchor:middle}
+.dt .dn,.dt .dg,.dt .dl{transition:opacity .5s}
+.dt .dnb{fill:var(--bg);stroke:var(--ink);stroke-width:1.5;transition:fill .5s,stroke .5s}
+.dt .dn text{fill:var(--ink);font-size:14.5px;font-weight:600;letter-spacing:-.005em}
+.dt .r1 .dnb{fill:var(--ac);stroke:var(--ac)}
+.dt .r1 text{fill:var(--bg)}
+.dt .r2 .dnb{fill:var(--soft)}
+.dt .r3 .dnb{stroke:var(--ac);stroke-dasharray:6 5}
+.dt .r3 text{fill:var(--ac)}
+.dt .de{fill:none;stroke:var(--lnc);stroke-width:1.6;stroke-linejoin:round}
+.dt .de.ar{marker-end:url(#isdm)}
+.dt .dg.on .de.ar{marker-end:url(#isdma)}
+.dt .dmk{fill:var(--lnc)}
+.dt .dmk.a{fill:var(--ac)}
+.dt .dh{fill:none;stroke:var(--ac);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .42s linear}
+.dt .dg.on .dh{stroke-dashoffset:0}
+.dt .dl{fill:var(--ac);font-size:12.5px;font-weight:500}
+.dt .dl.e{text-anchor:end}
+.dt.run .dn:not(.on),.dt.run .dg:not(.on),.dt.run .dl:not(.on){opacity:.4}
+.dt .dn.on .dnb{stroke:var(--ac);fill:color-mix(in srgb,var(--ac) 9%,var(--bg))}
+.dt .r1.on .dnb{fill:var(--ac)}
+.dt .r.on{animation:dtpop .7s cubic-bezier(.2,.8,.2,1)}
+.dt .r,.dt .dn{transform-box:fill-box;transform-origin:center}
+.dt .dn.now .dnb{animation:dtpulse 1.8s ease-in-out infinite}
+@keyframes dtpulse{50%{stroke:var(--ac);stroke-width:3.2}}
+@keyframes dtpop{40%{transform:scale(1.07)}}
+
+/* figure 4: risk management standards */
+.rms{display:grid;grid-template-columns:minmax(0,1fr) minmax(20px,.55fr) 58px minmax(20px,.55fr) minmax(0,1fr);align-items:start;max-width:1060px;margin:0 auto}
+.rmn{grid-column:2/5;grid-row:1;display:flex;flex-direction:column;align-items:center}
+.rmb{display:flex;align-items:center;justify-content:center;min-height:56px;padding:10px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;font-size:16px;line-height:1.3;text-align:center;letter-spacing:-.01em}
+.rmn .rmb{min-width:210px}
+.rmv{position:relative;display:block;width:2px;height:40px;background:var(--lnc);transform-origin:top}
+.rmv::after{content:"";position:absolute;left:50%;bottom:-1px;border:5px solid transparent;border-top:8px solid var(--lnc);border-bottom:0;transform:translateX(-50%)}
+.rmhl{grid-column:1;grid-row:2;align-self:center}
+.rmhr{grid-column:5;grid-row:2;align-self:center}
+.rmh{grid-row:2;align-self:center;position:relative;height:2px;background:var(--lnc)}
+.rmh.r{grid-column:2;transform-origin:left}
+.rmh.l{grid-column:4;transform-origin:right}
+.rmh.r::after,.rmh.l::after{content:"";position:absolute;top:50%;border:5px solid transparent;transform:translateY(-50%)}
+.rmh.r::after{right:-1px;border-left:8px solid var(--lnc);border-right:0}
+.rmh.l::after{left:-1px;border-right:8px solid var(--lnc);border-left:0}
+.rmd{grid-column:3;grid-row:2;justify-self:center;align-self:center;width:40px;height:40px;margin:9px 0;transform:rotate(45deg);border:2px solid var(--ink);border-radius:5px;background:var(--bg)}
+.rml{grid-row:3;position:relative;list-style:none;margin:0;padding:32px 7% 0;display:grid;gap:8px}
+.rml::before{content:"";position:absolute;left:50%;top:6px;width:2px;height:20px;margin-left:-1px;background:var(--lnc)}
+.rml::after{content:"";position:absolute;left:50%;top:22px;border:5px solid transparent;border-top:8px solid var(--lnc);border-bottom:0;transform:translateX(-50%)}
+.rmll{grid-column:1}
+.rmlr{grid-column:5}
+.rml li{display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 10px;border:1px solid var(--rule);border-radius:10px;background:var(--soft);font-size:14.5px;font-weight:500;line-height:1.3;text-align:center}
+.rmc{display:none}
+.rmk{grid-column:2/5;grid-row:3;position:relative;display:flex;align-items:center;justify-content:center;min-height:134px;margin:76px 22px 0;padding:18px;border-radius:20px;background:var(--ac);color:var(--bg);font-weight:600;font-size:clamp(18px,1.9vw,24px);line-height:1.3;letter-spacing:-.02em;text-align:center}
+.rmk::before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:74px;margin-left:-1px;background:var(--lnc)}
+.rmk::after{content:"";position:absolute;left:50%;top:-9px;border:5px solid transparent;border-top:8px solid var(--lnc);border-bottom:0;transform:translateX(-50%)}
+.js .rms .rmb,.js .rms .rml li,.js .rms .rmk{opacity:0;transform:translateY(10px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rms .rmv{transform:scaleY(0);transition:transform .5s cubic-bezier(.4,0,.2,1) .5s}
+.js .rms .rmh{transform:scaleX(0);transition:transform .6s cubic-bezier(.4,0,.2,1) 1s}
+.js .rms .rmd{opacity:0;transition:opacity .5s 1.45s,background .6s 1.75s,border-color .6s 1.75s}
+.js .rms .rmn .rmb{transition-delay:.1s}
+.js .rms .rmhl,.js .rms .rmhr{transition-delay:.7s}
+.js .rms .rml li{transition-delay:calc(var(--k)*.13s + 1.15s)}
+.js .rms .rmk{transition-delay:2.15s}
+.js .rms.in .rmb,.js .rms.in .rml li,.js .rms.in .rmk{opacity:1;transform:none}
+.js .rms.in .rmv{transform:none}
+.js .rms.in .rmh{transform:none}
+.js .rms.in .rmd{opacity:1}
+.rms.in .rmd{background:var(--ac);border-color:var(--ac)}
+.js .rms .rml::before,.js .rms .rml::after,.js .rms .rmk::before,.js .rms .rmk::after{opacity:0;transition:opacity .5s 1s}
+.js .rms .rmk::before,.js .rms .rmk::after{transition-delay:1.9s}
+.js .rms.in .rml::before,.js .rms.in .rml::after,.js .rms.in .rmk::before,.js .rms.in .rmk::after{opacity:1}
+
+/* project tile art */
+.pvz[data-k=sec]{background-image:repeating-linear-gradient(45deg,transparent 0 23px,var(--pl) 23px 24px),repeating-linear-gradient(-45deg,transparent 0 23px,var(--pl) 23px 24px)}
+.pvz .ring{transform-box:view-box;transform-origin:260px 150px;transition:transform 2.4s cubic-bezier(.2,.8,.2,1)}
+.pt:hover .pvz .ring{transform:rotate(30deg)}
+
+@media(max-width:1199px){
+  .prow{grid-template-columns:minmax(0,1fr);gap:44px}
+  .preg{justify-self:center;width:min(100%,440px)}
+}
+@media(max-width:1000px){
+  .isv{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:820px){
+  .dtw svg.dt{width:780px}
+  .nov{grid-template-columns:minmax(0,1fr);max-width:520px}
+  .nva{justify-self:center;width:2px;height:34px;margin:8px 0}
+  .nva::after{right:auto;top:auto;left:50%;bottom:-1px;border:5px solid transparent;border-top:8px solid var(--lnc);border-bottom:0;transform:translateX(-50%)}
+  .js .nov .nva{transform:scaleY(0);transform-origin:top}
+  .nvc{min-height:0;padding:26px 20px 24px}
+  .nvt{min-height:0}
+  .nvc p{padding:14px 0 16px}
+  .nvi svg{width:48px;height:48px}
+}
+@media(max-width:720px){
+  .cst.ist{font-size:min(54px,calc((100vw - 40px)/6.1))}
+  #case-is h2.s2{font-size:min(40px,calc((100vw - 40px)/9.2))}
+  .isv{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+  .isv span{font-size:16.5px}
+  .isv small{font-size:13.5px}
+  .gslg{padding:14px;gap:8px 10px}
+  .gsc{font-size:14px;padding:8px 10px}
+  .prow{margin-top:72px}
+  .pfoc{grid-template-columns:minmax(0,1fr);gap:22px;position:relative;padding:30px 14px 16px;border:1.5px solid var(--ac);border-radius:20px}
+  .pbr{display:none}
+  .pbl{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);margin:0;padding:0 10px;background:var(--bg);font-size:15px;white-space:nowrap}
+  .js .npf .pbl{transition-delay:.9s}
+  .dtq{min-height:4.1em;font-size:17.5px}
+  .dta{flex-direction:column;align-items:center;min-height:92px}
+  .dta .tab{width:min(100%,320px);font-size:14.5px;min-height:42px;padding:0 15px}
+  .rms{grid-template-columns:minmax(0,1fr) 10px 32px 10px minmax(0,1fr)}
+  .rmd{width:24px;height:24px;margin:4px 0;border-radius:4px}
+  .rmb{min-height:50px;padding:8px;font-size:13.5px}
+  .rmn .rmb{min-width:0;padding-inline:22px}
+  .rml{padding:28px 0 0;gap:6px}
+  .rml li{min-height:42px;padding:6px;font-size:12.5px}
+  .rmc{display:block;grid-column:3;grid-row:3;justify-self:center;align-self:stretch;width:2px;margin-top:2px;background:var(--lnc)}
+  .js .rms .rmc{opacity:0;transition:opacity .5s 1.9s}
+  .js .rms.in .rmc{opacity:1}
+  .rmk{grid-column:1/-1;grid-row:4;min-height:96px;margin:28px 0 0;font-size:18px}
+  .rmk::before{height:28px}
+}
+@media(max-width:360px){
+  .rms{grid-template-columns:minmax(0,1fr) 8px 28px 8px minmax(0,1fr)}
+  .rml li{padding:6px 4px;font-size:11px}
+  .rmd{width:20px;height:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .js .nov .nvc,.js .nov .nva,.js .npf .pcol,.js .npf .pchk,.js .npf .pbr,.js .npf .pbl,.js .rms .rmb,.js .rms .rml li,.js .rms .rmk,.js .rms .rmv,.js .rms .rmh,.js .rms .rmd{opacity:1;transform:none}
+  .js .rms .rmd{transform:rotate(45deg)}
+  .js .nov .nvi path{stroke-dashoffset:0}
+  .js .nov .nvi .tdot{opacity:1}
+}
 </style>
 </head>
 <body>
@@ -1436,6 +1665,100 @@ footer a:hover{color:var(--ink)}
 
 <section><div class="wrap csend"><a class="back" href="#projekte">← Zurück zu allen Projekten</a><a class="back" href="#kontakt">Kontakt aufnehmen →</a></div></section>
 </main>
+<main id="case-is" class="cpage" hidden>
+<header class="wrap csh">
+  <a class="back" href="#projekte">← Alle Projekte</a>
+  <p class="hint" style="margin-top:20px"><span class="nw">Bachelorarbeit</span> · <span class="nw">MPC IT Services × FH Wedel</span> · 2026</p>
+  <h1 class="cst ist" aria-label="IT Security"><span aria-hidden="true"><span class="scl" style="--i:0">I</span><span class="scl" style="--i:1">T</span> <span class="scl" style="--i:3">S</span><span class="scl" style="--i:4">e</span><span class="scl" style="--i:5">c</span><span class="scl" style="--i:6">u</span><span class="scl" style="--i:7">r</span><span class="scl" style="--i:8">i</span><span class="scl" style="--i:9">t</span><span class="scl" style="--i:10">y</span></span></h1>
+  <p class="issub">NIS2 &amp; Risikomanagement Standards</p>
+  <p class="lead">In meiner Bachelorarbeit bei MPC IT Services habe ich untersucht, welche Anforderungen die NIS2-Richtlinie an Unternehmen stellt. Dafür habe ich die NIS2-Betroffenheit geprüft, den Handlungsbedarf mit einer Gap-Analyse ermittelt und einen Praxisleitfaden für Risiko- und Incident-Management entwickelt. Die Ergebnisse habe ich für Geschäftsführung und <span class="nw">IT-Team</span> aufbereitet und präsentiert.</p>
+  <div class="facts fx">
+    <div><b data-n="24">24</b><span>Stunden bis zur Erstmeldung</span></div>
+    <div><b data-n="72">72</b><span>Stunden bis zur Hauptmeldung</span></div>
+    <div><b data-n="3">3</b><span>Monate bis zur Registrierung</span></div>
+  </div>
+  <div class="tsk fx" id="istsk">
+    <h2 class="tsh">Themen</h2>
+    <div class="tsv" role="group" aria-roledescription="Karussell" aria-label="Themen"></div>
+    <p class="tsc" aria-live="polite"></p>
+    <div class="tsp" aria-hidden="true"><i></i></div>
+  </div>
+</header>
+
+<section id="is-einblick"><div class="wrap">
+  <div class="sh stk fx"><h2 class="s2" data-toc="Einblicke">Einblicke in die Bachelorarbeit</h2><p class="sdx">Die folgenden Abbildungen stammen aus meiner Bachelorarbeit und wurden für diese Seite neu umgesetzt. Sie zeigen den Weg von den Anforderungen der NIS2-Richtlinie über die Prüfung der Betroffenheit bis zur Konzeption eines Risikomanagementprozesses.</p></div>
+  <ol class="isv fx" aria-label="Vorgehen">
+    <li style="--k:0"><b>1</b><i aria-hidden="true"></i><span>Anforderungen</span><small>NIS2-Richtlinie und NIS2UmsuCG aufgearbeitet</small></li>
+    <li style="--k:1"><b>2</b><i aria-hidden="true"></i><span>Betroffenheit</span><small>NIS2-Betroffenheit des Unternehmens geprüft</small></li>
+    <li style="--k:2"><b>3</b><i aria-hidden="true"></i><span>Gap-Analyse</span><small>Handlungsbedarf ermittelt</small></li>
+    <li style="--k:3"><b>4</b><i aria-hidden="true"></i><span>Konzeption</span><small>Leitfaden für Risiko- und Incident-Management entwickelt</small></li>
+    <li style="--k:4"><b>5</b><i aria-hidden="true"></i><span>Präsentation</span><small>Ergebnisse für Geschäftsführung und <span class="nw">IT-Team</span> aufbereitet</small></li>
+  </ol>
+</div></section>
+
+<section id="is-nis2"><div class="wrap">
+  <div class="sh stk fx"><h2 class="s2">NIS2-Überblick</h2><p class="sdx">Die NIS2-Richtlinie der EU regelt die Netzwerk- und Informationssicherheit. Ihr Ziel sind einheitliche Mindeststandards und der Schutz kritischer Infrastruktur. In Deutschland wird sie durch das NIS2UmsuCG umgesetzt, das am 06.12.2025 in Kraft getreten ist.</p></div>
+  <div class="nov fx" role="group" aria-label="Abbildung: NIS2-Überblick">
+    <div class="nvc" style="--k:0"><div class="nvt"><b>NIS2</b><span class="nvk">EU</span></div><p>Richtlinie für Netzwerk- und Informationssicherheit</p><span class="nvi"><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M6 18 24 8l18 10z"/><path pathLength="1" d="M8 21.5h32"/><path pathLength="1" d="M12 25v11M20 25v11M28 25v11M36 25v11"/><path pathLength="1" d="M8 39.5h32M5 43.5h38"/></svg></span></div>
+    <i class="nva" style="--k:0" aria-hidden="true"></i>
+    <div class="nvc" style="--k:1"><div class="nvt"><b>Ziel</b></div><p>Einheitliche Mindeststandards <em>+</em> Schutz kritischer Infrastruktur</p><span class="nvi"><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M24 8a16 16 0 1 1 0 32a16 16 0 1 1 0-32z"/><path pathLength="1" d="M24 15.5a8.5 8.5 0 1 1 0 17a8.5 8.5 0 1 1 0-17z"/><path pathLength="1" d="M24 2v8M24 38v8M2 24h8M38 24h8"/><circle class="tdot" cx="24" cy="24" r="2"/></svg></span></div>
+    <i class="nva" style="--k:1" aria-hidden="true"></i>
+    <div class="nvc" style="--k:2"><div class="nvt"><b>Umsetzung</b><span class="nvk">DE</span></div><p><span class="nw">NIS2 → NIS2UmsuCG</span><br>Inkrafttreten <span class="nw">06.12.2025</span></p><span class="nvi"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(45 28 16)"><path pathLength="1" d="M17 10.5h22v11H17z"/><path pathLength="1" d="M14.5 8.5v15M41.5 8.5v15"/></g><path pathLength="1" d="M24.1 19.9 9 35"/><path pathLength="1" d="M24 43.5h19M28 43.5V39h11v4.5"/></svg></span></div>
+  </div>
+</div></section>
+
+<section id="is-pflichten"><div class="wrap">
+  <div class="sh stk fx"><h2 class="s2">NIS2-Pflichten</h2><p class="sdx">Die Geschäftsleitung ist für die Umsetzung und Überwachung der Maßnahmen verantwortlich, haftet bei Pflichtverletzungen und muss an Schulungen teilnehmen. Nach der Betroffenheitsprüfung müssen sich betroffene Unternehmen innerhalb von drei Monaten registrieren. Der Fokus meiner Arbeit liegt auf dem Risikomanagement und den Meldepflichten.</p></div>
+  <div class="npf fx" role="group" aria-label="Abbildung: NIS2-Pflichten und Fokus der Arbeit">
+    <div class="gsl">
+      <div class="gslh"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.6" r="3"/><path d="M6.6 19a5.4 5.4 0 0 1 10.8 0"/><circle cx="5.2" cy="9.6" r="2.1"/><path d="M1.6 17.4a3.9 3.9 0 0 1 5.6-3.5"/><circle cx="18.8" cy="9.6" r="2.1"/><path d="M22.4 17.4a3.9 3.9 0 0 0-5.6-3.5"/></svg><b>Geschäftsleitung</b></div>
+      <div class="gslg"><span class="gsc">Umsetzung</span><em aria-hidden="true">+</em><span class="gsc">Überwachung</span><span class="gsc gsh">Haftung</span></div>
+      <span class="gsc gss">Schulung</span>
+    </div>
+    <div class="prow">
+      <div class="pcol preg" style="--k:0"><p class="pchk"><span>Betroffenheitsüberprüfung</span></p><b class="phd">Registrierung</b><div class="pchips"><span>3 Monate nach Feststellung der Betroffenheit</span></div></div>
+      <div class="pfoc">
+        <div class="pcol" style="--k:1"><b class="phd">Risikomanagement</b><div class="pchips rm"><span>Initiierung</span><span>Durchführung</span><span>Steuerung</span><span>Kontrolle</span></div></div>
+        <div class="pcol" style="--k:2"><b class="phd">Meldung</b><div class="pchips md"><span>Erstmeldung<small>24 Std.</small></span><span>Hauptmeldung<small>72 Std.</small></span><span>Abschlussmeldung<small>1 Monat</small></span></div></div>
+        <div class="pbr" aria-hidden="true"><i></i><i></i></div>
+        <p class="pbl">Fokus der Arbeit</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="is-check"><div class="wrap">
+  <div class="sh stk fx"><h2 class="s2" data-toc="Betroffenheit">Wer ist betroffen?</h2><p class="sdx">Ob ein Unternehmen unter NIS2 fällt, hängt vom Tätigkeitsbereich, vom Ort der Wertschöpfung und von der Unternehmensgröße ab. Unternehmen außerhalb der NIS2-Sektoren können als Drittdienstanbieter betroffener Einrichtungen indirekt betroffen sein. Der Schnellcheck führt Schritt für Schritt durch die Prüfung.</p></div>
+  <div class="dtx fx">
+    <div class="dtc" id="dtc">
+      <p class="dtk"><span id="dtn">Frage 1</span><span class="dtp" aria-hidden="true"><i></i><i></i><i></i></span></p>
+      <p class="dtq" id="dtq" aria-live="polite"></p>
+      <div class="dta" id="dta"></div>
+      <button class="back dtr" id="dtr" type="button" hidden>↺ Neu prüfen</button>
+    </div>
+    <div class="pdw dtw" id="dtw"><svg class="dt" id="dt" viewBox="0 0 880 590" role="img" aria-label="Entscheidungsbaum zur Prüfung der NIS2-Betroffenheit"></svg></div>
+    <p class="hint pswipe">Seitlich wischen für den ganzen Entscheidungsbaum</p>
+  </div>
+</div></section>
+
+<section id="is-standards"><div class="wrap">
+  <div class="sh stk fx"><h2 class="s2" data-toc="Standards">Risikomanagement Standards</h2><p class="sdx">Die NIS2-Anforderungen habe ich mit zwei etablierten Standards zusammengeführt: <span class="nw">ISO/IEC 27005:2022</span> und <span class="nw">BSI-Standard 200-3</span>. Beide beschreiben den Weg von der Identifikation über die Bewertung bis zur Behandlung von Risiken. Daraus habe ich einen Risikomanagementprozess konzipiert.</p></div>
+  <div class="rms fx" role="group" aria-label="Abbildung: Risikomanagement Standards">
+    <div class="rmn"><b class="rmb">NIS2<br>Anforderungen</b><i class="rmv" aria-hidden="true"></i></div>
+    <b class="rmb rmhl">ISO/IEC 27005:2022</b>
+    <i class="rmh r" aria-hidden="true"></i>
+    <i class="rmd" aria-hidden="true"></i>
+    <i class="rmh l" aria-hidden="true"></i>
+    <b class="rmb rmhr">BSI 200-3</b>
+    <ol class="rml rmll"><li style="--k:0">Festlegung des Kontexts</li><li style="--k:1">Risikoidentifikation</li><li style="--k:2">Risikoanalyse</li><li style="--k:3">Risikobeurteilung</li><li style="--k:4">Risikobehandlung</li></ol>
+    <i class="rmc" aria-hidden="true"></i>
+    <p class="rmk">Konzeption<br>Risikomanagementprozess</p>
+    <ol class="rml rmlr"><li style="--k:0">Gefährdungsübersicht</li><li style="--k:1">Einstufung von Risiken</li><li style="--k:2">Behandlung von Risiken</li><li style="--k:3">Konsolidierung</li></ol>
+  </div>
+</div></section>
+
+<section><div class="wrap csend"><a class="back" href="#projekte">← Zurück zu allen Projekten</a><a class="back" href="#kontakt">Kontakt aufnehmen →</a></div></section>
+</main>
 <main id="lg-im" class="cpage lgp" hidden>
 <header class="wrap csh">
   <a class="back" href="#start">← Zur Startseite</a>
@@ -1555,7 +1878,7 @@ mqN.addEventListener('change',()=>set(false));addEventListener('hashchange',()=>
 /* terminal */
 const SCR=[
  ['cat profil.txt',{kv:[['Name','Dalshad Ahmad'],['Abschluss','B.Sc. Wirtschaftsinformatik'],['Hochschule','FH Wedel'],['Ort','Hamburg'],['Status','<b class="dot">●</b> auf Jobsuche']]}],
- ['ls projekte/',{pj:[['Smart Cities Dashboard','smart-cities'],['Hotelbuchungssystem','hotelbuchung'],['Prozessautomatisierung','prozessautomatisierung'],['Piraten Kapern','piraten-kapern'],['Rechnernetz-Labor','rechnernetz-labor'],['SAP-Praktikum',''],['Videoportal','']]}],
+ ['ls projekte/',{pj:[['IT Security · NIS2','it-security'],['Smart Cities Dashboard','smart-cities'],['Hotelbuchungssystem','hotelbuchung'],['Prozessautomatisierung','prozessautomatisierung'],['Piraten Kapern','piraten-kapern'],['Rechnernetz-Labor','rechnernetz-labor'],['SAP-Praktikum',''],['Videoportal','']]}],
  ['ls interessen/',{ls:['Softwareentwicklung','Software-Testing','IT-Consulting','IT-Security','SAP','Prozessautomatisierung']}],
  ['cat techstack.txt',{kv:[['Frontend','Vue.js · TypeScript · HTML/CSS · Tailwind'],['Backend','Java · Spring Boot · Node.js · Python'],['Datenbanken','PostgreSQL · MariaDB · JPA'],['SAP','ABAP Objects · Fiori/UI5'],['Tools','Git · Docker · Maven · Linux']]}]
 ];
@@ -1587,7 +1910,7 @@ document.querySelectorAll('.cpage:not(.lgp)').forEach(pg=>{
   const it=[];const hd=pg.querySelector('.csh');if(hd)it.push(['Überblick',hd]);
   const tk=pg.querySelector('.tsk');if(tk){const t=tk.querySelector('.tsh').textContent.trim();it.push([t.startsWith('Themen')?'Themen':t,tk])}
   const sh=pg.querySelector('section.shots');if(sh)it.push(['Screenshots',sh]);
-  pg.querySelectorAll('section h2.s2').forEach(h=>it.push([h.textContent.trim(),h.closest('section')]));
+  pg.querySelectorAll('section h2.s2').forEach(h=>it.push([h.dataset.toc||h.textContent.trim(),h.closest('section')]));
   if(it.length<3)return;
   const nav=document.createElement('nav');nav.className='toc';nav.setAttribute('aria-label','Inhalt');
   nav.innerHTML=`<button class="tocb" type="button" aria-expanded="false" aria-label="Inhalt anzeigen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5h12M8 12h12M8 17.5h12M4 6.5h.01M4 12h.01M4 17.5h.01"/></svg></button><ol>${it.map(([t],i)=>`<li><button type="button" data-i="${i}"><i></i><span>${t}</span></button></li>`).join('')}</ol>`;
@@ -1627,6 +1950,7 @@ const A={
  sap:()=>{let t='';for(let r=0;r<2;r++)for(let c=0;c<2;c++){const x=196+c*34,y=76+r*34;t+=(r===0&&c===1)?`<rect class="a" x="${x}" y="${y}" width="26" height="26" rx="5"/>`:`<rect class="s" x="${x}" y="${y}" width="26" height="26" rx="5"/>`}return `<g class="up"><rect class="s" x="56" y="40" width="208" height="128" rx="12"/><line class="s" x1="56" y1="62" x2="264" y2="62"/><circle class="f" cx="70" cy="51" r="3"/><circle class="f" cx="81" cy="51" r="3" opacity=".5"/><line class="s" x1="74" y1="82" x2="170" y2="82"/><line class="s" x1="74" y1="100" x2="150" y2="100" opacity=".6"/><line class="s" x1="74" y1="118" x2="164" y2="118" opacity=".6"/><line class="s" x1="74" y1="136" x2="138" y2="136" opacity=".6"/><rect class="s" x="74" y="148" width="44" height="12" rx="6"/>${t}</g>`}
 };
 const P=[
+ ['IT Security – NIS2 &amp; Risikomanagement Standards','Einblicke in meine Bachelorarbeit bei MPC IT Services: von der Prüfung der NIS2-Betroffenheit bis zur Konzeption eines Risikomanagementprozesses nach <span class="nw">ISO/IEC 27005</span> und <span class="nw">BSI 200-3</span>.','sec',['NIS2','NIS2UmsuCG','ISO/IEC 27005','BSI 200-3','Gap-Analyse'],'#it-security','2026','Bachelorarbeit'],
  ['Smart Cities Dashboard','Interaktiver Veranstaltungskalender zur Verwaltung städtischer Termine mit integrierter Such- und Filterfunktion.','cal',['Vue.js','TypeScript','Tailwind CSS','PostgreSQL','Docker'],'#smart-cities','SoSe 25','Zweierteam','https://github.com/TheSynus/SWP-SS25-SmartCities'],
  ['Hotelbuchungssystem','Webanwendung zur Verwaltung von Hotelbuchungen – von der Reservierung bis zum Check-out.','hotel',['Java','Spring Boot','Vaadin','JPA','MariaDB'],'#hotelbuchung','SoSe 25','Einzelarbeit','https://github.com/Dello002/projects_uni/tree/88eb9914aeac0e8d51d85326bd5b7096ec210815/Hotelbuchungssoftware/src/main'],
  ['Prozessautomatisierung','Automatisierte Auftragsabwicklung mit Camunda 8 – von der Lagerbestandsprüfung bis zum Versand.','bpm',['Camunda 8','Spring Boot','MariaDB','Spring Data REST'],'#prozessautomatisierung','SoSe 25','Einzelarbeit','https://github.com/Dello002/projects_uni/tree/88eb9914aeac0e8d51d85326bd5b7096ec210815/Prozessautomation'],
@@ -1638,6 +1962,7 @@ const P=[
 const trk=$('trk');
 const GH='<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
 const PI={
+ sec:'<svg viewBox="0 0 24 24"><path d="M12 3 19 5.8V11c0 4.6-3 8.2-7 9.8-4-1.6-7-5.2-7-9.8V5.8z"/><path d="M8.8 11.8l2.2 2.2 4.3-4.4"/></svg>',
  cal:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13.5h2M11 13.5h2M14.5 13.5h2M7.5 17h2M11 17h2"/></svg>',
  hotel:'<svg viewBox="0 0 24 24"><path d="M3 19V6.5M3 14.5h18V19M21 14.5V12a3 3 0 0 0-3-3h-7.5v5.5"/><circle cx="6.8" cy="11.3" r="1.9"/></svg>',
  bpm:'<svg viewBox="0 0 24 24"><circle cx="4.5" cy="12" r="2"/><rect x="8.5" y="9" width="6" height="6" rx="1.5"/><path d="M19 9l3 3-3 3-3-3z"/><path d="M6.5 12h2M14.5 12h1.5"/></svg>',
@@ -1646,6 +1971,9 @@ const PI={
  sap:'<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M9 9v10.5M3 14.2h18"/></svg>',
  vid:'<svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path class="fc" d="M10 9.2v5.6l4.6-2.8z"/></svg>'};
 const PV={
+ sec:()=>{let r='';for(let i=0;i<12;i++){const a=i*Math.PI/6;r+=`<circle class="t2" cx="${(260+Math.cos(a)*104).toFixed(1)}" cy="${(150+Math.sin(a)*104).toFixed(1)}" r="5"/>`}
+  let l='';for(let i=0;i<4;i++)l+=`<rect class="l lm" x="46" y="${94+i*30}" width="${94-(i%2)*18}" height="18" rx="5"/>`;
+  return `${l}<g class="mv2"><path class="l lm" d="M432 122 L456 146 L432 170 L408 146 Z"/><line class="l lm" x1="372" y1="146" x2="408" y2="146"/><line class="l lm" x1="456" y1="146" x2="492" y2="146"/><line class="l lm" x1="432" y1="170" x2="432" y2="208"/><rect class="t2" x="404" y="210" width="56" height="22" rx="6"/></g><g class="ring">${r}</g><g class="mv"><path class="l b" d="M260 70 L318 92 V146 C318 188 293 214 260 228 C227 214 202 188 202 146 V92 Z"/><path class="l" d="M236 150 L254 168 L288 132" style="stroke-width:3"/></g>`},
  cal:()=>{let s='<path class="l lm" d="M0 266 H30 V222 H58 V240 H80 V196 H110 V266 H128 V232 H146 V266 H374 V236 H392 V204 H420 V248 H440 V180 H470 V230 H492 V266 H520"/><g class="mv"><rect class="l b" x="150" y="46" width="220" height="190" rx="16"/><line class="l" x1="150" y1="84" x2="370" y2="84"/><line class="l" x1="192" y1="34" x2="192" y2="56"/><line class="l" x1="328" y1="34" x2="328" y2="56"/>';
   for(let r=0;r<4;r++)for(let c=0;c<7;c++)s+=`<rect class="${r===2&&c===4?'f':'t'}" x="${166+c*27.4}" y="${98+r*33}" width="21" height="24" rx="5"/>`;
   return s+'<rect class="t2" x="168" y="112" width="72" height="8" rx="4"/><rect class="t2" x="278" y="145" width="72" height="8" rx="4"/><rect class="t2" x="195" y="211" width="45" height="8" rx="4"/></g>'},
@@ -2390,10 +2718,73 @@ if(fine)rows.forEach((r,j)=>{r.addEventListener('pointerenter',()=>on(j));r.addE
 mkCar($('rntsk'),[['Cisco Packet Tracer','Simulation der Netzwerke'],['IPv4','Adressierung und Subnetting'],['Ping','Test der Erreichbarkeit'],['SSH','Verschlüsselter Fernzugriff'],
   ['Telnet','Fernzugriff im Klartext'],['OSI-Modell','Einordnung aller Protokolle'],['Windows Server','Server im Labornetz']],crn);
 
+
+/* ===== case study: IT Security ===== */
+const cis=$('case-is');
+mkCar($('istsk'),[['NIS2','EU-Richtlinie für Netzwerk- und Informationssicherheit'],['NIS2UmsuCG','Umsetzung der Richtlinie in deutsches Recht'],['Betroffenheitsprüfung','Prüfung, ob NIS2 für ein Unternehmen gilt'],
+  ['Gap-Analyse','Ermittlung des Handlungsbedarfs'],['ISO/IEC 27001','Anforderungen an ein ISMS'],['ISO/IEC 27005','Leitfaden für das Risikomanagement'],['BSI 200-3','Risikoanalyse auf Basis von IT-Grundschutz'],['Incident-Management','Meldung und Behandlung von Sicherheitsvorfällen']],cis);
+{const f=cis.querySelector('.facts'),c=mkCount(f);
+ const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){c();o.disconnect()}},{threshold:.25});o.observe(f)}
+/* decision tree */
+{
+const svg=$('dt'),W=880;
+const box=(id,cls,x,y,w,h,lines)=>{const cy=y+h/2,lh=19,y0=cy-(lines.length-1)*lh/2+5;
+  return `<g class="dn ${cls}" id="isd-${id}"><rect class="dnb" x="${x}" y="${y}" width="${w}" height="${h}" rx="13"/><text>${lines.map((t,i)=>`<tspan x="${x+w/2}" y="${y0+i*lh}">${t}</tspan>`).join('')}</text></g>`};
+const dia=(id,cx,cy)=>`<g class="dn d" id="isd-${id}"><path class="dnb" d="M${cx} ${cy-26} ${cx+26} ${cy} ${cx} ${cy+26} ${cx-26} ${cy}z"/></g>`;
+const E={e0:['M260 76V110',1],e1:['M286 136H490',1],e2:['M234 136H190V226',1],e3:['M665 176V206',1],e4:['M639 232H560V259',0],t1:['M560 259V392',0],t2:['M560 392V514',1],
+  e5:['M691 232H770V514',1],e6:['M340 259H559',1],e7:['M190 292V358',1],e8:['M340 392H559',1],e9:['M190 426V514',1]};
+const L={l1:[388,112,['Tätigkeitsbereich','außerhalb NIS2']],l2:[180,174,['Tätigkeitsbereich','innerhalb NIS2'],1],l4:[600,222,['Nein']],l5:[730,222,['Ja']],
+  l6:[449,249,['Außerhalb der EU']],l7:[180,330,['EU / DE'],1],l8:[449,382,['Kleinunternehmen']],l9:[180,462,['Mittleres /','Großunternehmen'],1]};
+let h='<defs><marker id="isdm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="dmk" d="M0 1 9 5 0 9z"/></marker><marker id="isdma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path class="dmk a" d="M0 1 9 5 0 9z"/></marker></defs>';
+Object.entries(E).forEach(([k,[d,a]])=>{h+=`<g class="dg" id="isd-${k}"><path class="de${a?' ar':''}" d="${d}"/><path class="dh" pathLength="1" d="${d}"/></g>`});
+Object.entries(L).forEach(([k,[x,y,ls,e]])=>{h+=`<text class="dl${e?' e':''}" id="isd-${k}">${ls.map((t,i)=>`<tspan x="${x}" y="${y+i*14}">${t}</tspan>`).join('')}</text>`});
+h+=box('q1','q',40,14,800,62,['Bietet das Unternehmen Waren oder Dienstleistungen entgeltlich in einem NIS2-Sektor an?'])+dia('d1',260,136)
+  +box('q4','q',490,96,350,80,['Ist das Unternehmen','Drittdienstanbieter für NIS2-','betroffene Einrichtungen?'])+dia('d2',665,232)
+  +box('q2','q',40,226,300,66,['Findet die Wertschöpfung in der','EU / Deutschland statt?'])
+  +box('q3','q',40,358,300,68,['Überschreitet das Unternehmen die','NIS2-Schwellenwerte für die Größe?'])
+  +box('r1','r r1',110,514,160,56,['Betroffen'])+box('r2','r r2',495,514,130,56,['Nicht','betroffen'])+box('r3','r r3',705,514,130,56,['Indirekt','betroffen']);
+svg.innerHTML=h;
+const X={q1:260,q2:190,q3:190,q4:665,r1:190,r2:560,r3:770};
+const Q={q1:['Bietet das Unternehmen Waren oder Dienstleistungen entgeltlich in einem NIS2-Sektor an?',[['Ja, innerhalb NIS2','q2',['e0','e2'],'d1','l2'],['Nein, außerhalb NIS2','q4',['e0','e1'],'d1','l1']]],
+  q2:['Findet die Wertschöpfung in der EU / Deutschland statt?',[['Ja, in der EU / DE','q3',['e7'],'','l7'],['Nein, außerhalb der EU','r2',['e6','t1','t2'],'','l6']]],
+  q3:['Überschreitet das Unternehmen die NIS2-Schwellenwerte für die Größe?',[['Ja, Mittel- oder Großunternehmen','r1',['e9'],'','l9'],['Nein, Kleinunternehmen','r2',['e8','t2'],'','l8']]],
+  q4:['Ist das Unternehmen Drittdienstanbieter für NIS2-betroffene Einrichtungen?',[['Ja','r3',['e3','e5'],'d2','l5'],['Nein','r2',['e3','e4','t1','t2'],'d2','l4']]]};
+const R={r1:'Betroffen',r2:'Nicht betroffen',r3:'Indirekt betroffen'};
+const dtn=$('dtn'),dtq=$('dtq'),dta=$('dta'),dtr=$('dtr'),dtw=$('dtw'),dtx=cis.querySelector('.dtx');
+const g=k=>$('isd-'+k);
+let cur='q1',n=1,busy=false,pend=[],manual=false,vis=false,hov=false,gen=0;
+const sched=(fn,ms)=>{const o={fn};o.t=setTimeout(()=>{pend=pend.filter(p=>p!==o);fn()},reduce?0:ms);pend.push(o)};
+const flush=()=>{const p=pend;pend=[];p.forEach(o=>{clearTimeout(o.t);o.fn()})};
+const drop=()=>{pend.forEach(o=>clearTimeout(o.t));pend=[]};
+const follow=k=>{if(!vis||dtw.scrollWidth<=dtw.clientWidth+4)return;const s=svg.getBoundingClientRect().width/W;dtw.scrollTo({left:Math.max(0,X[k]*s-dtw.clientWidth/2+parseFloat(getComputedStyle(dtw).paddingLeft||0)),behavior:reduce?'auto':'smooth'})};
+const ui=()=>{const isR=cur[0]==='r';dtq.classList.add('fade');
+  setTimeout(()=>{dtn.textContent=isR?'Ergebnis':`Frage ${n}`;
+    if(isR){dtq.innerHTML=`<b class="dres ${cur}">${R[cur]}</b>`;dta.innerHTML='<button class="tab dtre" type="button">↺ Neu prüfen</button>'}
+    else{dtq.textContent=Q[cur][0];dta.innerHTML=Q[cur][1].map((a,i)=>`<button class="tab" type="button" data-i="${i}">${a[0]}</button>`).join('')}
+    dtr.classList.toggle('off',n<2||isR);dtq.classList.remove('fade')},reduce?0:220)};
+const reset=()=>{drop();busy=false;svg.querySelectorAll('.on,.now').forEach(e=>e.classList.remove('on','now'));svg.classList.remove('run');cur='q1';n=1;g('q1').classList.add('now');ui();follow('q1')};
+const answer=i=>{if(cur[0]==='r')return;const[, nx,es,dd,lb]=Q[cur][1][i];busy=true;
+  g(cur).classList.remove('now');g(cur).classList.add('on');svg.classList.add('run');g(lb).classList.add('on');if(dd)g(dd).classList.add('on');
+  es.forEach((e,k)=>sched(()=>g(e).classList.add('on'),k*420));
+  sched(()=>{cur=nx;g(nx).classList.add('on');if(nx[0]!=='r'){g(nx).classList.add('now');n++}busy=false;ui();follow(nx)},es.length*420+60)};
+dta.addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;manual=true;gen++;if(b.classList.contains('dtre')){reset();return}if(busy)flush();answer(+b.dataset.i)});
+dtr.addEventListener('click',()=>{manual=true;gen++;reset()});
+dtw.addEventListener('pointerdown',()=>{manual=true;gen++});
+if(fine){dtx.addEventListener('pointerenter',()=>{hov=true});dtx.addEventListener('pointerleave',()=>{hov=false})}
+new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.35}).observe(dtx);
+reset();
+/* demo: walks through all five paths until the visitor answers */
+if(!reduce){const DEMO=[[0,0,0],[0,0,1],[0,1],[1,0],[1,1]],my=++gen;
+  const w=ms=>new Promise((ok,no)=>{let left=ms;const step=()=>{if(manual||gen!==my)return no();if(vis&&!hov&&!cis.hidden&&!document.hidden)left-=200;if(left<=0)ok();else setTimeout(step,200)};step()});
+  (async()=>{try{await w(1400);for(let s=0;;s=(s+1)%DEMO.length){reset();await w(1800);
+    for(const i of DEMO[s]){const b=dta.querySelector(`[data-i="${i}"]`);if(b)b.classList.add('pick');await w(800);answer(i);await w(Q[cur]?Q[cur][1][i][2].length*420+2000:2000)}
+    await w(4200)}}catch(e){}})()}
+}
+
 /* router */
-const route=()=>{const h=location.hash,isPk=h==='#piraten-kapern',isSc=h==='#smart-cities',isHt=h==='#hotelbuchung',isPa=h==='#prozessautomatisierung',isRn=h==='#rechnernetz-labor',isIm=h==='#impressum',isDs=h==='#datenschutz',isCase=isPk||isSc||isHt||isPa||isRn||isIm||isDs;
-  home.hidden=isCase;cse.hidden=!isPk;csc.hidden=!isSc;cht.hidden=!isHt;cpa.hidden=!isPa;crn.hidden=!isRn;$('lg-im').hidden=!isIm;$('lg-ds').hidden=!isDs;
-  document.title=isPk?'Piraten Kapern · Dalshad Ahmad':isSc?'Smart Cities · Dalshad Ahmad':isHt?'Hotelbuchungssystem · Dalshad Ahmad':isPa?'Prozessautomatisierung · Dalshad Ahmad':isRn?'Rechnernetz-Labor · Dalshad Ahmad':isIm?'Impressum · Dalshad Ahmad':isDs?'Datenschutz · Dalshad Ahmad':'Dalshad Ahmad';
+const route=()=>{const h=location.hash,isPk=h==='#piraten-kapern',isSc=h==='#smart-cities',isHt=h==='#hotelbuchung',isPa=h==='#prozessautomatisierung',isRn=h==='#rechnernetz-labor',isIs=h==='#it-security',isIm=h==='#impressum',isDs=h==='#datenschutz',isCase=isPk||isSc||isHt||isPa||isRn||isIs||isIm||isDs;
+  home.hidden=isCase;cse.hidden=!isPk;csc.hidden=!isSc;cht.hidden=!isHt;cpa.hidden=!isPa;crn.hidden=!isRn;cis.hidden=!isIs;$('lg-im').hidden=!isIm;$('lg-ds').hidden=!isDs;
+  document.title=isPk?'Piraten Kapern · Dalshad Ahmad':isSc?'Smart Cities · Dalshad Ahmad':isHt?'Hotelbuchungssystem · Dalshad Ahmad':isPa?'Prozessautomatisierung · Dalshad Ahmad':isRn?'Rechnernetz-Labor · Dalshad Ahmad':isIs?'IT Security · Dalshad Ahmad':isIm?'Impressum · Dalshad Ahmad':isDs?'Datenschutz · Dalshad Ahmad':'Dalshad Ahmad';
   csc._sync&&csc._sync();htDg.sync();paDg.sync();cpa._act();cpa._belt();crn._act();
   if(isCase){scrollTo(0,0);requestAnimationFrame(()=>{if(isPk)drawEdges();else if(isSc)scDraw();else if(isHt){htDg.draw();cht._place()}else if(isPa){paDg.draw();cpa._belt()}else if(isRn)crn._bits()})}
   else{setPin();onScroll();const id=location.hash.slice(1);const t=id&&document.getElementById(id);if(t)requestAnimationFrame(()=>t.scrollIntoView())}};
