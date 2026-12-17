@@ -871,6 +871,117 @@ footer a:hover{color:var(--ink)}
 .open{gap:9px;padding:7px 15px 7px 12px;border:1px solid var(--rule);border-radius:999px;background:color-mix(in srgb,var(--soft) 55%,transparent);color:var(--ink);font-size:14px;font-weight:500;letter-spacing:-.005em;transition:border-color .3s,background .3s}
 .open:hover{border-color:color-mix(in srgb,var(--ink) 22%,var(--rule));background:var(--soft);color:var(--ink)}
 .open .od{width:6px;height:6px;background:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 16%,transparent)}
+/* ---------- follow-up 17.12.2026 (4) ---------- */
+/* status badge: icon, no hover */
+.open .oi{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.open:hover{border-color:var(--rule);background:color-mix(in srgb,var(--soft) 55%,transparent);color:var(--ink)}
+/* project tiles: one wide tile per row */
+.pgr.pgl{display:flex;flex-direction:column;gap:clamp(16px,2vw,24px)}
+.pt{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:clamp(300px,25vw,360px);border:1px solid var(--rule);border-radius:28px;overflow:hidden;background:var(--bg);transition:border-color .6s}
+.pt:hover{border-color:color-mix(in srgb,var(--ink) 40%,var(--rule))}
+.pt:nth-child(even){grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.pt:nth-child(even) .pvz{order:-1;border-left:0;border-right:1px solid var(--rule)}
+.pbd{display:flex;flex-direction:column;gap:14px;padding:clamp(24px,2.8vw,42px);min-width:0}
+.ptop{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:14px}
+.pic{display:grid;place-items:center;width:44px;height:44px;flex:none;border:1px solid var(--rule);border-radius:13px;color:var(--ink)}
+.pic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pic svg .fc{fill:currentColor;stroke:none}
+.pno{margin-left:auto;font:500 13px/1 "Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--mute);letter-spacing:.02em}
+.pt h3{font-size:clamp(26px,2.5vw,38px);letter-spacing:-.045em;line-height:1.04;margin-top:4px}
+.pt .pds{color:var(--mute);font-size:clamp(15.5px,1.2vw,17.5px);line-height:1.5;max-width:46ch}
+.pt .tg{display:flex;flex-wrap:wrap;gap:6px;padding:0}
+.pt .tg span{font-size:13px;border:1px solid var(--rule);border-radius:999px;padding:3px 11px;white-space:nowrap}
+.pt .lk{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:6px}
+.pt .cs{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;font-size:15px;white-space:nowrap}
+.pt .cs span{transition:transform .4s}
+.pt .cs:hover span{transform:translateX(4px)}
+.pt .gh{display:grid;place-items:center;width:40px;height:40px;flex:none;border:1px solid var(--rule);border-radius:50%;color:var(--ink);transition:border-color .3s}
+.pt .gh:hover{border-color:var(--ink)}
+.pt .gh svg{width:18px;height:18px}
+.pvz{position:relative;min-height:240px;border-left:1px solid var(--rule);background-color:var(--soft);color:var(--ink);overflow:hidden;--pl:color-mix(in srgb,var(--ink) 9%,transparent)}
+.pvz svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pvz .l{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.pvz .l.b{fill:var(--bg)}
+.pvz .lm{opacity:.38}
+.pvz .dsh{stroke-dasharray:5 6}
+.pvz .f{fill:currentColor}
+.pvz .t{fill:currentColor;opacity:.09}
+.pvz .t2{fill:currentColor;opacity:.32}
+.pvz .mv,.pvz .mv2{transform-box:view-box;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.pt:hover .pvz .mv{transform:translateY(-6px)}
+.pt:hover .pvz .mv2{transform:translateY(-10px) rotate(-3deg)}
+.pvz[data-k=cal]{background-image:radial-gradient(var(--pl) 1.2px,transparent 1.4px);background-size:22px 22px}
+.pvz[data-k=hotel]{background-image:repeating-linear-gradient(0deg,transparent 0 31px,var(--pl) 31px 32px)}
+.pvz[data-k=bpm]{background-image:linear-gradient(var(--pl) 1px,transparent 1px),linear-gradient(90deg,var(--pl) 1px,transparent 1px);background-size:26px 26px}
+.pvz[data-k=dice]{background-image:radial-gradient(circle at 70% 30%,color-mix(in srgb,var(--ink) 6%,transparent),transparent 60%)}
+.pvz[data-k=net]{background-image:repeating-radial-gradient(circle at 50% 50%,transparent 0 41px,var(--pl) 41px 42px)}
+.pvz[data-k=sap]{background-image:repeating-linear-gradient(90deg,transparent 0 63px,var(--pl) 63px 64px),repeating-linear-gradient(0deg,transparent 0 23px,var(--pl) 23px 24px)}
+.pvz[data-k=vid]{background-image:repeating-linear-gradient(135deg,transparent 0 14px,var(--pl) 14px 15px)}
+@media(max-width:820px){
+ .pt,.pt:nth-child(even){grid-template-columns:minmax(0,1fr);min-height:0;border-radius:22px}
+ .pvz,.pt:nth-child(even) .pvz{order:-1;min-height:0;height:clamp(170px,46vw,240px);border:0;border-bottom:1px solid var(--rule)}
+ .pbd{padding:20px 20px 22px;gap:12px}
+ .pt h3{font-size:clamp(23px,6.4vw,28px)}
+ .pic{width:38px;height:38px;border-radius:11px}
+ .pic svg{width:19px;height:19px}
+}
+/* section descriptions under headings */
+.sdx{max-width:66ch;color:var(--mute);font-size:clamp(16px,1.25vw,18px);line-height:1.55}
+/* project header text */
+.csh .lead{white-space:normal!important;max-width:62ch;font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:var(--ink)}
+/* architecture and component tiles: centered text */
+.flow .fb{text-align:center;align-items:center}
+.cd .cn{text-align:center}
+/* component details */
+.cxp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 40px;margin-top:clamp(36px,4vw,56px);padding-top:clamp(28px,3vw,40px);border-top:1px solid var(--rule)}
+.cxp small{display:block;color:var(--mute);font-size:13px}
+.cxp b{display:block;font-weight:600;font-size:17px;letter-spacing:-.02em;margin:2px 0 8px;overflow-wrap:anywhere}
+.cxp p{color:var(--mute);font-size:15px;line-height:1.55}
+@media(max-width:1000px){.cxp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cxp{grid-template-columns:minmax(0,1fr);gap:22px}}
+/* data model: cardinality at both ends */
+.pad .el.ce{font-size:12.5px;font-weight:600;fill:var(--ink)}
+@media(max-width:720px){.pad{gap:60px 48px}.pad .el.ce{font-size:11.5px}}
+/* game: three phases, number above line above name */
+.dsteps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dst{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 6px 10px}
+.dst::before,.dst::after{display:none}
+.dst b{margin:0;font-size:clamp(26px,2.8vw,38px);letter-spacing:-.04em;line-height:1}
+.dst .dln{position:relative;display:block;width:100%;height:2px;margin:12px 0 12px;background:var(--rule);overflow:hidden}
+.dst .dln::after{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ink)}
+.dst.done .dln::after{width:100%}
+.dst.on .dln::after{animation:fill2 var(--t,3400ms) linear forwards}
+.dst.on.paused .dln::after{animation-play-state:paused}
+.dst .dnm{display:block}
+@media(max-width:640px){.dsteps{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px}.dst .rl{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.dst.on .dln::after{animation:none;width:100%}}
+/* subnet caption centered */
+.rbcap{text-align:center;justify-content:center;align-items:center}
+/* table of contents on project pages */
+.toc{position:fixed;z-index:40;left:clamp(10px,1.2vw,22px);top:50%;transform:translateY(-50%)}
+.toc .tocb{display:none}
+.toc ol{list-style:none;margin:0;padding:10px 14px 10px 8px;display:flex;flex-direction:column;gap:1px;border-radius:14px;transition:background .3s,box-shadow .3s}
+.toc ol button{display:flex;align-items:center;gap:9px;width:100%;border:0;background:none;padding:6px 0;cursor:pointer;color:var(--mute);font:500 12.5px/1.2 Geist,system-ui,sans-serif;text-align:left;transition:color .3s}
+.toc ol i{display:block;flex:none;width:12px;height:1.5px;border-radius:1px;background:currentColor;opacity:.55;transition:width .4s,opacity .3s}
+.toc ol button.on{color:var(--ink)}
+.toc ol button.on i{width:22px;opacity:1;background:var(--ac)}
+.toc ol button:hover{color:var(--ink)}
+.toc ol span{white-space:nowrap;opacity:0;transform:translateX(-4px);transition:opacity .3s,transform .3s}
+.toc:hover ol,.toc:focus-within ol{background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 0 1px var(--rule),0 18px 40px -24px rgba(0,0,0,.35)}
+.toc:hover ol span,.toc:focus-within ol span{opacity:1;transform:none}
+@media(min-width:1500px){.toc ol span{opacity:1;transform:none}.toc:hover ol,.toc:focus-within ol{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(max-width:1099px){
+ .toc{left:auto;right:14px;top:auto;bottom:calc(14px + env(safe-area-inset-bottom));transform:none}
+ .toc .tocb{display:grid;place-items:center;width:46px;height:46px;margin-left:auto;border:1px solid var(--rule);border-radius:50%;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);cursor:pointer;box-shadow:0 10px 30px -14px rgba(0,0,0,.4)}
+ .toc .tocb svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+ .toc ol{position:absolute;right:0;bottom:56px;min-width:190px;padding:10px 16px;visibility:hidden;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s,visibility 0s .3s;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 0 1px var(--rule),0 18px 40px -20px rgba(0,0,0,.4)}
+ .toc.open ol{visibility:visible;opacity:1;transform:none;transition:opacity .3s,transform .3s}
+ .toc ol span{opacity:1;transform:none}
+ .toc ol button{font-size:14px;padding:8px 0}
+}
+.cpage section,.cpage .tsk{scroll-margin-top:84px}
+.pt .tg span:nth-child(n){display:inline-block}
+.ls{grid-template-columns:minmax(0,1fr)}
 </style>
 </head>
 <body>
@@ -885,7 +996,7 @@ footer a:hover{color:var(--ink)}
 
 <main id="home">
 <header class="hero" id="start">
-  <div class="hm"><a class="open" href="#kontakt"><i class="od" aria-hidden="true"></i><span>Offen für den Berufseinstieg</span></a><span class="clk" id="clk">Hamburg</span></div>
+  <div class="hm"><a class="open" href="#kontakt"><svg class="oi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M8.5 7.5V5.8A1.8 1.8 0 0 1 10.3 4h3.4a1.8 1.8 0 0 1 1.8 1.8v1.7M3 12.5h18"/></svg><span>Offen für den Berufseinstieg</span></a><span class="clk" id="clk">Hamburg</span></div>
   <div class="hmid">
     <div class="lede">
     <h1 class="vh">Dalshad Ahmad</h1>
@@ -992,7 +1103,7 @@ footer a:hover{color:var(--ink)}
     </svg></div></div>
     <i class="wv w3"></i><i class="wv w2"></i><i class="wv w1"></i>
   </div>
-  <p class="lead">Ein Würfelspiel für zwei bis vier Spieler, gebaut in Java und JavaFX.</p>
+  <p class="lead">Piraten Kapern ist ein Würfelspiel für zwei bis vier Spieler. In jedem Zug wird eine Karte gezogen und mit acht Würfeln gewürfelt. Wer rechtzeitig aufhört, sichert seine Punkte. Die digitale Umsetzung führt vom Hauptmenü über die Spielerlobby bis zur Spielfläche. Spielstände lassen sich speichern und wieder laden.</p>
   <div class="facts fx">
     <div><b data-n="4931">4.931</b><span>Zeilen Quellcode</span></div>
     <div><b data-n="25">25</b><span>Klassen</span></div>
@@ -1016,10 +1127,10 @@ footer a:hover{color:var(--ink)}
 </div></section>
 
 <section id="pk-spiel"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Das Spiel</h2><p class="hint">Die Regeln an einem Beispielzug</p></div>
+  <div class="sh stk fx"><h2 class="s2">Das Spiel</h2><p class="sdx">Wer an der Reihe ist, zieht eine Karte und wirft alle acht Würfel. Gute Würfel werden behalten. Der Rest wird neu geworfen. Totenköpfe bleiben liegen. Beim dritten Totenkopf endet der Zug ohne Punkte. Wer vorher aufhört, sichert seine Punkte. Das Beispiel zeigt einen Zug in drei Phasen.</p></div>
   <div class="meta2 fx"><span>2 bis 4 Spieler</span><span>8 Würfel</span><span>35 Karten</span><span>Ziel: 6.000 Punkte</span></div>
   <div class="demo fx" id="demo">
-    <div class="dsteps" id="dsteps"><button class="dst" type="button" data-i="0"><b>1</b>Wurf<span class="rl">Ziehen einer Karte.<br>Wurf aller 8 Würfel.</span></button><button class="dst" type="button" data-i="1"><b>2</b>Auswahl<span class="rl">Behalten guter Würfel.<br>Neuwurf des Rests.</span></button><button class="dst" type="button" data-i="2"><b>3</b>Risiko<span class="rl">Zugende bei 3 Totenköpfen.<br>Keine Punkte für den Zug.</span></button><button class="dst" type="button" data-i="3"><b>4</b>Wertung<span class="rl">Sicherung der Punkte.<br>Wechsel zum nächsten Spieler.</span></button></div>
+    <div class="dsteps" id="dsteps"><button class="dst" type="button" data-i="0"><b>1</b><i class="dln" aria-hidden="true"></i><span class="dnm">Wurf</span><span class="rl">Ziehen einer Karte.<br>Wurf aller 8 Würfel.</span></button><button class="dst" type="button" data-i="1"><b>2</b><i class="dln" aria-hidden="true"></i><span class="dnm">Auswahl</span><span class="rl">Behalten guter Würfel.<br>Neuwurf des Rests.<br>Drei Totenköpfe beenden den Zug.</span></button><button class="dst" type="button" data-i="2"><b>3</b><i class="dln" aria-hidden="true"></i><span class="dnm">Wertung</span><span class="rl">Sicherung der Punkte.<br>Wechsel zum nächsten Spieler.</span></button></div>
     <div class="dstage" id="dstage">
       <div class="dz dcard"><span class="lbl">Karte</span><img id="dcardimg" src="img/cardgoldcoin.webp" alt="Karte Goldmünze"></div>
       <div class="dz dtable" id="dtable"><span class="lbl">Tisch</span><span class="skc" id="skc">Totenköpfe 1 / 3</span></div>
@@ -1034,7 +1145,7 @@ footer a:hover{color:var(--ink)}
 </div></section>
 
 <section id="pk-arch"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Aufbau</h2><p class="hint">Zwei Schichten, eine Schnittstelle</p></div>
+  <div class="sh stk fx"><h2 class="s2">Architektur</h2><p class="sdx">Das Spiel besteht aus zwei getrennten Teilen. Die Oberfläche zeigt das Spiel an und nimmt Klicks entgegen. Die Spiellogik kennt alle Regeln und berechnet die Punkte. Beide Teile sprechen nur über eine Schnittstelle miteinander, den GUIConnector. Deshalb lässt sich die gesamte Spiellogik ohne Fenster testen.</p></div>
   <div class="flow fx">
     <div class="fb"><small>Paket gui</small><b>Oberfläche</b><p>JavaFX zeigt das Spiel an und nimmt Klicks entgegen.</p></div>
     <div class="cx"><div class="lane"><i></i><span>Klick</span></div><div class="lane rv"><i></i><span>Anzeige</span></div></div>
@@ -1042,11 +1153,11 @@ footer a:hover{color:var(--ink)}
     <div class="cx"><div class="lane"><i></i><span>Aktion</span></div><div class="lane rv"><i></i><span>Update</span></div></div>
     <div class="fb"><small>Paket logic</small><b>Spiellogik</b><p>Regeln, Würfel, Karten und Punkte in reinem Java.</p></div>
   </div>
-  <p class="note fx"><b>Warum so?</b><br>Spiellogik und Oberfläche sind voneinander getrennt. Sie kommunizieren nur über den GUIConnector. Dadurch lässt sich die gesamte Spiellogik ohne Fenster testen.</p>
+  
 </div></section>
 
 <section id="pk-klassen"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Klassen</h2><p class="hint">Die wichtigsten fünf Bausteine</p></div>
+  <div class="sh stk fx"><h2 class="s2">Komponenten</h2><p class="sdx">Fünf Bausteine bilden das Spiel. Im Zentrum steht die PiratesLogic. Sie steuert jeden Zug. Die Oberfläche erreicht sie nur über das Interface GUIConnector. Würfel, Karten und Spieler sind eigene Spielobjekte.</p></div>
   <div class="cd fx" id="cd"><svg id="cdl" aria-hidden="true"></svg>
     <div class="cn" data-id="uic"><small>Controller</small><b>UserInterface&shy;Controller</b><p>Entgegennahme der Klicks und Weitergabe an die Logik.</p></div>
     <div class="cn core" data-id="pl"><small>Logik</small><b>PiratesLogic</b><p>Steuerung des Spielzugs von Wurf über Regelprüfung bis zur Wertung.</p></div>
@@ -1055,6 +1166,8 @@ footer a:hover{color:var(--ink)}
     <div class="cn" data-id="mod"><small>Spielobjekte</small><div class="mods"><span>Deck</span><span>Dice</span><span>Player</span></div></div>
   </div>
   <div class="legend fx"><span><i></i>Nutzung oder Erzeugung</span><span><i class="d"></i>Implementierung</span></div>
+
+  <div class="cxp fx"><div><small>Logik</small><b>PiratesLogic</b><p>Herz des Spiels. Steuert jeden Zug vom Wurf über die Regelprüfung bis zur Wertung. Verwaltet Punktestände und den Wechsel der Spieler.</p></div><div><small>Controller</small><b>UserInterfaceController</b><p>Nimmt alle Klicks auf der Spielfläche entgegen. Gibt sie als Aktion an die Spiellogik weiter.</p></div><div><small>«interface»</small><b>GUIConnector</b><p>Einzige Verbindung zwischen Logik und Oberfläche. Die Logik meldet darüber jede Änderung. Sie kennt die konkrete Oberfläche dabei nicht.</p></div><div><small>Oberfläche</small><b>JavaFXGUI</b><p>Setzt das Interface um. Zeigt Würfel, Karte und Punktestände auf der Spielfläche an.</p></div><div><small>Spielobjekte</small><b>Deck · Dice · Player</b><p>Deck mischt und verteilt die 35 Karten. Dice steht für einen Würfel und seinen Zustand. Player hält Name und Punkte eines Spielers.</p></div></div>
 </div></section>
 
 <section><div class="wrap csend"><a class="back" href="#projekte">← Zurück zu allen Projekten</a><a class="ghb" href="https://github.com/Dello002/projects_uni/tree/88eb9914aeac0e8d51d85326bd5b7096ec210815/piraten-kapern" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Code auf GitHub <span aria-hidden="true">↗</span></a><a class="back" href="#kontakt">Kontakt aufnehmen →</a></div></section>
@@ -1065,7 +1178,7 @@ footer a:hover{color:var(--ink)}
   <p class="hint" style="margin-top:20px">Zweierteam · FH Wedel · SoSe 25</p>
   <h1 class="cst" aria-label="Smart Cities"><span aria-hidden="true"><span class="scl" style="--i:0">S</span><span class="scl" style="--i:1">m</span><span class="scl" style="--i:2">a</span><span class="scl" style="--i:3">r</span><span class="scl" style="--i:4">t</span> <span class="scl" style="--i:6">C</span><span class="scl" style="--i:7">i</span><span class="scl" style="--i:8">t</span><span class="scl" style="--i:9">i</span><span class="scl" style="--i:10">e</span><span class="scl" style="--i:11">s</span></span></h1>
   <div class="city" aria-hidden="true"><svg id="city" viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice"></svg></div>
-  <p class="lead">Eine Kalenderansicht für städtische Veranstaltungen mit Vue.js und TypeScript.</p>
+  <p class="lead">Das Smart Cities Dashboard bündelt städtische Veranstaltungen in einem Kalender. Die Monatsansicht zeigt alle Termine auf einen Blick. Eine Seitenleiste bietet Suche und Filter nach Datum, Kategorie und Ort. Im Zweierteam entstand die Kalenderansicht vom gemeinsamen Entwurf bis zur Festlegung der Datenstrukturen für das Backend.</p>
   <div class="facts fx">
     <div><b data-n="1">1</b><span>View</span></div>
     <div><b data-n="8">8</b><span>Komponenten</span></div>
@@ -1100,7 +1213,7 @@ footer a:hover{color:var(--ink)}
 </div></section>
 
 <section id="sc-arch"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Aufbau</h2><p class="hint">Drei Ebenen mit klaren Aufgaben</p></div>
+  <div class="sh stk fx"><h2 class="s2">Architektur</h2><p class="sdx">Die Anwendung ist in drei Ebenen aufgeteilt. Die Komponenten zeigen Kalender und Seitenleiste an und nehmen Eingaben entgegen. Logik und Daten liegen zentral in den Composables. Dazwischen koordiniert eine View beide Seiten. Weil alle Komponenten denselben Zustand nutzen, bleiben Kalender und Terminliste immer synchron.</p></div>
   <div class="flow fx">
     <div class="fb"><small>Komponenten</small><b>Darstellung</b><p>Anzeige von Kalender und Sidebar.<br>Weitergabe aller Eingaben.</p></div>
     <div class="cx"><div class="lane"><i></i><span>Events</span></div><div class="lane rv"><i></i><span>Props</span></div></div>
@@ -1108,11 +1221,11 @@ footer a:hover{color:var(--ink)}
     <div class="cx"><div class="lane"><i></i><span>Aktion</span></div><div class="lane rv"><i></i><span>Zustand</span></div></div>
     <div class="fb"><small>Composables</small><b>Zustand und Logik</b><p>Verwaltung von Terminen und Kategorien an zentraler Stelle.</p></div>
   </div>
-  <p class="note fx"><b>Warum so?</b><br>Komponenten übernehmen nur Anzeige und Eingabe. Logik und Daten liegen zentral im Store. Dadurch bleiben Kalender und Terminliste immer synchron.</p>
+  
 </div></section>
 
 <section id="sc-komp"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Komponenten</h2><p class="hint">Die wichtigsten Bausteine im Zusammenspiel</p></div>
+  <div class="sh stk fx"><h2 class="s2">Komponenten</h2><p class="sdx">Sechs Bausteine arbeiten zusammen. In der Mitte steht die CalendarEditView. Sie gibt Daten an die Komponenten weiter und empfängt deren Eingaben. Zwei Composables halten den gemeinsamen Zustand. So greifen alle Teile auf dieselben Termine zu.</p></div>
   <div class="scd fx" id="scd"><svg id="scdl" aria-hidden="true"></svg>
     <div class="cn cmp" data-k="ms"><small>Composable</small><b>useModalStore</b><p>Steuerung aller Modals</p></div>
     <div class="cn core" data-k="cev"><small>View</small><b>CalendarEditView</b><p>Zentrale Koordination</p></div>
@@ -1122,6 +1235,8 @@ footer a:hover{color:var(--ink)}
     <div class="cn" data-k="es"><small>Komponente</small><b>EventSidebar</b><p>Suche · Filter · Plus-Menü</p></div>
   </div>
   <div class="legend fx"><span><i class="ld"></i>Props: Daten nach unten</span><span><i class="ld a"></i>Events: Eingaben nach oben</span><span><i class="d"></i>Nutzung eines Composables</span></div>
+
+  <div class="cxp fx"><div><small>View</small><b>CalendarEditView</b><p>Zentrale Seite der Anwendung. Verbindet Kalender, Seitenleiste und Dialoge. Gibt Daten nach unten weiter und reagiert auf Eingaben.</p></div><div><small>Komponente</small><b>CalendarView</b><p>Zeigt das Monatsraster. Jeder Termin erscheint als farbiger Balken in seiner Kategorie.</p></div><div><small>Komponente</small><b>EventSidebar</b><p>Listet alle Termine mit Echtzeitsuche. Filtert nach Datum, Kategorie und Ort. Enthält das Plus-Menü für neue Termine.</p></div><div><small>Komponenten</small><b>Modals</b><p>Formulare und Dialoge zum Anlegen, Ändern und Löschen. Prüfen jede Eingabe direkt. Unterstützen wiederkehrende Termine und die Verwaltung der Kategorien.</p></div><div><small>Composable</small><b>useCalendarStore</b><p>Hält alle Termine und Kategorien an einer Stelle. Stellt Funktionen zum Anlegen, Ändern, Löschen und Filtern bereit.</p></div><div><small>Composable</small><b>useModalStore</b><p>Steuert zentral, welcher Dialog geöffnet ist. Öffnet und schließt alle Modals.</p></div></div>
 </div></section>
 
 <section><div class="wrap csend"><a class="back" href="#projekte">← Zurück zu allen Projekten</a><a class="ghb" href="https://github.com/TheSynus/SWP-SS25-SmartCities" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Code auf GitHub <span aria-hidden="true">↗</span></a><a class="back" href="#kontakt">Kontakt aufnehmen →</a></div></section>
@@ -1132,7 +1247,7 @@ footer a:hover{color:var(--ink)}
   <p class="hint" style="margin-top:20px">Einzelarbeit · FH Wedel · SoSe 25</p>
   <h1 class="cst htt" aria-label="Hotelbuchungssystem"><span aria-hidden="true"><span class="scl" style="--i:0">H</span><span class="scl" style="--i:1">o</span><span class="scl" style="--i:2">t</span><span class="scl" style="--i:3">e</span><span class="scl" style="--i:4">l</span><span class="scl" style="--i:5">b</span><span class="scl" style="--i:6">u</span><span class="scl" style="--i:7">c</span><span class="scl" style="--i:8">h</span><span class="scl" style="--i:9">u</span><span class="scl" style="--i:10">n</span><span class="scl" style="--i:11">g</span><span class="scl" style="--i:12">s</span><span class="scl" style="--i:13">s</span><span class="scl" style="--i:14">y</span><span class="scl" style="--i:15">s</span><span class="scl" style="--i:16">t</span><span class="scl" style="--i:17">e</span><span class="scl" style="--i:18">m</span></span></h1>
   <div class="keys" id="keys" aria-hidden="true"></div>
-  <p class="lead">Eine Webanwendung für Hotelbuchungen auf Basis eines BPMN-Prozesses.</p>
+  <p class="lead">Die Anwendung bildet den Buchungsablauf eines Hotels vollständig ab. Mitarbeitende legen Buchungen an und ordnen Kunden und Zimmer zu. Bei der Ankunft werden die Gäste eingecheckt. Zusatzleistungen landen direkt auf der Buchung. Grundlage war ein Prozessmodell, das Schritt für Schritt in Masken übersetzt wurde.</p>
   <div class="facts fx">
     <div><b data-n="5621">5.621</b><span>Zeilen Quellcode</span></div>
     <div><b data-n="7">7</b><span>Entitäten</span></div>
@@ -1165,7 +1280,7 @@ footer a:hover{color:var(--ink)}
 </div></section>
 
 <section id="ht-proz"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Der Prozess</h2><p class="hint">Vom BPMN-Modell zur Anwendung</p></div>
+  <div class="sh stk fx"><h2 class="s2">Der Prozess</h2><p class="sdx">Der Buchungsprozess beginnt mit einer neuen Buchung. Danach wird ein bestehender oder neuer Kunde zugeordnet. Im nächsten Schritt folgt die Wahl eines freien Zimmers für den gewünschten Zeitraum. Bei der Ankunft werden die Gäste eingecheckt. Während des Aufenthalts lassen sich Zusatzleistungen hinzufügen. Zum Schluss wird die Buchung ausgecheckt. Für jeden Schritt gibt es eine eigene Maske.</p></div>
   <div class="bpm fx" id="bpm">
     <div class="bpl" id="bpl">
       <i class="ev" data-i="0"></i>
@@ -1183,7 +1298,7 @@ footer a:hover{color:var(--ink)}
 </div></section>
 
 <section id="ht-arch"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Aufbau</h2><p class="hint">Drei Schichten mit klarer Trennung</p></div>
+  <div class="sh stk fx"><h2 class="s2">Architektur</h2><p class="sdx">Die Anwendung folgt einer klaren Schichtentrennung. Die Masken der Oberfläche greifen nie direkt auf die Datenbank zu. Sie fragen Daten über Repositories ab. Die Repositories erzeugen die SQL-Abfragen automatisch. So bleiben Oberfläche und Datenbank unabhängig voneinander.</p></div>
   <div class="flow fx">
     <div class="fb"><small>Paket views</small><b>Oberfläche</b><p>Vaadin-Masken komplett in Java.</p></div>
     <div class="cx"><div class="lane"><i></i><span>Abfrage</span></div><div class="lane rv"><i></i><span>Entitäten</span></div></div>
@@ -1191,11 +1306,11 @@ footer a:hover{color:var(--ink)}
     <div class="cx"><div class="lane"><i></i><span>SQL</span></div><div class="lane rv"><i></i><span>Datensätze</span></div></div>
     <div class="fb"><small>Datenbank</small><b>MariaDB</b><p>Speicherung aller Entitäten über EclipseLink.</p></div>
   </div>
-  <p class="note fx"><b>Warum so?</b><br>Die Masken greifen nur über Repositories auf Daten zu. SQL schreibt Spring Data JPA selbst. Dadurch bleiben Oberfläche und Datenbank voneinander unabhängig.</p>
+  
 </div></section>
 
 <section id="ht-klassen"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Klassen</h2><p class="hint">Zusammenspiel der fünf Masken</p></div>
+  <div class="sh stk fx"><h2 class="s2">Komponenten</h2><p class="sdx">Die Oberfläche besteht aus fünf Masken. Die MainView hält sie zusammen und zeigt sie als Tabs. Wählt man in einer Maske eine Buchung oder einen Kunden, gibt die MainView diese Daten an die anderen Masken weiter.</p></div>
   <div class="scd htd fx" id="htd"><svg id="htdl" aria-hidden="true"></svg>
     <div class="cn" data-k="cmv"><small>Kundenmaske</small><b>ClientManagement&shy;View</b><p>Kunden und ihre Buchungen</p></div>
     <div class="cn core" data-k="mv"><small>Koordinator</small><b>MainView</b><p>Tabs und Navigation</p></div>
@@ -1205,6 +1320,8 @@ footer a:hover{color:var(--ink)}
     <div class="cn" data-k="asv"><small>Zusatzleistungen</small><b>AdditionalService&shy;View</b><p>Leistungen pro Buchung</p></div>
   </div>
   <div class="legend fx"><span><i class="ld"></i>Übergabe von Daten</span><span><i class="ld a"></i>Ereignis an die MainView</span></div>
+
+  <div class="cxp fx"><div><small>Koordinator</small><b>MainView</b><p>Rahmen der Anwendung. Zeigt alle Masken als Tabs. Reicht Daten zwischen den Masken weiter und schaltet den Supervisor-Modus.</p></div><div><small>Buchungsmaske</small><b>BookingManagementView</b><p>Suche und Anlage von Buchungen. Wechsel des Status von reserviert über eingecheckt bis ausgecheckt oder storniert.</p></div><div><small>Kundenmaske</small><b>ClientManagementView</b><p>Suche nach Kunden über Name oder Kundennummer. Pflege der Stammdaten und des Rabatts. Übersicht aller Buchungen eines Kunden.</p></div><div><small>Zimmermaske</small><b>RoomView</b><p>Wahl von Kategorie, Bettenzahl und Zeitraum. Suche nach freien Zimmern. Festlegung des Preises, verhandelbar bis zum Mindestpreis.</p></div><div><small>Gästemaske</small><b>GuestView</b><p>Erfassung aller Gäste einer Buchung. Ein- und Auschecken einzelner Gäste.</p></div><div><small>Zusatzleistungen</small><b>AdditionalServiceView</b><p>Erfassung von Leistungen mit Menge und Datum. Berechnung der Preise inklusive Umsatzsteuer.</p></div></div>
 </div></section>
 
 <section><div class="wrap csend"><a class="back" href="#projekte">← Zurück zu allen Projekten</a><a class="ghb" href="https://github.com/Dello002/projects_uni/tree/88eb9914aeac0e8d51d85326bd5b7096ec210815/Hotelbuchungssoftware/src/main" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Code auf GitHub <span aria-hidden="true">↗</span></a><a class="back" href="#kontakt">Kontakt aufnehmen →</a></div></section>
@@ -1215,7 +1332,7 @@ footer a:hover{color:var(--ink)}
   <p class="hint" style="margin-top:20px">Einzelarbeit · FH Wedel · SoSe 25</p>
   <h1 class="cst pazt" aria-label="Prozessautomatisierung"><span aria-hidden="true"><span class="scl" style="--i:0">P</span><span class="scl" style="--i:1">r</span><span class="scl" style="--i:2">o</span><span class="scl" style="--i:3">z</span><span class="scl" style="--i:4">e</span><span class="scl" style="--i:5">s</span><span class="scl" style="--i:6">s</span><span class="scl phy" style="--i:7">-</span><span class="pw2"><span class="scl" style="--i:8">a</span><span class="scl" style="--i:9">u</span><span class="scl" style="--i:10">t</span><span class="scl" style="--i:11">o</span><span class="scl" style="--i:12">m</span><span class="scl" style="--i:13">a</span><span class="scl" style="--i:14">t</span><span class="scl" style="--i:15">i</span><span class="scl" style="--i:16">s</span><span class="scl" style="--i:17">i</span><span class="scl" style="--i:18">e</span><span class="scl" style="--i:19">r</span><span class="scl" style="--i:20">u</span><span class="scl" style="--i:21">n</span><span class="scl" style="--i:22">g</span></span></span></h1>
   <div class="belt" id="belt" aria-hidden="true"><div class="bsf"></div><div class="brs" id="brs"></div><div class="bgate" id="bgate"></div></div>
-  <p class="lead">Ausführbare BPMN-Prozesse für Disposition und Versand mit Camunda 8.</p>
+  <p class="lead">Das Projekt automatisiert die Abwicklung von Kundenaufträgen. Jeder Auftrag prüft zuerst den Lagerbestand. Ist genug Ware da, entsteht ein Versandauftrag. Fehlt Ware, wartet der Auftrag auf eine neue Lieferung oder wird storniert. Ein zweiter Prozess füllt das Lager regelmäßig auf.</p>
   <div class="facts fx">
     <div><b data-n="2">2</b><span>BPMN-Modelle</span></div>
     <div><b data-n="17">17</b><span>Service-Tasks</span></div>
@@ -1230,7 +1347,7 @@ footer a:hover{color:var(--ink)}
 </header>
 
 <section id="pa-proz"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Die Prozesse</h2><p class="hint">Beide BPMN-Modelle vereinfacht dargestellt</p></div>
+  <div class="sh stk fx"><h2 class="s2">Die Prozesse</h2><p class="sdx">Zwei Prozesse arbeiten zusammen. Der obere erhöht alle zehn Sekunden den Lagerbestand und meldet eine neue Lieferung. Der untere wickelt einen Auftrag ab. Zuerst wird der vorhandene Bestand den offenen Positionen zugeordnet. Ist Ware verfügbar, entsteht ein Versandauftrag. Danach wird die Trackingnummer erfasst und der Versand angekündigt. Sind alle Positionen geliefert, ist der Auftrag abgeschlossen. Sonst wartet der Prozess auf eine neue Lieferung oder eine Stornierung. Die Tabs zeigen vier typische Abläufe.</p></div>
   <div class="pdx fx">
     <div class="pbar">
       <div class="tabs" id="patabs"><button class="tab on" type="button" data-i="0">Sofort lieferbar</button><button class="tab" type="button" data-i="1">Teillieferung</button><button class="tab" type="button" data-i="2">Komplettlieferung</button><button class="tab" type="button" data-i="3">Stornierung</button></div>
@@ -1243,7 +1360,7 @@ footer a:hover{color:var(--ink)}
 </div></section>
 
 <section id="pa-arch"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Aufbau</h2><p class="hint">Camunda steuert. Die Services entscheiden mit Daten.</p></div>
+  <div class="sh stk fx"><h2 class="s2">Architektur</h2><p class="sdx">Die Prozess-Engine steuert den Ablauf. Sie entscheidet aber nicht selbst. Jeder Schritt ruft einen REST-Service auf. Der Service liest und schreibt die Daten in der Datenbank. Seine Antwort bestimmt, welchen Weg der Prozess an der nächsten Verzweigung nimmt.</p></div>
   <div class="flow fx">
     <div class="fb"><small>Camunda 8</small><b>Prozess-Engine</b><p>Ausführung beider BPMN-Modelle.</p></div>
     <div class="cx"><div class="lane"><i></i><span>HTTP-Aufruf</span></div><div class="lane rv"><i></i><span>JSON</span></div></div>
@@ -1251,11 +1368,11 @@ footer a:hover{color:var(--ink)}
     <div class="cx"><div class="lane"><i></i><span>SQL</span></div><div class="lane rv"><i></i><span>Datensätze</span></div></div>
     <div class="fb"><small>Datenbank</small><b>MariaDB</b><p>Speicherung über EclipseLink. Verwaltung mit HeidiSQL.</p></div>
   </div>
-  <p class="note fx"><b>Warum so?</b><br>Die Geschäftslogik liegt in den Services. Camunda ruft sie über HTTP-Connectoren auf. Die Antworten steuern die Gateways über FEEL-Ausdrücke.</p>
+  
 </div></section>
 
 <section id="pa-daten"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Datenmodell</h2><p class="hint">Sechs Entitäten rund um Auftrag und Versand</p></div>
+  <div class="sh stk fx"><h2 class="s2">Datenmodell</h2><p class="sdx">Im Mittelpunkt steht der Auftrag. Ein Kunde kann mehrere Aufträge und Versandaufträge haben. Jeder Auftrag besteht aus Auftragspositionen mit Soll- und Istmenge. Jede Position verweist auf genau einen Artikel. Geliefert wird über Versandaufträge mit eigenen Versandpositionen. Jede Versandposition gehört zu genau einer Auftragsposition. So lässt sich eine Position auch auf mehrere Lieferungen verteilen.</p></div>
   <div class="scd pad fx" id="pad"><svg id="padl" aria-hidden="true"></svg>
     <div class="cn" data-k="cl"><small>Kunde</small><b>Client</b><p>Name und Anschrift</p></div>
     <div class="cn core" data-k="od"><small>Auftrag</small><b>Order</b><p>Lieferart und Status</p></div>
@@ -1274,7 +1391,7 @@ footer a:hover{color:var(--ink)}
   <p class="hint" style="margin-top:20px">Praktikum · Einzelarbeit · FH Wedel · SoSe 24</p>
   <h1 class="cst rnt" aria-label="Rechnernetz-Labor"><span aria-hidden="true"><span class="scl" style="--i:0">R</span><span class="scl" style="--i:1">e</span><span class="scl" style="--i:2">c</span><span class="scl" style="--i:3">h</span><span class="scl" style="--i:4">n</span><span class="scl" style="--i:5">e</span><span class="scl" style="--i:6">r</span><span class="scl" style="--i:7">n</span><span class="scl" style="--i:8">e</span><span class="scl" style="--i:9">t</span><span class="scl" style="--i:10">z</span><span class="scl" style="--i:11">-</span><span class="scl" style="--i:12">L</span><span class="scl" style="--i:13">a</span><span class="scl" style="--i:14">b</span><span class="scl" style="--i:15">o</span><span class="scl" style="--i:16">r</span></span></h1>
   <div class="rbit" id="rbit" aria-hidden="true"><div class="row" id="rbrow"><i class="pm" id="rbpm"><span>/26</span></i></div><p class="rbcap" id="rbcap"></p></div>
-  <p class="lead">Planung und Test von Netzwerken mit Cisco Packet Tracer.</p>
+  <p class="lead">Im Labor wurde ein Netzwerk mit vier Subnetzen geplant und aufgebaut. Büro, WLAN, Server und Router erhielten je einen eigenen Adressbereich. Danach wurden die Verbindungen zwischen den Geräten getestet. Das OSI-Modell zeigt, auf welcher Schicht jeder Test arbeitet.</p>
   <div class="tsk fx" id="rntsk">
     <h2 class="tsh">Themen und Werkzeuge</h2>
     <div class="tsv" role="group" aria-roledescription="Karussell" aria-label="Themen und Werkzeuge"></div>
@@ -1284,7 +1401,7 @@ footer a:hover{color:var(--ink)}
 </header>
 
 <section id="rn-netz"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">Beispielnetz</h2><p class="hint">IPv4-Subnetting im Cisco Packet Tracer</p></div>
+  <div class="sh stk fx"><h2 class="s2">Beispielnetz</h2><p class="sdx">Das Netz ist in vier Subnetze mit je 64 Adressen geteilt. Jedes Subnetz hat eine eigene Netzadresse, 62 nutzbare Hostadressen und eine Broadcast-Adresse. Die Tabs zeigen, wie Ping, SSH und Telnet zwischen den Geräten laufen.</p></div>
   <div class="rnx fx">
     <div class="tabs" id="rntabs"><button class="tab on" type="button" data-i="0">Ping</button><button class="tab" type="button" data-i="1">SSH</button><button class="tab" type="button" data-i="2">Telnet</button></div>
     <p class="pcap" id="rncap" aria-live="polite"></p>
@@ -1301,7 +1418,7 @@ footer a:hover{color:var(--ink)}
 </div></section>
 
 <section id="rn-osi"><div class="wrap">
-  <div class="sh stk fx"><h2 class="s2">OSI-Modell</h2><p class="hint">Sieben Schichten vom Kabel bis zur Anwendung</p></div>
+  <div class="sh stk fx"><h2 class="s2">OSI-Modell</h2><p class="sdx">Jede Verbindung durchläuft sieben Schichten. Auf dem Weg nach unten werden die Daten Schicht für Schicht verpackt. Jede Schicht ergänzt eigene Angaben, zum Beispiel Port, IP-Adresse oder MAC-Adresse.</p></div>
   <div class="osi fx" id="osi">
     <div class="olr" data-l="7"><i>7</i><div><b>Anwendung</b><small>SSH · Telnet</small></div><div class="pdu"><span>Daten</span></div></div>
     <div class="olr" data-l="6"><i>6</i><div><b>Darstellung</b><small>Verschlüsselung bei SSH</small></div><div class="pdu"><span>Daten</span></div></div>
@@ -1450,10 +1567,9 @@ const tType=async(ln,txt)=>{const cm=ln.querySelector('.cm');for(const ch of txt
 const tslot=$('tslot');let tHs=[],tCur=0,tW=-1;
 const tFit=()=>{const w=tbody.getBoundingClientRect().width;if(!w)return;const m=document.createElement('div');m.className='tbody';m.style.cssText=`position:absolute;width:${w}px;height:auto;visibility:hidden;pointer-events:none`;term.appendChild(m);
   tHs=SCR.map(([cmd,out])=>{m.innerHTML='';tAdd(`<span class="pr">dalshad ~ %</span> ${cmd}`,'tl',m);tOutput(out,false,m);tAdd('<span class="pr">dalshad ~ %</span> <span class="cm">clear</span><span class="tcur"></span>','tl',m);return Math.ceil(m.getBoundingClientRect().height)});
-  m.remove();tbody.style.height=tHs[tCur]+'px';tslot.style.minHeight=(Math.max(...tHs)+term.offsetHeight-tbody.offsetHeight)+'px'};
-const tSet=k=>{tCur=k;if(tHs.length)tbody.style.height=tHs[k]+'px'};
+  m.remove();tbody.style.height=Math.max(...tHs)+'px'};
+const tSet=k=>{tCur=k};
 new ResizeObserver(()=>{const w=tbody.clientWidth;if(w!==tW){tW=w;tFit()}}).observe(term);if(document.fonts)document.fonts.ready.then(tFit);
-requestAnimationFrame(()=>requestAnimationFrame(()=>tbody.classList.add('tan')));
 if(reduce){const ln=tAdd(`<span class="pr">dalshad ~ %</span> ${SCR[0][0]}`,'tl');tOutput(SCR[0][1],false)}
 else(async()=>{await tWait(1200);let i=0;
   for(;;){const[cmd,out]=SCR[i%SCR.length];tSet(i%SCR.length);i++;
@@ -1461,6 +1577,27 @@ else(async()=>{await tWait(1200);let i=0;
     ln=tPrompt();await tWait(out.pj?6500:3200);await tType(ln,'clear');await tWait(150);tbody.innerHTML=''}})();
 new IntersectionObserver(es=>{tOn=es[0].isIntersecting},{threshold:.1}).observe(term);
 if(fine){term.addEventListener('pointerenter',()=>{tHov=true});term.addEventListener('pointerleave',()=>{tHov=false})}
+
+/* project pages: table of contents */
+document.querySelectorAll('.cpage:not(.lgp)').forEach(pg=>{
+  const it=[];const hd=pg.querySelector('.csh');if(hd)it.push(['Überblick',hd]);
+  const tk=pg.querySelector('.tsk');if(tk){const t=tk.querySelector('.tsh').textContent.trim();it.push([t.startsWith('Themen')?'Themen':t,tk])}
+  const sh=pg.querySelector('section.shots');if(sh)it.push(['Screenshots',sh]);
+  pg.querySelectorAll('section h2.s2').forEach(h=>it.push([h.textContent.trim(),h.closest('section')]));
+  if(it.length<3)return;
+  const nav=document.createElement('nav');nav.className='toc';nav.setAttribute('aria-label','Inhalt');
+  nav.innerHTML=`<button class="tocb" type="button" aria-expanded="false" aria-label="Inhalt anzeigen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5h12M8 12h12M8 17.5h12M4 6.5h.01M4 12h.01M4 17.5h.01"/></svg></button><ol>${it.map(([t],i)=>`<li><button type="button" data-i="${i}"><i></i><span>${t}</span></button></li>`).join('')}</ol>`;
+  pg.appendChild(nav);
+  const tb=nav.querySelector('.tocb'),bs=[...nav.querySelectorAll('ol button')];
+  const close=()=>{nav.classList.remove('open');tb.setAttribute('aria-expanded','false')};
+  tb.addEventListener('click',()=>{const o=nav.classList.toggle('open');tb.setAttribute('aria-expanded',String(o))});
+  document.addEventListener('click',e=>{if(!nav.contains(e.target))close()});
+  bs.forEach((b,i)=>b.addEventListener('click',()=>{const y=i===0?0:it[i][1].getBoundingClientRect().top+scrollY-80;scrollTo({top:y,behavior:reduce?'auto':'smooth'});close()}));
+  const upd=()=>{if(pg.hidden)return;const line=innerHeight*.38;let k=0;it.forEach(([,el],i)=>{if(i&&el.getBoundingClientRect().top<line)k=i});
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=it.length-1;
+    bs.forEach((b,i)=>{b.classList.toggle('on',i===k);if(i===k)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})};
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);addEventListener('hashchange',()=>{close();setTimeout(upd,60)});upd();
+});
 
 /* marquee */
 const mt=$('mt');
@@ -1486,17 +1623,47 @@ const A={
  sap:()=>{let t='';for(let r=0;r<2;r++)for(let c=0;c<2;c++){const x=196+c*34,y=76+r*34;t+=(r===0&&c===1)?`<rect class="a" x="${x}" y="${y}" width="26" height="26" rx="5"/>`:`<rect class="s" x="${x}" y="${y}" width="26" height="26" rx="5"/>`}return `<g class="up"><rect class="s" x="56" y="40" width="208" height="128" rx="12"/><line class="s" x1="56" y1="62" x2="264" y2="62"/><circle class="f" cx="70" cy="51" r="3"/><circle class="f" cx="81" cy="51" r="3" opacity=".5"/><line class="s" x1="74" y1="82" x2="170" y2="82"/><line class="s" x1="74" y1="100" x2="150" y2="100" opacity=".6"/><line class="s" x1="74" y1="118" x2="164" y2="118" opacity=".6"/><line class="s" x1="74" y1="136" x2="138" y2="136" opacity=".6"/><rect class="s" x="74" y="148" width="44" height="12" rx="6"/>${t}</g>`}
 };
 const P=[
- ['Smart Cities Dashboard','Kalender für städtische Veranstaltungen von Figma bis Datenmodell.','cal',['Vue.js','TypeScript','Tailwind CSS','PostgreSQL','Docker'],'#smart-cities','SoSe 25','Zweierteam','https://github.com/TheSynus/SWP-SS25-SmartCities'],
- ['Hotelbuchungssystem','Full-Stack-Webanwendung auf Basis eines BPMN-Modells.','hotel',['Java','Spring Boot','Vaadin','JPA','MariaDB'],'#hotelbuchung','SoSe 25','Einzelarbeit','https://github.com/Dello002/projects_uni/tree/88eb9914aeac0e8d51d85326bd5b7096ec210815/Hotelbuchungssoftware/src/main'],
- ['Prozessautomatisierung','BPMN-Modelle als ausführbare Workflows mit Camunda.','bpm',['Camunda 8','Spring Boot','MariaDB','Spring Data REST'],'#prozessautomatisierung','SoSe 25','Einzelarbeit','https://github.com/Dello002/projects_uni/tree/88eb9914aeac0e8d51d85326bd5b7096ec210815/Prozessautomation'],
- ['Piraten Kapern','Würfelspiel mit JavaFX-Oberfläche und 99 Unit-Tests.','dice',['Java','JavaFX','JUnit 5','Gson'],'#piraten-kapern','WiSe 24','Einzelarbeit','https://github.com/Dello002/projects_uni/tree/88eb9914aeac0e8d51d85326bd5b7096ec210815/piraten-kapern'],
- ['Rechnernetz-Labor','Planung und Test von Netzwerken mit Cisco Packet Tracer.','net',['Cisco Packet Tracer','IPv4','SSH','Windows Server'],'#rechnernetz-labor','SoSe 24','Einzelarbeit'],
- ['SAP-Praktikum','Reports und Dynpros mit ABAP Objects. Grundlagen von SAP Fiori, Fiori elements und SAPUI5.','sap',['ABAP Objects','Dynpro','SAP Fiori','SAPUI5'],'','WiSe 24','Einzelarbeit'],
- ['Videoportal','Suche, Wiedergabe und API-Anbindung. Frontend mit HTML, CSS und JavaScript. Backend mit Node.js.','vid',['JavaScript','Node.js','HTML','CSS'],'','SoSe 23','Zweierteam']
+ ['Smart Cities Dashboard','Kalender für städtische Veranstaltungen. Termine lassen sich anlegen, durchsuchen und nach Kategorien filtern.','cal',['Vue.js','TypeScript','Tailwind CSS','PostgreSQL','Docker'],'#smart-cities','SoSe 25','Zweierteam','https://github.com/TheSynus/SWP-SS25-SmartCities'],
+ ['Hotelbuchungssystem','Webanwendung für den Buchungsablauf eines Hotels. Von der Reservierung über den Check-in bis zum Check-out.','hotel',['Java','Spring Boot','Vaadin','JPA','MariaDB'],'#hotelbuchung','SoSe 25','Einzelarbeit','https://github.com/Dello002/projects_uni/tree/88eb9914aeac0e8d51d85326bd5b7096ec210815/Hotelbuchungssoftware/src/main'],
+ ['Prozessautomatisierung','Zwei automatisierte Geschäftsprozesse. Aufträge laufen selbstständig von der Lagerprüfung bis zum Versand.','bpm',['Camunda 8','Spring Boot','MariaDB','Spring Data REST'],'#prozessautomatisierung','SoSe 25','Einzelarbeit','https://github.com/Dello002/projects_uni/tree/88eb9914aeac0e8d51d85326bd5b7096ec210815/Prozessautomation'],
+ ['Piraten Kapern','Digitale Umsetzung eines Würfelspiels für zwei bis vier Spieler. Mit Speicherstand und 99 Unit-Tests.','dice',['Java','JavaFX','JUnit 5','Gson'],'#piraten-kapern','WiSe 24','Einzelarbeit','https://github.com/Dello002/projects_uni/tree/88eb9914aeac0e8d51d85326bd5b7096ec210815/piraten-kapern'],
+ ['Rechnernetz-Labor','Planung eines Netzwerks mit vier Subnetzen. Test der Verbindungen mit Ping, SSH und Telnet.','net',['Cisco Packet Tracer','IPv4','SSH','Windows Server'],'#rechnernetz-labor','SoSe 24','Einzelarbeit'],
+ ['SAP-Praktikum','Reports und Dynpros mit ABAP Objects. Einstieg in SAP Fiori, Fiori Elements und SAPUI5.','sap',['ABAP Objects','Dynpro','SAP Fiori','SAPUI5'],'','WiSe 24','Einzelarbeit'],
+ ['Videoportal','Client-Server-Anwendung zum Suchen und Abspielen von Videos. Die Daten kommen über eine API-Anbindung.','vid',['JavaScript','Node.js','HTML','CSS'],'','SoSe 23','Zweierteam']
 ];
 const trk=$('trk');
 const GH='<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
-trk.innerHTML=P.map(p=>{const m=[p[5],p[6]].filter(Boolean);return `<article class="pc${p[4]?'':' nd'}"><div class="ph"><div class="pmt">${m.map((t,i)=>`<span${p[6]&&i===m.length-1?' class="tm"':''}>${t}</span>`).join('')}</div><div class="art"><svg viewBox="0 0 320 210" aria-hidden="true">${A[p[2]]()}</svg></div></div><h3>${p[0]}</h3><p>${p[1]}</p><div class="ft"><div class="tg">${p[3].map(t=>`<span>${t}</span>`).join('')}</div><div class="lk">${p[4]?`<a class="cs" href="${p[4]}">Projekt ansehen <span>→</span></a>`:''}${p[7]?`<a class="gh" href="${p[7]}" target="_blank" rel="noopener" aria-label="Code auf GitHub" title="Code auf GitHub">${GH}</a>`:''}</div></div></article>`}).join('');
+const PI={
+ cal:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13.5h2M11 13.5h2M14.5 13.5h2M7.5 17h2M11 17h2"/></svg>',
+ hotel:'<svg viewBox="0 0 24 24"><path d="M3 19V6.5M3 14.5h18V19M21 14.5V12a3 3 0 0 0-3-3h-7.5v5.5"/><circle cx="6.8" cy="11.3" r="1.9"/></svg>',
+ bpm:'<svg viewBox="0 0 24 24"><circle cx="4.5" cy="12" r="2"/><rect x="8.5" y="9" width="6" height="6" rx="1.5"/><path d="M19 9l3 3-3 3-3-3z"/><path d="M6.5 12h2M14.5 12h1.5"/></svg>',
+ dice:'<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle class="fc" cx="8.5" cy="8.5" r="1.3"/><circle class="fc" cx="15.5" cy="8.5" r="1.3"/><circle class="fc" cx="12" cy="12" r="1.3"/><circle class="fc" cx="8.5" cy="15.5" r="1.3"/><circle class="fc" cx="15.5" cy="15.5" r="1.3"/></svg>',
+ net:'<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1.2"/><rect x="3" y="16" width="6" height="5" rx="1.2"/><rect x="15" y="16" width="6" height="5" rx="1.2"/><path d="M12 8v4M6 16v-4h12v4"/></svg>',
+ sap:'<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M9 9v10.5M3 14.2h18"/></svg>',
+ vid:'<svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path class="fc" d="M10 9.2v5.6l4.6-2.8z"/></svg>'};
+const PV={
+ cal:()=>{let s='<path class="l lm" d="M0 266 H30 V222 H58 V240 H80 V196 H110 V266 H128 V232 H146 V266 H374 V236 H392 V204 H420 V248 H440 V180 H470 V230 H492 V266 H520"/><g class="mv"><rect class="l b" x="150" y="46" width="220" height="190" rx="16"/><line class="l" x1="150" y1="84" x2="370" y2="84"/><line class="l" x1="192" y1="34" x2="192" y2="56"/><line class="l" x1="328" y1="34" x2="328" y2="56"/>';
+  for(let r=0;r<4;r++)for(let c=0;c<7;c++)s+=`<rect class="${r===2&&c===4?'f':'t'}" x="${166+c*27.4}" y="${98+r*33}" width="21" height="24" rx="5"/>`;
+  return s+'<rect class="t2" x="168" y="112" width="72" height="8" rx="4"/><rect class="t2" x="278" y="145" width="72" height="8" rx="4"/><rect class="t2" x="195" y="211" width="45" height="8" rx="4"/></g>'},
+ hotel:()=>{let s='<line class="l lm" x1="30" y1="266" x2="490" y2="266"/><g class="mv"><rect class="l b" x="176" y="52" width="168" height="214" rx="6"/><path class="l" d="M164 52 H356"/><rect class="l b" x="226" y="24" width="68" height="28" rx="6"/><line class="l lm" x1="240" y1="38" x2="280" y2="38"/>';
+  const lit=['1-1','3-2','0-3','2-0'];for(let r=0;r<5;r++)for(let c=0;c<4;c++)s+=`<rect class="${lit.includes(c+'-'+r)?'t2':'t'}" x="${193+c*36}" y="${70+r*28}" width="22" height="17" rx="3"/>`;
+  return s+'<rect class="l" x="241" y="222" width="38" height="44" rx="4"/><line class="l lm" x1="260" y1="222" x2="260" y2="266"/></g><g class="mv2"><circle class="l b" cx="412" cy="118" r="17"/><circle class="t2" cx="412" cy="118" r="6"/><path class="l" d="M412 135 V214 M412 192 h13 M412 204 h9"/></g>'},
+ bpm:()=>`<g class="mv"><path class="l lm dsh" d="M250 178 V232 H147 V178"/><circle class="l b" cx="56" cy="150" r="16"/><line class="l" x1="72" y1="150" x2="104" y2="150"/><rect class="l b" x="104" y="122" width="86" height="56" rx="10"/><line class="l lm" x1="122" y1="144" x2="172" y2="144"/><line class="l lm" x1="122" y1="157" x2="158" y2="157"/><line class="l" x1="190" y1="150" x2="222" y2="150"/><path class="l b" d="M250 122 L278 150 L250 178 L222 150 Z"/><path class="l" d="M242 142 l16 16 M258 142 l-16 16"/><line class="l" x1="278" y1="150" x2="312" y2="150"/><rect class="l b" x="312" y="122" width="86" height="56" rx="10"/><line class="l lm" x1="330" y1="144" x2="380" y2="144"/><line class="l lm" x1="330" y1="157" x2="364" y2="157"/><line class="l" x1="398" y1="150" x2="442" y2="150"/><circle class="l b" cx="458" cy="150" r="16" style="stroke-width:3.5"/></g>${reduce?'':'<circle class="f" r="6"><animateMotion dur="9s" repeatCount="indefinite" path="M56 150 H458"/></circle>'}`,
+ dice:()=>{const pip=(x,y)=>`<circle class="f" cx="${x}" cy="${y}" r="7"/>`;let w='';for(let x=0;x<520;x+=40)w+=` q20 -12 40 0`;
+  return `<path class="l lm" d="M0 262${w}"/><path class="l lm" d="M-20 282${w} q20 -12 40 0"/><g class="mv"><g transform="rotate(-12 170 146)"><rect class="l b" x="118" y="94" width="104" height="104" rx="22"/>${pip(144,120)}${pip(196,120)}${pip(170,146)}${pip(144,172)}${pip(196,172)}</g><g transform="rotate(9 302 160)"><rect class="l b" x="254" y="112" width="96" height="96" rx="20"/>${pip(278,136)}${pip(302,160)}${pip(326,184)}</g></g><g class="mv2"><g transform="rotate(-5 412 120)"><rect class="l b" x="376" y="84" width="72" height="72" rx="16"/>${pip(398,106)}${pip(426,134)}</g></g>`},
+ net:()=>{const C=[[112,82],[408,82],[112,220],[408,220]];let s='<g class="mv">';
+  C.forEach(([x,y])=>{s+=`<ellipse class="l lm dsh" cx="${x}" cy="${y}" rx="82" ry="52"/><line class="l" x1="260" y1="150" x2="${x}" y2="${y}"/>`});
+  C.forEach(([x,y])=>{s+=`<rect class="l b" x="${x-17}" y="${y-11}" width="34" height="22" rx="5"/>`;(y>150?[[-52,22],[52,22],[0,-34]]:[[-52,-22],[52,-22],[0,34]]).forEach(([dx,dy])=>{s+=`<line class="l lm" x1="${x}" y1="${y}" x2="${x+dx}" y2="${y+dy}"/><circle class="l b" cx="${x+dx}" cy="${y+dy}" r="9"/>`})});
+  return s+'<rect class="l b" x="234" y="124" width="52" height="52" rx="14"/><circle class="f" cx="260" cy="150" r="7"/></g>'},
+ sap:()=>{let s='<g class="mv"><rect class="l b" x="86" y="44" width="348" height="212" rx="14"/><line class="l" x1="86" y1="76" x2="434" y2="76"/><circle class="f" cx="106" cy="60" r="4"/><circle class="t2" cx="120" cy="60" r="4"/><circle class="t2" cx="134" cy="60" r="4"/><line class="l lm" x1="186" y1="76" x2="186" y2="256"/>';
+  for(let i=0;i<5;i++)s+=`<line class="l lm" x1="104" y1="${100+i*24}" x2="${168-(i%2)*18}" y2="${100+i*24}"/>`;
+  s+='<rect class="t2" x="204" y="94" width="212" height="22" rx="5"/>';
+  for(let i=0;i<4;i++)s+=`<line class="l lm" x1="204" y1="${138+i*24}" x2="416" y2="${138+i*24}"/>`;
+  return s+'<line class="l lm" x1="276" y1="116" x2="276" y2="210"/><line class="l lm" x1="346" y1="116" x2="346" y2="210"/><rect class="f" x="204" y="224" width="72" height="20" rx="10"/></g>'},
+ vid:()=>{let s='';for(let x=8;x<520;x+=26)s+=`<rect class="t2" x="${x}" y="14" width="13" height="10" rx="2"/><rect class="t2" x="${x}" y="276" width="13" height="10" rx="2"/>`;
+  return s+'<g class="mv"><rect class="l b" x="106" y="52" width="308" height="180" rx="16"/><path class="f" d="M244 116 L286 142 L244 168 Z"/><line class="l lm" x1="132" y1="204" x2="388" y2="204"/><line class="l" x1="132" y1="204" x2="246" y2="204" style="stroke-width:3"/><circle class="l b" cx="246" cy="204" r="6"/></g>'}};
+trk.classList.add('pgl');
+trk.innerHTML=P.map((p,i)=>{const m=[p[5],p[6]].filter(Boolean);return `<article class="pt fx" data-k="${p[2]}"><div class="pbd"><div class="ptop"><span class="pic" aria-hidden="true">${PI[p[2]]}</span><span>${m.join(' · ')}</span><span class="pno" aria-hidden="true">${String(i+1).padStart(2,'0')}</span></div><h3>${p[0]}</h3><p class="pds">${p[1]}</p><div class="tg">${p[3].map(t=>`<span>${t}</span>`).join('')}</div>${p[4]||p[7]?`<div class="lk">${p[4]?`<a class="cs" href="${p[4]}">Projekt ansehen <span aria-hidden="true">→</span></a>`:''}${p[7]?`<a class="gh" href="${p[7]}" target="_blank" rel="noopener" aria-label="Code auf GitHub" title="Code auf GitHub">${GH}</a>`:''}</div>`:''}</div><div class="pvz" data-k="${p[2]}" aria-hidden="true"><svg viewBox="0 0 520 300" preserveAspectRatio="xMidYMid meet">${PV[p[2]]()}</svg></div></article>`}).join('');
 const setPin=()=>{},hzScroll=()=>{},showP=()=>{};
 
 /* languages tap */
@@ -1603,6 +1770,7 @@ ftabs.forEach(t=>t.addEventListener('click',()=>front(+t.dataset.i)));
 {
 const F0=['dicegoldcoin','diceskull','dicegoldcoin','dicesaber','dicemonkey','dicegoldcoin','diceparrot','dicesaber'];
 const F1=['dicegoldcoin','diceskull','dicegoldcoin','dicegoldcoin','diceskull','dicegoldcoin','dicemonkey','dicesaber'];
+const SM=[0,1,1,2],SL=[1,2,1],FS=[0,1,3];
 const ST=[
  {f:F0,keep:[],sk:1,cap:'Ziehen einer Karte und Wurf aller acht Würfel.\nIm Beispiel: die Karte Goldmünze.'},
  {f:F1,keep:[0,2,5],sk:2,cap:'Behalten der drei Münzen.\nNeuwurf aller übrigen Würfel außer Totenköpfen.',roll:[3,4,6,7]},
@@ -1629,15 +1797,15 @@ const place=(s,anim)=>{const st=ST[s],P=slots();
   skc.textContent=`Totenköpfe ${st.sk} / 3`;skc.classList.toggle('warn',!!st.warn&&!reduce);
   tray.classList.toggle('glow',!!st.pts);pts.classList.toggle('on',!!st.pts);
   cap.classList.add('fade');setTimeout(()=>{cap.textContent=st.cap;cap.classList.remove('fade')},anim?180:0);
-  steps.forEach((b,k)=>{b.classList.toggle('on',k===s);b.classList.toggle('done',k<s);b.style.setProperty('--t',T3+'ms');b.classList.remove('paused')});
+  steps.forEach((b,k)=>{const q=SM[s];b.classList.toggle('done',k<q);if(k===q){if(!b.classList.contains('on')||SM[s-1]!==q||!anim){b.classList.remove('on');void b.offsetWidth}b.style.setProperty('--t',SL[k]*T3+'ms');b.classList.add('on')}else b.classList.remove('on');b.classList.remove('paused')});
   if(s===0&&anim){cimg.classList.remove('flip');void cimg.offsetWidth;cimg.classList.add('flip');
     const P=slots();D.forEach((el,i)=>{el.style.transition='none';el.style.transform=`translate(${P.t[i][0]}px,${P.t[i][1]-140}px)`;el.style.opacity=0;void el.offsetWidth;
       el.style.transition='';setTimeout(()=>{el.style.opacity=1;el.style.transform=`translate(${P.t[i][0]}px,${P.t[i][1]}px)`},80+i*70)})}
 };
 const next=()=>{clearTimeout(timer3);timer3=setTimeout(()=>{if(vis3&&!hover3&&!cse.hidden){cur=(cur+1)%ST.length;place(cur,true)}next()},T3)};
-steps.forEach(b=>b.addEventListener('click',()=>{cur=+b.dataset.i;place(cur,false);next()}));
-stage.addEventListener('pointerenter',()=>{hover3=true;steps[cur].classList.add('paused')});
-stage.addEventListener('pointerleave',()=>{hover3=false;steps[cur].classList.remove('paused')});
+steps.forEach(b=>b.addEventListener('click',()=>{cur=FS[+b.dataset.i];place(cur,false);next()}));
+stage.addEventListener('pointerenter',()=>{hover3=true;steps[SM[cur]].classList.add('paused')});
+stage.addEventListener('pointerleave',()=>{hover3=false;steps[SM[cur]].classList.remove('paused')});
 stage.addEventListener('click',()=>{cur=(cur+1)%ST.length;place(cur,true);next()});
 const dro=new ResizeObserver(()=>place(cur,false));dro.observe(stage);
 const dvo=new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!vis3&&!reduce){cur=0;place(0,true)}vis3=v},{threshold:.35});dvo.observe(stage);
@@ -1809,7 +1977,7 @@ const rt=(a,b,box)=>{const A={l:a.left-box.left,r:a.right-box.left,t:a.top-box.t
   const dn=B.t>=A.b,y1=dn?A.b:A.t,y2=dn?B.t:B.b;
   const sx0=B.cx>A.l+16&&B.cx<A.r-16?B.cx:(A.cx>B.l+16&&A.cx<B.r-16?A.cx:null);
   if(sx0!==null)return{d:`M${f1(sx0)} ${f1(y1)} L${f1(sx0)} ${f1(y2)}`,lx:sx0+10,ly:y1+(y2-y1)*.74+4,an:'start',w:0};
-  const wA=A.r-A.l,x1=clamp(B.cx,A.l+wA*.2,A.r-wA*.2),x2=B.cx,my=(y1+y2)/2,sx=Math.sign(x2-x1),sy=Math.sign(y2-y1),r=Math.min(12,Math.abs(x2-x1)/2,Math.abs(my-y1));
+  const wA=A.r-A.l,x1=clamp(B.cx,A.l+wA*.2,A.r-wA*.2),wB=B.r-B.l,x2=px==='pa'&&matchMedia('(max-width:720px)').matches?clamp(A.cx,B.l+wB*.28,B.r-wB*.28):B.cx,my=(y1+y2)/2,sx=Math.sign(x2-x1),sy=Math.sign(y2-y1),r=Math.min(12,Math.abs(x2-x1)/2,Math.abs(my-y1));
   return{d:`M${f1(x1)} ${f1(y1)} L${f1(x1)} ${f1(my-sy*r)} Q${f1(x1)} ${f1(my)} ${f1(x1+sx*r)} ${f1(my)} L${f1(x2-sx*r)} ${f1(my)} Q${f1(x2)} ${f1(my)} ${f1(x2)} ${f1(my+sy*r)} L${f1(x2)} ${f1(y2)}`,lx:(x1+x2)/2,ly:my-9,an:'middle',w:Math.abs(x2-x1)-24}};
 const applyHi=()=>{let n=[],e=[];
   if(hov){n=[hov];E2.forEach(x=>{if(x[1]===hov||x[2]===hov){e.push(x[0]);n.push(x[1],x[2])}})}
@@ -1825,12 +1993,16 @@ const draw=()=>{const box=scd.getBoundingClientRect();if(!box.width)return;
   let s='<defs><marker id="arr${px}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10" fill="none" stroke="var(--ac)" stroke-width="1.5"/></marker></defs>';
   E2.forEach((e,k)=>{const q=rt(N[e[1]].getBoundingClientRect(),N[e[2]].getBoundingClientRect(),box);
     s+=`<path class="e ${e[4]}" id="${px}e${k}" data-k="${e[0]}" d="${q.d}"${e[4]==='use'?' marker-end="url(#arr${px})"':''} style="--d:${k*160}ms"/>`;
-    s+=`<text class="el" data-k="${e[0]}"${q.w?` data-w="${Math.max(20,q.w).toFixed(0)}"`:''} x="${f1(q.lx)}" y="${f1(q.ly)}" text-anchor="${q.an}">${e[3]}</text>`;
+    if(!(e[4]==='rel'&&/ : /.test(e[3])))s+=`<text class="el" data-k="${e[0]}"${q.w?` data-w="${Math.max(20,q.w).toFixed(0)}"`:''} x="${f1(q.lx)}" y="${f1(q.ly)}" text-anchor="${q.an}">${e[3]}</text>`;
     if(e[4].startsWith('pe'))s+=`<circle class="fd" data-k="${e[0]}" r="4" cx="-20" cy="-20"/>`+(e[4]==='pe'?`<circle class="fd a" data-k="${e[0]}" r="4" cx="-20" cy="-20"/>`:'')});
   scdl.innerHTML=s;
+  E2.forEach((e,k)=>{if(e[4]!=='rel'||!/ : /.test(e[3]))return;const p=scdl.querySelector(`[id="${px}e${k}"]`),ab=e[3].split(' : ');let L=0;try{L=p.getTotalLength()}catch(_){}if(!L)return;
+    const lab=(d,t)=>{const q=p.getPointAtLength(d),q1=p.getPointAtLength(Math.max(0,d-1)),q2=p.getPointAtLength(Math.min(L,d+1));let tx=q2.x-q1.x,ty=q2.y-q1.y;const m=Math.hypot(tx,ty)||1;tx/=m;ty/=m;let nx=-ty,ny=tx;if(ny>.1||(Math.abs(ny)<=.1&&nx<0)){nx=-nx;ny=-ny}
+      const el=document.createElementNS('http://www.w3.org/2000/svg','text');el.setAttribute('class','el ce');el.dataset.k=e[0];el.setAttribute('x',f1(q.x+nx*10));el.setAttribute('y',f1(q.y+ny*10+4));el.setAttribute('text-anchor','middle');el.textContent=t;scdl.appendChild(el)};
+    const o=Math.min(15,L/3);lab(o,ab[0]);lab(L-o,ab[1])});
   scdl.querySelectorAll('.el[data-w]').forEach(t=>{try{const L=t.getComputedTextLength(),W=+t.dataset.w;if(L>W){const fs=parseFloat(getComputedStyle(t).fontSize)||13;t.style.fontSize=Math.max(8,fs*W/L).toFixed(1)+'px'}}catch(_){}});
   dots=[];
-  E2.forEach((e,k)=>{const p=$(px+'e'+k);let L=0;try{L=Math.ceil(p.getTotalLength())}catch(_){}p.style.setProperty('--len',L||300);
+  E2.forEach((e,k)=>{const p=scdl.querySelector(`[id="${px}e${k}"]`);let L=0;try{L=Math.ceil(p.getTotalLength())}catch(_){}p.style.setProperty('--len',L||300);
     if(!e[4].startsWith('pe'))return;const cs=scdl.querySelectorAll(`.fd[data-k="${e[0]}"]`);dots.push({el:cs[0],p,L,rev:false,ph:k*.17});if(cs[1])dots.push({el:cs[1],p,L,rev:true,ph:k*.17+.5})});
   applyHi();if(drawn2)scd.classList.add('drawn');placeDots(performance.now())};
 Object.values(N).forEach(b=>{b.addEventListener('pointerenter',()=>{hov=b.dataset.k;applyHi()});b.addEventListener('pointerleave',()=>{hov=null;applyHi()})});
